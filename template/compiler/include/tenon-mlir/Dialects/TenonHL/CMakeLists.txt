@@ -1,0 +1,6 @@
+set(LLVM_TARGET_DEFINITIONS TenonHLDialect.td)
+mlir_tablegen(TenonHLDialect.h.inc -gen-dialect-decls -dialect=tenon_hl)
+mlir_tablegen(TenonHLDialect.cpp.inc -gen-dialect-defs -dialect=tenon_hl)
+mlir_tablegen(TenonHLOps.h.inc -gen-op-decls)
+mlir_tablegen(TenonHLOps.cpp.inc -gen-op-defs)
+add_public_tablegen_target(TenonHLIncGen)

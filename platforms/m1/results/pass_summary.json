@@ -1,0 +1,2393 @@
+{
+  "schema_version": 1,
+  "target": "m1",
+  "summaries": {
+    "l1": {
+      "total_tasks": 100,
+      "overall_geomean_speedup": 1.9431,
+      "beats_baseline_count": 72,
+      "lagging_count": 28,
+      "pass_summary": [
+        {
+          "pass": "MslKAlgebraAttnTranslator",
+          "tasks_seen": 1,
+          "tasks_triggered": 1,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 1
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "tasks_seen": 35,
+          "tasks_triggered": 35,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 35
+        },
+        {
+          "pass": "MslKAlgebraGemmTranslator",
+          "tasks_seen": 15,
+          "tasks_triggered": 15,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 15
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "tasks_seen": 27,
+          "tasks_triggered": 27,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 27
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "tasks_seen": 27,
+          "tasks_triggered": 27,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 27
+        },
+        {
+          "pass": "canonicalize",
+          "tasks_seen": 100,
+          "tasks_triggered": 58,
+          "trigger_rate_pct": 58.0,
+          "tasks_ir_mutated": 58
+        },
+        {
+          "pass": "cse",
+          "tasks_seen": 100,
+          "tasks_triggered": 36,
+          "trigger_rate_pct": 36.0,
+          "tasks_ir_mutated": 36
+        },
+        {
+          "pass": "loop-invariant-code-motion",
+          "tasks_seen": 100,
+          "tasks_triggered": 16,
+          "trigger_rate_pct": 16.0,
+          "tasks_ir_mutated": 16
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "tasks_seen": 100,
+          "tasks_triggered": 16,
+          "trigger_rate_pct": 16.0,
+          "tasks_ir_mutated": 16
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "tasks_seen": 100,
+          "tasks_triggered": 18,
+          "trigger_rate_pct": 18.0,
+          "tasks_ir_mutated": 100
+        },
+        {
+          "pass": "tenon-epilogue-cost-fusion",
+          "tasks_seen": 100,
+          "tasks_triggered": 0,
+          "trigger_rate_pct": 0.0,
+          "tasks_ir_mutated": 0
+        },
+        {
+          "pass": "tenon-m1-attn-schedule",
+          "tasks_seen": 100,
+          "tasks_triggered": 1,
+          "trigger_rate_pct": 1.0,
+          "tasks_ir_mutated": 1
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "tasks_seen": 100,
+          "tasks_triggered": 35,
+          "trigger_rate_pct": 35.0,
+          "tasks_ir_mutated": 35
+        },
+        {
+          "pass": "tenon-m1-matmul-schedule",
+          "tasks_seen": 100,
+          "tasks_triggered": 15,
+          "trigger_rate_pct": 15.0,
+          "tasks_ir_mutated": 15
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "tasks_seen": 100,
+          "tasks_triggered": 100,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 84
+        },
+        {
+          "pass": "tenon-structure-pruning",
+          "tasks_seen": 100,
+          "tasks_triggered": 0,
+          "trigger_rate_pct": 0.0,
+          "tasks_ir_mutated": 0
+        }
+      ],
+      "backend_summary": [
+        {
+          "backend_path": "scalar_vec4_fast",
+          "task_count": 15,
+          "beats_baseline": 6,
+          "geomean_speedup": 1.5643,
+          "min_speedup": 0.9888,
+          "max_speedup": 8.3529,
+          "lagging_tasks": [
+            "L1_021_Sigmoid",
+            "L1_019_ReLU",
+            "L1_027_SELU",
+            "L1_032_HardTanh",
+            "L1_020_LeakyReLU",
+            "L1_028_HardSigmoid",
+            "L1_026_GELU",
+            "L1_005_Matrix_scalar_multiplication",
+            "L1_031_ELU"
+          ]
+        },
+        {
+          "backend_path": "gemm_dot_mma2_sgmm",
+          "task_count": 12,
+          "beats_baseline": 4,
+          "geomean_speedup": 1.0683,
+          "min_speedup": 0.8822,
+          "max_speedup": 1.6728,
+          "lagging_tasks": [
+            "L1_007_Matmul_with_small_K_dimension",
+            "L1_003_Batched_matrix_multiplication",
+            "L1_016_Matmul_with_transposed_A",
+            "L1_010_3D_tensor_matrix_multiplication",
+            "L1_009_Tall_skinny_matrix_multiplication",
+            "L1_013_Matmul_for_symmetric_matrices",
+            "L1_001_Square_matrix_multiplication",
+            "L1_002_Standard_matrix_multiplication"
+          ]
+        },
+        {
+          "backend_path": "scalar_streaming_1d",
+          "task_count": 11,
+          "beats_baseline": 5,
+          "geomean_speedup": 1.2984,
+          "min_speedup": 0.7506,
+          "max_speedup": 2.674,
+          "lagging_tasks": [
+            "L1_071_conv_transposed_2D__asymmetric_input__square_kernel",
+            "L1_057_conv_transposed_2D__square_input__square_kernel",
+            "L1_063_conv_standard_2D__square_input__square_kernel",
+            "L1_048_Mean_reduction_over_a_dimension",
+            "L1_047_Sum_reduction_over_a_dimension",
+            "L1_055_conv_standard_2D__asymmetric_input__square_kernel"
+          ]
+        },
+        {
+          "backend_path": "conv_transpose_wblk8",
+          "task_count": 9,
+          "beats_baseline": 9,
+          "geomean_speedup": 2.3174,
+          "min_speedup": 1.0184,
+          "max_speedup": 5.0427,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_std_pipe_fast_hoist",
+          "task_count": 7,
+          "beats_baseline": 7,
+          "geomean_speedup": 3.6488,
+          "min_speedup": 1.1064,
+          "max_speedup": 11.1245,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_transpose_halo_fuse_sw",
+          "task_count": 6,
+          "beats_baseline": 6,
+          "geomean_speedup": 6.04,
+          "min_speedup": 1.8035,
+          "max_speedup": 23.2729,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_dw2d_reg_sw",
+          "task_count": 5,
+          "beats_baseline": 3,
+          "geomean_speedup": 1.2651,
+          "min_speedup": 0.9903,
+          "max_speedup": 1.8492,
+          "lagging_tasks": [
+            "L1_082_conv_depthwise_2D_square_input_square_kernel",
+            "L1_084_conv_depthwise_2D_asymmetric_input_square_kernel"
+          ]
+        },
+        {
+          "backend_path": "scan_add",
+          "task_count": 3,
+          "beats_baseline": 3,
+          "geomean_speedup": 2.1048,
+          "min_speedup": 1.0065,
+          "max_speedup": 4.1025,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_std_k1p_sgmm",
+          "task_count": 2,
+          "beats_baseline": 2,
+          "geomean_speedup": 1.4072,
+          "min_speedup": 1.373,
+          "max_speedup": 1.4422,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_std_pointwise",
+          "task_count": 2,
+          "beats_baseline": 2,
+          "geomean_speedup": 1.8998,
+          "min_speedup": 1.8492,
+          "max_speedup": 1.9518,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino2x3_sgmm_bk16",
+          "task_count": 2,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.7634,
+          "min_speedup": 0.7506,
+          "max_speedup": 0.7764,
+          "lagging_tasks": [
+            "L1_071_conv_transposed_2D__asymmetric_input__square_kernel",
+            "L1_057_conv_transposed_2D__square_input__square_kernel"
+          ]
+        },
+        {
+          "backend_path": "attn_fwd_two_wave_sgmm_fastexp",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.0093,
+          "min_speedup": 1.0093,
+          "max_speedup": 1.0093,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_std_generic",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 12.1723,
+          "min_speedup": 12.1723,
+          "max_speedup": 12.1723,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino2x3_mma2_bk16",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.85,
+          "min_speedup": 0.85,
+          "max_speedup": 0.85,
+          "lagging_tasks": [
+            "L1_063_conv_standard_2D__square_input__square_kernel"
+          ]
+        },
+        {
+          "backend_path": "conv_wino4x3_m10",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233,
+          "max_speedup": 0.9233,
+          "lagging_tasks": [
+            "L1_055_conv_standard_2D__asymmetric_input__square_kernel"
+          ]
+        },
+        {
+          "backend_path": "conv_wino4x3_m11",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233,
+          "max_speedup": 0.9233,
+          "lagging_tasks": [
+            "L1_055_conv_standard_2D__asymmetric_input__square_kernel"
+          ]
+        },
+        {
+          "backend_path": "conv_wino4x3_m12",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233,
+          "max_speedup": 0.9233,
+          "lagging_tasks": [
+            "L1_055_conv_standard_2D__asymmetric_input__square_kernel"
+          ]
+        },
+        {
+          "backend_path": "gemm_dot_general_sgmm_sb",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 8.3529,
+          "min_speedup": 8.3529,
+          "max_speedup": 8.3529,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "gemm_dot_general_sgmm_sb_lower_triangular",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 3.9071,
+          "min_speedup": 3.9071,
+          "max_speedup": 3.9071,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "gemm_dot_general_sgmm_sb_upper_triangular",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 3.7119,
+          "min_speedup": 3.7119,
+          "max_speedup": 3.7119,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "loss_cross_entropy",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.9306,
+          "min_speedup": 1.9306,
+          "max_speedup": 1.9306,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "loss_hinge",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 15.7545,
+          "min_speedup": 15.7545,
+          "max_speedup": 15.7545,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "loss_huber",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.9617,
+          "min_speedup": 0.9617,
+          "max_speedup": 0.9617,
+          "lagging_tasks": [
+            "L1_096_HuberLoss"
+          ]
+        },
+        {
+          "backend_path": "loss_kl_div",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 4.7634,
+          "min_speedup": 4.7634,
+          "max_speedup": 4.7634,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "loss_mse",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 2.7687,
+          "min_speedup": 2.7687,
+          "max_speedup": 2.7687,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "loss_triplet_margin",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 3.713,
+          "min_speedup": 3.713,
+          "max_speedup": 3.713,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_batch_norm_s1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.3389,
+          "min_speedup": 1.3389,
+          "max_speedup": 1.3389,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_batch_norm_s2",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.3389,
+          "min_speedup": 1.3389,
+          "max_speedup": 1.3389,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_frobenius_norm_s1",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.9473,
+          "min_speedup": 0.9473,
+          "max_speedup": 0.9473,
+          "lagging_tasks": [
+            "L1_037_FrobeniusNorm"
+          ]
+        },
+        {
+          "backend_path": "norm_frobenius_norm_s2",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.9473,
+          "min_speedup": 0.9473,
+          "max_speedup": 0.9473,
+          "lagging_tasks": [
+            "L1_037_FrobeniusNorm"
+          ]
+        },
+        {
+          "backend_path": "norm_group_norm_s1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.6609,
+          "min_speedup": 1.6609,
+          "max_speedup": 1.6609,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_group_norm_s2",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.6609,
+          "min_speedup": 1.6609,
+          "max_speedup": 1.6609,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_instance_norm_s0",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.3544,
+          "min_speedup": 1.3544,
+          "max_speedup": 1.3544,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_l1_norm_s0",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 3.6726,
+          "min_speedup": 3.6726,
+          "max_speedup": 3.6726,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_l2_norm_s0",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 3.0414,
+          "min_speedup": 3.0414,
+          "max_speedup": 3.0414,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_layer_norm_s1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 2.1564,
+          "min_speedup": 2.1564,
+          "max_speedup": 2.1564,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_layer_norm_s2",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 2.1564,
+          "min_speedup": 2.1564,
+          "max_speedup": 2.1564,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_rms_0sram_reg_vec4",
+          "task_count": 1,
+          "beats_baseline": 0,
+          "geomean_speedup": 0.9243,
+          "min_speedup": 0.9243,
+          "max_speedup": 0.9243,
+          "lagging_tasks": [
+            "L1_036_RMSNorm"
+          ]
+        },
+        {
+          "backend_path": "pool_avg_1d_w1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 4.0904,
+          "min_speedup": 4.0904,
+          "max_speedup": 4.0904,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_avg_2d_w1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.2077,
+          "min_speedup": 1.2077,
+          "max_speedup": 1.2077,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_avg_3d_w1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 9.8686,
+          "min_speedup": 9.8686,
+          "max_speedup": 9.8686,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_max_1d_w1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 6.8143,
+          "min_speedup": 6.8143,
+          "max_speedup": 6.8143,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_max_2d_w4",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.0105,
+          "min_speedup": 1.0105,
+          "max_speedup": 1.0105,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_max_3d_w1",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.2995,
+          "min_speedup": 1.2995,
+          "max_speedup": 1.2995,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "reduce_log_softmax_vec4",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.322,
+          "min_speedup": 1.322,
+          "max_speedup": 1.322,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "reduce_online_softmax_vec4",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.3491,
+          "min_speedup": 1.3491,
+          "max_speedup": 1.3491,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "scalar_lockstep_reduce_1d_fastloop",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.0352,
+          "min_speedup": 1.0352,
+          "max_speedup": 1.0352,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "scan_add_masked",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.7907,
+          "min_speedup": 1.7907,
+          "max_speedup": 1.7907,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "scan_mul",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.0016,
+          "min_speedup": 1.0016,
+          "max_speedup": 1.0016,
+          "lagging_tasks": []
+        }
+      ],
+      "branch_summary": [
+        {
+          "pass": "MslKAlgebraAttnTranslator",
+          "decision_branch": "attn_fwd_two_wave_sgmm_fastexp",
+          "task_count": 1,
+          "geomean_speedup": 1.0093,
+          "min_speedup": 1.0093
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_dw2d_reg_sw",
+          "task_count": 5,
+          "geomean_speedup": 1.2651,
+          "min_speedup": 0.9903
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_std_generic",
+          "task_count": 1,
+          "geomean_speedup": 12.1723,
+          "min_speedup": 12.1723
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_std_k1p_sgmm",
+          "task_count": 2,
+          "geomean_speedup": 1.4072,
+          "min_speedup": 1.373
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_std_pipe_fast_hoist",
+          "task_count": 7,
+          "geomean_speedup": 3.6488,
+          "min_speedup": 1.1064
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_std_pointwise",
+          "task_count": 2,
+          "geomean_speedup": 1.8998,
+          "min_speedup": 1.8492
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_transpose_halo_fuse_sw",
+          "task_count": 6,
+          "geomean_speedup": 6.04,
+          "min_speedup": 1.8035
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_transpose_wblk8",
+          "task_count": 9,
+          "geomean_speedup": 2.3174,
+          "min_speedup": 1.0184
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino2x3_mma2_bk16",
+          "task_count": 1,
+          "geomean_speedup": 0.85,
+          "min_speedup": 0.85
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino2x3_sgmm_bk16",
+          "task_count": 2,
+          "geomean_speedup": 0.7634,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino4x3_m10",
+          "task_count": 1,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino4x3_m11",
+          "task_count": 1,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino4x3_m12",
+          "task_count": 1,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233
+        },
+        {
+          "pass": "MslKAlgebraGemmTranslator",
+          "decision_branch": "gemm_dot_general_sgmm_sb",
+          "task_count": 1,
+          "geomean_speedup": 8.3529,
+          "min_speedup": 8.3529
+        },
+        {
+          "pass": "MslKAlgebraGemmTranslator",
+          "decision_branch": "gemm_dot_general_sgmm_sb_lower_triangular",
+          "task_count": 1,
+          "geomean_speedup": 3.9071,
+          "min_speedup": 3.9071
+        },
+        {
+          "pass": "MslKAlgebraGemmTranslator",
+          "decision_branch": "gemm_dot_general_sgmm_sb_upper_triangular",
+          "task_count": 1,
+          "geomean_speedup": 3.7119,
+          "min_speedup": 3.7119
+        },
+        {
+          "pass": "MslKAlgebraGemmTranslator",
+          "decision_branch": "gemm_dot_mma2_sgmm",
+          "task_count": 12,
+          "geomean_speedup": 1.0683,
+          "min_speedup": 0.8822
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "loss_cross_entropy",
+          "task_count": 1,
+          "geomean_speedup": 1.9306,
+          "min_speedup": 1.9306
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "loss_hinge",
+          "task_count": 1,
+          "geomean_speedup": 15.7545,
+          "min_speedup": 15.7545
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "loss_huber",
+          "task_count": 1,
+          "geomean_speedup": 0.9617,
+          "min_speedup": 0.9617
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "loss_kl_div",
+          "task_count": 1,
+          "geomean_speedup": 4.7634,
+          "min_speedup": 4.7634
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "loss_mse",
+          "task_count": 1,
+          "geomean_speedup": 2.7687,
+          "min_speedup": 2.7687
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "loss_triplet_margin",
+          "task_count": 1,
+          "geomean_speedup": 3.713,
+          "min_speedup": 3.713
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_batch_norm_s1",
+          "task_count": 1,
+          "geomean_speedup": 1.3389,
+          "min_speedup": 1.3389
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_batch_norm_s2",
+          "task_count": 1,
+          "geomean_speedup": 1.3389,
+          "min_speedup": 1.3389
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_frobenius_norm_s1",
+          "task_count": 1,
+          "geomean_speedup": 0.9473,
+          "min_speedup": 0.9473
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_frobenius_norm_s2",
+          "task_count": 1,
+          "geomean_speedup": 0.9473,
+          "min_speedup": 0.9473
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_group_norm_s1",
+          "task_count": 1,
+          "geomean_speedup": 1.6609,
+          "min_speedup": 1.6609
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_group_norm_s2",
+          "task_count": 1,
+          "geomean_speedup": 1.6609,
+          "min_speedup": 1.6609
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_instance_norm_s0",
+          "task_count": 1,
+          "geomean_speedup": 1.3544,
+          "min_speedup": 1.3544
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_l1_norm_s0",
+          "task_count": 1,
+          "geomean_speedup": 3.6726,
+          "min_speedup": 3.6726
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_l2_norm_s0",
+          "task_count": 1,
+          "geomean_speedup": 3.0414,
+          "min_speedup": 3.0414
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_layer_norm_s1",
+          "task_count": 1,
+          "geomean_speedup": 2.1564,
+          "min_speedup": 2.1564
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_layer_norm_s2",
+          "task_count": 1,
+          "geomean_speedup": 2.1564,
+          "min_speedup": 2.1564
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_rms_0sram_reg_vec4",
+          "task_count": 1,
+          "geomean_speedup": 0.9243,
+          "min_speedup": 0.9243
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_avg_1d_w1",
+          "task_count": 1,
+          "geomean_speedup": 4.0904,
+          "min_speedup": 4.0904
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_avg_2d_w1",
+          "task_count": 1,
+          "geomean_speedup": 1.2077,
+          "min_speedup": 1.2077
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_avg_3d_w1",
+          "task_count": 1,
+          "geomean_speedup": 9.8686,
+          "min_speedup": 9.8686
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_max_1d_w1",
+          "task_count": 1,
+          "geomean_speedup": 6.8143,
+          "min_speedup": 6.8143
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_max_2d_w4",
+          "task_count": 1,
+          "geomean_speedup": 1.0105,
+          "min_speedup": 1.0105
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_max_3d_w1",
+          "task_count": 1,
+          "geomean_speedup": 1.2995,
+          "min_speedup": 1.2995
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "reduce_log_softmax_vec4",
+          "task_count": 1,
+          "geomean_speedup": 1.322,
+          "min_speedup": 1.322
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "reduce_online_softmax_vec4",
+          "task_count": 1,
+          "geomean_speedup": 1.3491,
+          "min_speedup": 1.3491
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "scan_add",
+          "task_count": 3,
+          "geomean_speedup": 2.1048,
+          "min_speedup": 1.0065
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "scan_add_masked",
+          "task_count": 1,
+          "geomean_speedup": 1.7907,
+          "min_speedup": 1.7907
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "scan_mul",
+          "task_count": 1,
+          "geomean_speedup": 1.0016,
+          "min_speedup": 1.0016
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_lockstep_reduce_1d_fastloop",
+          "task_count": 1,
+          "geomean_speedup": 1.0352,
+          "min_speedup": 1.0352
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_streaming_1d",
+          "task_count": 11,
+          "geomean_speedup": 1.2984,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_vec4_fast",
+          "task_count": 15,
+          "geomean_speedup": 1.5643,
+          "min_speedup": 0.9888
+        },
+        {
+          "pass": "canonicalize",
+          "decision_branch": "ir_simplified",
+          "task_count": 58,
+          "geomean_speedup": 1.7722,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "cse",
+          "decision_branch": "ir_simplified",
+          "task_count": 36,
+          "geomean_speedup": 1.298,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "loop-invariant-code-motion",
+          "decision_branch": "ir_simplified",
+          "task_count": 16,
+          "geomean_speedup": 1.4212,
+          "min_speedup": 0.8822
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "epilogue_identity_folded",
+          "task_count": 6,
+          "geomean_speedup": 3.3574,
+          "min_speedup": 0.9617
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_batch_norm_scheduled",
+          "task_count": 1,
+          "geomean_speedup": 1.3389,
+          "min_speedup": 1.3389
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_frobenius_norm_scheduled",
+          "task_count": 1,
+          "geomean_speedup": 0.9473,
+          "min_speedup": 0.9473
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_group_norm_scheduled",
+          "task_count": 1,
+          "geomean_speedup": 1.6609,
+          "min_speedup": 1.6609
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_instance_norm_scheduled",
+          "task_count": 1,
+          "geomean_speedup": 1.3544,
+          "min_speedup": 1.3544
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_l1_norm_scheduled",
+          "task_count": 1,
+          "geomean_speedup": 3.6726,
+          "min_speedup": 3.6726
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_l2_norm_scheduled",
+          "task_count": 1,
+          "geomean_speedup": 3.0414,
+          "min_speedup": 3.0414
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_layer_norm_scheduled",
+          "task_count": 1,
+          "geomean_speedup": 2.1564,
+          "min_speedup": 2.1564
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "online_softmax_scheduled",
+          "task_count": 2,
+          "geomean_speedup": 1.3355,
+          "min_speedup": 1.322
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "rms_norm_0sram_avoid_cliff",
+          "task_count": 1,
+          "geomean_speedup": 0.9243,
+          "min_speedup": 0.9243
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "decision_branch": "no_tensor_mem_ops",
+          "task_count": 63,
+          "geomean_speedup": 2.3032,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "decision_branch": "vec1_scalar",
+          "task_count": 26,
+          "geomean_speedup": 1.3491,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "decision_branch": "vec4_aligned",
+          "task_count": 16,
+          "geomean_speedup": 1.5903,
+          "min_speedup": 0.9888
+        },
+        {
+          "pass": "tenon-m1-attn-schedule",
+          "decision_branch": "attn_two_wave_sgmm",
+          "task_count": 1,
+          "geomean_speedup": 1.0093,
+          "min_speedup": 1.0093
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_ct_halo",
+          "task_count": 9,
+          "geomean_speedup": 2.3174,
+          "min_speedup": 1.0184
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_ct_halo_fuse_sw",
+          "task_count": 6,
+          "geomean_speedup": 6.04,
+          "min_speedup": 1.8035
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_dw2d_reg_sw",
+          "task_count": 5,
+          "geomean_speedup": 1.2651,
+          "min_speedup": 0.9903
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_std_implicit_gemm",
+          "task_count": 10,
+          "geomean_speedup": 3.4018,
+          "min_speedup": 1.1064
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_std_pointwise",
+          "task_count": 2,
+          "geomean_speedup": 1.8998,
+          "min_speedup": 1.8492
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino2x3",
+          "task_count": 3,
+          "geomean_speedup": 0.7912,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino4x3_m10",
+          "task_count": 1,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino4x3_m11",
+          "task_count": 1,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino4x3_m12",
+          "task_count": 1,
+          "geomean_speedup": 0.9233,
+          "min_speedup": 0.9233
+        },
+        {
+          "pass": "tenon-m1-matmul-schedule",
+          "decision_branch": "dot_sgmm_sb",
+          "task_count": 15,
+          "geomean_speedup": 1.4515,
+          "min_speedup": 0.8822
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "decision_branch": "exceeds_occupancy_cliff_half_occ",
+          "task_count": 9,
+          "geomean_speedup": 2.7506,
+          "min_speedup": 0.7506
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "decision_branch": "within_occupancy_cliff",
+          "task_count": 54,
+          "geomean_speedup": 2.0859,
+          "min_speedup": 0.85
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "decision_branch": "zero_sram_full_occupancy",
+          "task_count": 46,
+          "geomean_speedup": 1.5835,
+          "min_speedup": 0.7506
+        }
+      ],
+      "lagging_tasks": [
+        {
+          "task_id": "L1_071_conv_transposed_2D__asymmetric_input__square_kernel",
+          "speedup": 0.7506,
+          "latency_ms": 11.8103,
+          "op_families": [
+            "conv2d",
+            "elementwise"
+          ],
+          "backend_paths": [
+            "conv_wino2x3_sgmm_bk16",
+            "scalar_streaming_1d"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraConvTranslator",
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-m1-conv-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_057_conv_transposed_2D__square_input__square_kernel",
+          "speedup": 0.7764,
+          "latency_ms": 76.5572,
+          "op_families": [
+            "conv2d",
+            "elementwise"
+          ],
+          "backend_paths": [
+            "conv_wino2x3_sgmm_bk16",
+            "scalar_streaming_1d"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraConvTranslator",
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-m1-conv-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_063_conv_standard_2D__square_input__square_kernel",
+          "speedup": 0.85,
+          "latency_ms": 90.2747,
+          "op_families": [
+            "conv2d",
+            "elementwise"
+          ],
+          "backend_paths": [
+            "conv_wino2x3_mma2_bk16",
+            "scalar_streaming_1d"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraConvTranslator",
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-m1-conv-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_007_Matmul_with_small_K_dimension",
+          "speedup": 0.8822,
+          "latency_ms": 20.9531,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_048_Mean_reduction_over_a_dimension",
+          "speedup": 0.8974,
+          "latency_ms": 28.3211,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_streaming_1d"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_047_Sum_reduction_over_a_dimension",
+          "speedup": 0.9099,
+          "latency_ms": 28.0106,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_streaming_1d"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_055_conv_standard_2D__asymmetric_input__square_kernel",
+          "speedup": 0.9233,
+          "latency_ms": 64.0015,
+          "op_families": [
+            "conv2d",
+            "elementwise"
+          ],
+          "backend_paths": [
+            "conv_wino4x3_m10",
+            "conv_wino4x3_m11",
+            "conv_wino4x3_m12",
+            "scalar_streaming_1d"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraConvTranslator",
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-m1-conv-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_036_RMSNorm",
+          "speedup": 0.9243,
+          "latency_ms": 152.5769,
+          "op_families": [
+            "norm"
+          ],
+          "backend_paths": [
+            "norm_rms_0sram_reg_vec4"
+          ],
+          "triggered_passes": [
+            "MslReduceNormTranslator",
+            "tenon-algebraic-norm-fold",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_003_Batched_matrix_multiplication",
+          "speedup": 0.9408,
+          "latency_ms": 33.712,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_016_Matmul_with_transposed_A",
+          "speedup": 0.9433,
+          "latency_ms": 18.7177,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_037_FrobeniusNorm",
+          "speedup": 0.9473,
+          "latency_ms": 69.218,
+          "op_families": [
+            "norm"
+          ],
+          "backend_paths": [
+            "norm_frobenius_norm_s1",
+            "norm_frobenius_norm_s2"
+          ],
+          "triggered_passes": [
+            "MslReduceNormTranslator",
+            "tenon-algebraic-norm-fold",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_010_3D_tensor_matrix_multiplication",
+          "speedup": 0.9561,
+          "latency_ms": 6.7671,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_096_HuberLoss",
+          "speedup": 0.9617,
+          "latency_ms": 26.3969,
+          "op_families": [
+            "loss"
+          ],
+          "backend_paths": [
+            "loss_huber"
+          ],
+          "triggered_passes": [
+            "MslReduceNormTranslator",
+            "tenon-algebraic-norm-fold",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_009_Tall_skinny_matrix_multiplication",
+          "speedup": 0.9625,
+          "latency_ms": 12.9386,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_013_Matmul_for_symmetric_matrices",
+          "speedup": 0.9778,
+          "latency_ms": 17.0722,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_001_Square_matrix_multiplication",
+          "speedup": 0.9787,
+          "latency_ms": 16.9045,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_021_Sigmoid",
+          "speedup": 0.9888,
+          "latency_ms": 37.9287,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_082_conv_depthwise_2D_square_input_square_kernel",
+          "speedup": 0.9903,
+          "latency_ms": 7.014,
+          "op_families": [
+            "conv_depthwise"
+          ],
+          "backend_paths": [
+            "conv_dw2d_reg_sw"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraConvTranslator",
+            "tenon-m1-conv-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_019_ReLU",
+          "speedup": 0.9947,
+          "latency_ms": 36.9774,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_084_conv_depthwise_2D_asymmetric_input_square_kernel",
+          "speedup": 0.9954,
+          "latency_ms": 25.8036,
+          "op_families": [
+            "conv_depthwise"
+          ],
+          "backend_paths": [
+            "conv_dw2d_reg_sw"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraConvTranslator",
+            "tenon-m1-conv-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_027_SELU",
+          "speedup": 0.9967,
+          "latency_ms": 36.6249,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_002_Standard_matrix_multiplication",
+          "speedup": 0.9971,
+          "latency_ms": 16.8771,
+          "op_families": [
+            "gemm"
+          ],
+          "backend_paths": [
+            "gemm_dot_mma2_sgmm"
+          ],
+          "triggered_passes": [
+            "MslKAlgebraGemmTranslator",
+            "canonicalize",
+            "cse",
+            "loop-invariant-code-motion",
+            "tenon-m1-matmul-schedule",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_032_HardTanh",
+          "speedup": 0.9979,
+          "latency_ms": 36.6231,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_020_LeakyReLU",
+          "speedup": 0.9984,
+          "latency_ms": 36.7713,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_028_HardSigmoid",
+          "speedup": 0.9989,
+          "latency_ms": 36.6439,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_026_GELU",
+          "speedup": 0.9997,
+          "latency_ms": 36.6938,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_005_Matrix_scalar_multiplication",
+          "speedup": 0.9998,
+          "latency_ms": 24.1163,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        },
+        {
+          "task_id": "L1_031_ELU",
+          "speedup": 0.9999,
+          "latency_ms": 36.6601,
+          "op_families": [
+            "elementwise"
+          ],
+          "backend_paths": [
+            "scalar_vec4_fast"
+          ],
+          "triggered_passes": [
+            "MslScalarTranslator",
+            "canonicalize",
+            "cse",
+            "tenon-contiguity-vec4",
+            "tenon-occupancy-cliff-cost"
+          ]
+        }
+      ]
+    },
+    "l2": {
+      "total_tasks": 100,
+      "overall_geomean_speedup": 3.0667,
+      "beats_baseline_count": 100,
+      "lagging_count": 0,
+      "pass_summary": [
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "tasks_seen": 61,
+          "tasks_triggered": 61,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 61
+        },
+        {
+          "pass": "MslKAlgebraGemmTranslator",
+          "tasks_seen": 37,
+          "tasks_triggered": 37,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 37
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "tasks_seen": 26,
+          "tasks_triggered": 26,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 26
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "tasks_seen": 71,
+          "tasks_triggered": 71,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 71
+        },
+        {
+          "pass": "canonicalize",
+          "tasks_seen": 100,
+          "tasks_triggered": 94,
+          "trigger_rate_pct": 94.0,
+          "tasks_ir_mutated": 94
+        },
+        {
+          "pass": "cse",
+          "tasks_seen": 100,
+          "tasks_triggered": 85,
+          "trigger_rate_pct": 85.0,
+          "tasks_ir_mutated": 85
+        },
+        {
+          "pass": "loop-invariant-code-motion",
+          "tasks_seen": 100,
+          "tasks_triggered": 52,
+          "trigger_rate_pct": 52.0,
+          "tasks_ir_mutated": 52
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "tasks_seen": 100,
+          "tasks_triggered": 31,
+          "trigger_rate_pct": 31.0,
+          "tasks_ir_mutated": 31
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "tasks_seen": 100,
+          "tasks_triggered": 36,
+          "trigger_rate_pct": 36.0,
+          "tasks_ir_mutated": 100
+        },
+        {
+          "pass": "tenon-epilogue-cost-fusion",
+          "tasks_seen": 100,
+          "tasks_triggered": 0,
+          "trigger_rate_pct": 0.0,
+          "tasks_ir_mutated": 0
+        },
+        {
+          "pass": "tenon-m1-attn-schedule",
+          "tasks_seen": 100,
+          "tasks_triggered": 0,
+          "trigger_rate_pct": 0.0,
+          "tasks_ir_mutated": 0
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "tasks_seen": 100,
+          "tasks_triggered": 61,
+          "trigger_rate_pct": 61.0,
+          "tasks_ir_mutated": 61
+        },
+        {
+          "pass": "tenon-m1-matmul-schedule",
+          "tasks_seen": 100,
+          "tasks_triggered": 37,
+          "trigger_rate_pct": 37.0,
+          "tasks_ir_mutated": 37
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "tasks_seen": 100,
+          "tasks_triggered": 100,
+          "trigger_rate_pct": 100.0,
+          "tasks_ir_mutated": 100
+        },
+        {
+          "pass": "tenon-structure-pruning",
+          "tasks_seen": 100,
+          "tasks_triggered": 0,
+          "trigger_rate_pct": 0.0,
+          "tasks_ir_mutated": 0
+        }
+      ],
+      "backend_summary": [
+        {
+          "backend_path": "scalar_streaming_1d",
+          "task_count": 45,
+          "beats_baseline": 45,
+          "geomean_speedup": 3.4991,
+          "min_speedup": 1.1547,
+          "max_speedup": 860.733,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "gemm_dot_mma2_sgmm",
+          "task_count": 37,
+          "beats_baseline": 37,
+          "geomean_speedup": 1.6521,
+          "min_speedup": 1.1265,
+          "max_speedup": 2.1586,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_transpose_halo_fuse_sw",
+          "task_count": 23,
+          "beats_baseline": 23,
+          "geomean_speedup": 7.0524,
+          "min_speedup": 2.5247,
+          "max_speedup": 21.512,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "scalar_lockstep_reduce_1d",
+          "task_count": 19,
+          "beats_baseline": 19,
+          "geomean_speedup": 2.8096,
+          "min_speedup": 1.1265,
+          "max_speedup": 41.068,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_std_pipe_fast_hoist",
+          "task_count": 12,
+          "beats_baseline": 12,
+          "geomean_speedup": 4.2138,
+          "min_speedup": 1.4213,
+          "max_speedup": 21.4925,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "scalar_vec4_fast",
+          "task_count": 10,
+          "beats_baseline": 10,
+          "geomean_speedup": 4.1267,
+          "min_speedup": 1.081,
+          "max_speedup": 860.733,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino2x3_mma2_bk8",
+          "task_count": 9,
+          "beats_baseline": 9,
+          "geomean_speedup": 2.9514,
+          "min_speedup": 1.4578,
+          "max_speedup": 4.906,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "scalar_lockstep_reduce_1d_fastloop",
+          "task_count": 9,
+          "beats_baseline": 9,
+          "geomean_speedup": 7.8668,
+          "min_speedup": 1.4578,
+          "max_speedup": 860.733,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_layer_norm_s1",
+          "task_count": 8,
+          "beats_baseline": 8,
+          "geomean_speedup": 3.8374,
+          "min_speedup": 1.1547,
+          "max_speedup": 21.4925,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino2x3_sgmm_bk16",
+          "task_count": 6,
+          "beats_baseline": 6,
+          "geomean_speedup": 1.6871,
+          "min_speedup": 1.3996,
+          "max_speedup": 2.163,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_max_3d_w1",
+          "task_count": 5,
+          "beats_baseline": 5,
+          "geomean_speedup": 6.3406,
+          "min_speedup": 1.4213,
+          "max_speedup": 21.512,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_transpose_wblk8",
+          "task_count": 4,
+          "beats_baseline": 4,
+          "geomean_speedup": 2.4689,
+          "min_speedup": 1.081,
+          "max_speedup": 5.2781,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino4x3_m10",
+          "task_count": 4,
+          "beats_baseline": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547,
+          "max_speedup": 1.5537,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino4x3_m11",
+          "task_count": 4,
+          "beats_baseline": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547,
+          "max_speedup": 1.5537,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino4x3_m12",
+          "task_count": 4,
+          "beats_baseline": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547,
+          "max_speedup": 1.5537,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_group_norm_s1",
+          "task_count": 4,
+          "beats_baseline": 4,
+          "geomean_speedup": 2.2165,
+          "min_speedup": 1.081,
+          "max_speedup": 5.2781,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "reduce_online_softmax_vec4",
+          "task_count": 4,
+          "beats_baseline": 4,
+          "geomean_speedup": 2.617,
+          "min_speedup": 1.6519,
+          "max_speedup": 8.799,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_group_norm_s2",
+          "task_count": 3,
+          "beats_baseline": 3,
+          "geomean_speedup": 1.9964,
+          "min_speedup": 1.081,
+          "max_speedup": 5.2781,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "norm_instance_norm_s0",
+          "task_count": 2,
+          "beats_baseline": 2,
+          "geomean_speedup": 1.5334,
+          "min_speedup": 1.4988,
+          "max_speedup": 1.5687,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_avg_3d_w1",
+          "task_count": 2,
+          "beats_baseline": 2,
+          "geomean_speedup": 8.6745,
+          "min_speedup": 8.5517,
+          "max_speedup": 8.799,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "scalar_single_thread",
+          "task_count": 2,
+          "beats_baseline": 2,
+          "geomean_speedup": 7.3384,
+          "min_speedup": 2.5056,
+          "max_speedup": 21.4925,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_std_k1p_sgmm",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 5.0443,
+          "min_speedup": 5.0443,
+          "max_speedup": 5.0443,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino2x3_mma2_bk16",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.1652,
+          "min_speedup": 1.1652,
+          "max_speedup": 1.1652,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "conv_wino2x3_sgmm_bk8",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 4.208,
+          "min_speedup": 4.208,
+          "max_speedup": 4.208,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_avg_2d_w2",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.4074,
+          "min_speedup": 1.4074,
+          "max_speedup": 1.4074,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_max_2d_w2",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 1.081,
+          "min_speedup": 1.081,
+          "max_speedup": 1.081,
+          "lagging_tasks": []
+        },
+        {
+          "backend_path": "pool_max_2d_w4",
+          "task_count": 1,
+          "beats_baseline": 1,
+          "geomean_speedup": 4.906,
+          "min_speedup": 4.906,
+          "max_speedup": 4.906,
+          "lagging_tasks": []
+        }
+      ],
+      "branch_summary": [
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_std_k1p_sgmm",
+          "task_count": 1,
+          "geomean_speedup": 5.0443,
+          "min_speedup": 5.0443
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_std_pipe_fast_hoist",
+          "task_count": 12,
+          "geomean_speedup": 4.2138,
+          "min_speedup": 1.4213
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_transpose_halo_fuse_sw",
+          "task_count": 23,
+          "geomean_speedup": 7.0524,
+          "min_speedup": 2.5247
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_transpose_wblk8",
+          "task_count": 4,
+          "geomean_speedup": 2.4689,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino2x3_mma2_bk16",
+          "task_count": 1,
+          "geomean_speedup": 1.1652,
+          "min_speedup": 1.1652
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino2x3_mma2_bk8",
+          "task_count": 9,
+          "geomean_speedup": 2.9514,
+          "min_speedup": 1.4578
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino2x3_sgmm_bk16",
+          "task_count": 6,
+          "geomean_speedup": 1.6871,
+          "min_speedup": 1.3996
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino2x3_sgmm_bk8",
+          "task_count": 1,
+          "geomean_speedup": 4.208,
+          "min_speedup": 4.208
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino4x3_m10",
+          "task_count": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino4x3_m11",
+          "task_count": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "MslKAlgebraConvTranslator",
+          "decision_branch": "conv_wino4x3_m12",
+          "task_count": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "MslKAlgebraGemmTranslator",
+          "decision_branch": "gemm_dot_mma2_sgmm",
+          "task_count": 37,
+          "geomean_speedup": 1.6521,
+          "min_speedup": 1.1265
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_group_norm_s1",
+          "task_count": 4,
+          "geomean_speedup": 2.2165,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_group_norm_s2",
+          "task_count": 3,
+          "geomean_speedup": 1.9964,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_instance_norm_s0",
+          "task_count": 2,
+          "geomean_speedup": 1.5334,
+          "min_speedup": 1.4988
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "norm_layer_norm_s1",
+          "task_count": 8,
+          "geomean_speedup": 3.8374,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_avg_2d_w2",
+          "task_count": 1,
+          "geomean_speedup": 1.4074,
+          "min_speedup": 1.4074
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_avg_3d_w1",
+          "task_count": 2,
+          "geomean_speedup": 8.6745,
+          "min_speedup": 8.5517
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_max_2d_w2",
+          "task_count": 1,
+          "geomean_speedup": 1.081,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_max_2d_w4",
+          "task_count": 1,
+          "geomean_speedup": 4.906,
+          "min_speedup": 4.906
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "pool_max_3d_w1",
+          "task_count": 5,
+          "geomean_speedup": 6.3406,
+          "min_speedup": 1.4213
+        },
+        {
+          "pass": "MslReduceNormTranslator",
+          "decision_branch": "reduce_online_softmax_vec4",
+          "task_count": 4,
+          "geomean_speedup": 2.617,
+          "min_speedup": 1.6519
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_lockstep_reduce_1d",
+          "task_count": 19,
+          "geomean_speedup": 2.8096,
+          "min_speedup": 1.1265
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_lockstep_reduce_1d_fastloop",
+          "task_count": 9,
+          "geomean_speedup": 7.8668,
+          "min_speedup": 1.4578
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_single_thread",
+          "task_count": 2,
+          "geomean_speedup": 7.3384,
+          "min_speedup": 2.5056
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_streaming_1d",
+          "task_count": 45,
+          "geomean_speedup": 3.4991,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "MslScalarTranslator",
+          "decision_branch": "scalar_vec4_fast",
+          "task_count": 10,
+          "geomean_speedup": 4.1267,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "canonicalize",
+          "decision_branch": "ir_simplified",
+          "task_count": 94,
+          "geomean_speedup": 2.8811,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "cse",
+          "decision_branch": "ir_simplified",
+          "task_count": 85,
+          "geomean_speedup": 2.7661,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "loop-invariant-code-motion",
+          "decision_branch": "ir_simplified",
+          "task_count": 52,
+          "geomean_speedup": 2.5782,
+          "min_speedup": 1.1265
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "epilogue_identity_folded",
+          "task_count": 13,
+          "geomean_speedup": 2.5017,
+          "min_speedup": 1.4074
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_group_norm_scheduled",
+          "task_count": 4,
+          "geomean_speedup": 2.2165,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_instance_norm_scheduled",
+          "task_count": 2,
+          "geomean_speedup": 1.5334,
+          "min_speedup": 1.4988
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "norm_layer_norm_scheduled",
+          "task_count": 8,
+          "geomean_speedup": 3.8374,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "tenon-algebraic-norm-fold",
+          "decision_branch": "online_softmax_scheduled",
+          "task_count": 4,
+          "geomean_speedup": 2.617,
+          "min_speedup": 1.6519
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "decision_branch": "no_tensor_mem_ops",
+          "task_count": 66,
+          "geomean_speedup": 3.6548,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "decision_branch": "vec1_scalar",
+          "task_count": 78,
+          "geomean_speedup": 2.7453,
+          "min_speedup": 1.1265
+        },
+        {
+          "pass": "tenon-contiguity-vec4",
+          "decision_branch": "vec4_aligned",
+          "task_count": 26,
+          "geomean_speedup": 2.9199,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_ct_halo",
+          "task_count": 4,
+          "geomean_speedup": 2.4689,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_ct_halo_fuse_sw",
+          "task_count": 23,
+          "geomean_speedup": 7.0524,
+          "min_speedup": 2.5247
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_std_implicit_gemm",
+          "task_count": 13,
+          "geomean_speedup": 4.2726,
+          "min_speedup": 1.4213
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino2x3",
+          "task_count": 17,
+          "geomean_speedup": 2.3422,
+          "min_speedup": 1.1652
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino4x3_m10",
+          "task_count": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino4x3_m11",
+          "task_count": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "tenon-m1-conv-schedule",
+          "decision_branch": "conv_wino4x3_m12",
+          "task_count": 4,
+          "geomean_speedup": 1.3234,
+          "min_speedup": 1.1547
+        },
+        {
+          "pass": "tenon-m1-matmul-schedule",
+          "decision_branch": "dot_sgmm_sb",
+          "task_count": 37,
+          "geomean_speedup": 1.6521,
+          "min_speedup": 1.1265
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "decision_branch": "exceeds_occupancy_cliff_half_occ",
+          "task_count": 7,
+          "geomean_speedup": 1.9224,
+          "min_speedup": 1.3996
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "decision_branch": "within_occupancy_cliff",
+          "task_count": 95,
+          "geomean_speedup": 3.1729,
+          "min_speedup": 1.081
+        },
+        {
+          "pass": "tenon-occupancy-cliff-cost",
+          "decision_branch": "zero_sram_full_occupancy",
+          "task_count": 61,
+          "geomean_speedup": 3.2801,
+          "min_speedup": 1.081
+        }
+      ],
+      "lagging_tasks": []
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "platform_id": "m1",
+  "hardware": "Apple M1 Max",
+  "source_snapshot": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+  "build_target": "m1",
+  "dsl": {
+    "frontend_dir": "platforms/m1/dsl/m1triton",
+    "package": "m1triton"
+  },
+  "compiler": {
+    "source_dir": "platforms/m1/compiler",
+    "shared": "template/compiler",
+    "target": "Metal"
+  },
+  "runtime_dir": "platforms/m1/runtime",
+  "verification": {
+    "checker": "platforms/m1/verification/msl_honeycomb_check.py",
+    "dump_checker": "template/verification/check_dump.py",
+    "dense_rule": "template/verification/validate_tile.py",
+    "historical_evidence": "template/verification/evidence/index.json"
+  },
+  "example": "platforms/m1/evals/bench_general_dsl_flagship.py",
+  "archived_records": [
+    "platforms/m1/results/flagship.json",
+    "platforms/m1/results/general_dsl.json",
+    "platforms/m1/results/heldout.json.gz",
+    "platforms/m1/results/heldout_correctness.json",
+    "platforms/m1/results/kb_l1.json.gz",
+    "platforms/m1/results/kb_l2.json.gz",
+    "platforms/m1/results/pass_summary.json"
+  ],
+  "run_settings": "benchmarks/frozen.json",
+  "record_index": "benchmarks/index.json"
+}

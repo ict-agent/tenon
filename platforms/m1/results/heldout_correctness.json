@@ -1,0 +1,1013 @@
+{
+  "schema_version": 1,
+  "mode": "correctness_only",
+  "platform": "apple_m1_max",
+  "torch_version": "2.15.0",
+  "roofline_spec": {
+    "theoretical_fp32_tflops": 10.4,
+    "theoretical_fp16_tflops": 10.4,
+    "theoretical_bw_gbs": 400.0,
+    "empirical_fp32_sgmm_tflops": 10.171,
+    "empirical_fp16_sgmm_tflops": 9.634,
+    "empirical_stream_bw_gbs": 373.83,
+    "empirical_fp32_ridge_flop_per_byte": 27.2076,
+    "empirical_fp16_ridge_flop_per_byte": 25.7711
+  },
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "dtypes": [
+    "float32",
+    "float16"
+  ],
+  "manifest_sha256": {
+    "__init__.py": "c85a936961be482fe443d65ab2bd41f129dcef16cfe9159efb468cf25176bdfd",
+    "schema.py": "f5e9ee219f6d83e10259fc3f8929096e993df92d66881c57e8860764d95dbb23",
+    "flashinfer_ops.py": "d4e8f73c3649d894a76ecd0938b8e70d1186e47e46902fade168c1e63cb263b8",
+    "liger_ops.py": "48f04aacd41f0d6d89dca9f55e2c62dd09aa9559ef6eff1366b922eb5836cd61",
+    "mlx_baselines.py": "a4f73634390ce663d772ccba730acb166dfe43e574cfc01df6a89adcb6cc5f72",
+    "definitions.py": "39c127e38e90359754e0ade31c15fe36700416bd98d433ea2c4151d1105002e9"
+  },
+  "ast_violations": {},
+  "summary": {
+    "total_ops": 34,
+    "passed": 34,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "zero_fallback_count": 34,
+    "telemetry_hit_count": 34,
+    "honeycomb_clean_count": 34,
+    "ast_violation_files": 0,
+    "flashinfer_passed": 14,
+    "flashinfer_total": 14,
+    "liger_passed": 20,
+    "liger_total": 20
+  },
+  "operators": [
+    {
+      "op_id": "01_mla_ragged_prefill_causal",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "signature": "(q[Tq,16,192], k[Tkv,16,192], v[Tkv,16,128], qo_indptr[B+1]:i32, kv_indptr[B+1]:i32, sm_scale:float) -> out[Tq,16,128]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0002441,
+      "max_rel_err": 83.4465027,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 13632,
+      "error": null
+    },
+    {
+      "op_id": "02_mla_paged_decode_ps1",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "signature": "(q_nope[B,16,512], q_pe[B,16,64], ckv_cache[P,1,512], kpe_cache[P,1,64], kv_indptr[B+1]:i32, kv_indices[N]:i32, sm_scale:float) -> out[B,16,512]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 6.1e-05,
+      "max_rel_err": 286.1022949,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_vec4_fast",
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19264,
+      "error": null
+    },
+    {
+      "op_id": "03_mla_paged_decode_ps64",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "signature": "(q_nope[B,16,512], q_pe[B,16,64], ckv_cache[P,64,512], kpe_cache[P,64,64], kv_indptr[B+1]:i32, kv_indices[N]:i32, kv_last_page_len[B]:i32, sm_scale:float) -> out[B,16,512]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 6.1e-05,
+      "max_rel_err": 10.8,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_vec4_fast",
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19520,
+      "error": null
+    },
+    {
+      "op_id": "04_mla_paged_prefill_causal",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "signature": "(q_nope[Tq,16,512], q_pe[Tq,16,64], ckv_cache[P,16,512], kpe_cache[P,16,64], qo_indptr[B+1]:i32, kv_indptr[B+1]:i32, kv_indices[N]:i32, kv_last_page_len[B]:i32, sm_scale:float) -> out[Tq,16,512]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0004883,
+      "max_rel_err": 935.792923,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19520,
+      "error": null
+    },
+    {
+      "op_id": "05_gdn_prefill_k_last",
+      "suite": "flashinfer_bench",
+      "category": "gdn",
+      "signature": "(q[T,4,128], k[T,4,128], v[T,8,128], init_state[B,8,128,128]:f32, A_log[8]:f32, a[T,8], dt_bias[8]:f32, b[T,8], cu_seqlens[B+1]:i32, scale:float) -> (out[T,8,128], final_state[B,8,128,128]:f32)",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 3.8e-06,
+      "max_rel_err": 0.2502182,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "06_gdn_decode_k_last",
+      "suite": "flashinfer_bench",
+      "category": "gdn",
+      "signature": "(q[B,1,4,128], k[B,1,4,128], v[B,1,8,128], state[B,8,128,128]:f32, A_log[8]:f32, a[B,1,8], dt_bias[8]:f32, b[B,1,8], scale:float) -> (out[B,1,8,128], next_state[B,8,128,128]:f32)",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1.9e-06,
+      "max_rel_err": 0.0328435,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "07_gdn_mtp_k_last",
+      "suite": "flashinfer_bench",
+      "category": "gdn",
+      "signature": "(q[B,8,4,128], k[B,8,4,128], v[B,8,8,128], state[B,8,128,128]:f32, A_log[8]:f32, a[B,8,8], dt_bias[8]:f32, b[B,8,8], scale:float) -> (out[B,8,8,128], next_state[B,8,128,128]:f32)",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 3.8e-06,
+      "max_rel_err": 0.2037402,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "08_dsa_paged_sparse_attn",
+      "suite": "flashinfer_bench",
+      "category": "sparse_attn",
+      "signature": "(q_nope[B,16,512], q_pe[B,16,64], ckv_cache[P,64,512], kpe_cache[P,64,64], page_table[B,M]:i32, topk_indices[B,128]:i32, sm_scale:float) -> out[B,16,512]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 6.1e-05,
+      "max_rel_err": 16.0,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_vec4_fast",
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 18176,
+      "error": null
+    },
+    {
+      "op_id": "09_gqa_ragged_prefill_d128",
+      "suite": "flashinfer_bench",
+      "category": "gqa",
+      "signature": "(q[Tq,16,128], k[Tkv,2,128], v[Tkv,2,128], cu_seqlens_q[B+1]:i32, cu_seqlens_k[B+1]:i32, sm_scale:float) -> out[Tq,16,128]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0002441,
+      "max_rel_err": 381.4697266,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19264,
+      "error": null
+    },
+    {
+      "op_id": "10_gqa_ragged_prefill_d64",
+      "suite": "flashinfer_bench",
+      "category": "gqa",
+      "signature": "(q[Tq,32,64], k[Tkv,8,64], v[Tkv,8,64], cu_seqlens_q[B+1]:i32, cu_seqlens_k[B+1]:i32, sm_scale:float) -> out[Tq,32,64]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0002441,
+      "max_rel_err": 452.9953003,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 15744,
+      "error": null
+    },
+    {
+      "op_id": "11_gqa_paged_decode_ps16",
+      "suite": "flashinfer_bench",
+      "category": "gqa",
+      "signature": "(q[B,32,128], k_cache[P,16,8,128], v_cache[P,16,8,128], kv_indptr[B+1]:i32, kv_indices[N]:i32, kv_last_page_len[B]:i32, sm_scale:float) -> out[B,32,128]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 6.1e-05,
+      "max_rel_err": 470.8766937,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 13344,
+      "error": null
+    },
+    {
+      "op_id": "12_mamba_ssu_decode",
+      "suite": "flashinfer_bench",
+      "category": "ssm",
+      "signature": "(state[B,32,64,64]:f32, x[B,32,64], dt[B,32], A[32]:f32, B_ssm[B,4,64], C_ssm[B,4,64], D_skip[32]:f32, z[B,32,64], dt_bias[32]:f32) -> (out[B,32,64], next_state[B,32,64,64]:f32)",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0001221,
+      "max_rel_err": 1.2389323,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "13_fused_add_rmsnorm",
+      "suite": "flashinfer_bench",
+      "category": "norm_rope",
+      "signature": "(x[2048,4096], residual[2048,4096], weight[4096], eps:float) -> (out[2048,4096], residual_out[2048,4096])",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0019531,
+      "max_rel_err": 0.0009737,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128,
+      "error": null
+    },
+    {
+      "op_id": "14_partial_rope_neox",
+      "suite": "flashinfer_bench",
+      "category": "norm_rope",
+      "signature": "(q[1024,32,128], k[1024,8,128], cos_cache[4096,32]:f32, sin_cache[4096,32]:f32, position_ids[1024]:i32) -> (q_out[1024,32,128], k_out[1024,8,128])",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0009766,
+      "max_rel_err": 0.0555556,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "15_fused_linear_cross_entropy",
+      "suite": "liger_kernel",
+      "category": "chunked_linear_loss",
+      "signature": "(hidden[512,1024], weight[16384,1024], target[512]:i32, ignore_index:int) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 2.9e-06,
+      "max_rel_err": 3e-07,
+      "dispatch_count_per_call": 5,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "gemm_dot_mma2_sgmm",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 9472,
+      "error": null
+    },
+    {
+      "op_id": "16_fused_linear_jsd",
+      "suite": "liger_kernel",
+      "category": "chunked_linear_loss",
+      "signature": "(student_hidden[256,1024], student_weight[8192,1024], teacher_hidden[256,1024], teacher_weight[8192,1024], shift_labels[256]:i32, beta:float, ignore_index:int) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 3e-07,
+      "max_rel_err": 5.29e-05,
+      "dispatch_count_per_call": 7,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "gemm_dot_mma2_sgmm",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 256,
+      "error": null
+    },
+    {
+      "op_id": "17_fused_linear_kl_div",
+      "suite": "liger_kernel",
+      "category": "chunked_linear_loss",
+      "signature": "(student_hidden[256,1024], student_weight[8192,1024], teacher_hidden[256,1024], teacher_weight[8192,1024], shift_labels[256]:i32, temperature:float, ignore_index:int) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 2e-07,
+      "max_rel_err": 6.2e-06,
+      "dispatch_count_per_call": 7,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "gemm_dot_mma2_sgmm",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 256,
+      "error": null
+    },
+    {
+      "op_id": "18_grpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "signature": "(policy_logits[8,64,4096], selected_ids[8,64]:i32, old_logps[8,64]:f32, ref_logps[8,64]:f32, advantages[8]:f32, completion_mask[8,64]:i32, clip_eps:float, beta:float) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1e-07,
+      "max_rel_err": 8e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128,
+      "error": null
+    },
+    {
+      "op_id": "19_dpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "signature": "(policy_chosen_logits[8,64,4096], policy_rejected_logits[8,64,4096], ref_chosen_logps[8]:f32, ref_rejected_logps[8]:f32, chosen_ids[8,64]:i32, rejected_ids[8,64]:i32, chosen_mask[8,64]:i32, rejected_mask[8,64]:i32, beta:float) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 9e-07,
+      "max_rel_err": 1.3e-06,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128,
+      "error": null
+    },
+    {
+      "op_id": "20_orpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "signature": "(chosen_logits[8,64,4096], rejected_logits[8,64,4096], chosen_ids[8,64]:i32, rejected_ids[8,64]:i32, chosen_mask[8,64]:i32, rejected_mask[8,64]:i32, beta:float) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1e-06,
+      "max_rel_err": 1e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "21_cpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "signature": "(chosen_logits[8,64,4096], rejected_logits[8,64,4096], chosen_ids[8,64]:i32, rejected_ids[8,64]:i32, chosen_mask[8,64]:i32, rejected_mask[8,64]:i32, beta:float, nll_weight:float) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1.9e-06,
+      "max_rel_err": 1e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "22_simpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "signature": "(chosen_logits[8,64,4096], rejected_logits[8,64,4096], chosen_ids[8,64]:i32, rejected_ids[8,64]:i32, chosen_mask[8,64]:i32, rejected_mask[8,64]:i32, beta:float, gamma:float) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 4e-07,
+      "max_rel_err": 5e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "23_kto_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "signature": "(policy_logits[16,64,4096], ref_logps[16]:f32, target_ids[16,64]:i32, completion_mask[16,64]:i32, is_desirable[16]:i32, kl_ref:float, beta:float, desirable_weight:float, undesirable_weight:float) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 2e-07,
+      "max_rel_err": 5e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128,
+      "error": null
+    },
+    {
+      "op_id": "24_cross_entropy_zloss_smooth",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "signature": "(logits[1024,16384], target[1024]:i32, ignore_index:int, label_smoothing:float, lse_square_scale:float, softcap:float) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1e-06,
+      "max_rel_err": 1e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 256,
+      "error": null
+    },
+    {
+      "op_id": "25_jsd_loss",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "signature": "(log_q[1024,16384], log_p[1024,16384], shift_labels[1024]:i32, beta:float, ignore_index:int) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 8e-07,
+      "max_rel_err": 3.9e-06,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128,
+      "error": null
+    },
+    {
+      "op_id": "26_kl_div_loss",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "signature": "(log_q[1024,16384], log_p[1024,16384], shift_labels[1024]:i32, ignore_index:int) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1e-07,
+      "max_rel_err": 1e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128,
+      "error": null
+    },
+    {
+      "op_id": "27_tvd_loss",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "signature": "(p[1024,16384], q[1024,16384], shift_labels[1024]:i32, ignore_index:int) -> loss[]:f32",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1e-07,
+      "max_rel_err": 1e-07,
+      "dispatch_count_per_call": 2,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128,
+      "error": null
+    },
+    {
+      "op_id": "28_sparsemax",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "signature": "(x[2048,1024]) -> out[2048,1024]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 1e-06,
+      "max_rel_err": 0.015625,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "29_qwen2vl_mrope_3d",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "signature": "(q[2,512,16,128], k[2,512,4,128], cos[3,2,512,128]:f32, sin[3,2,512,128]:f32) -> (q_out[2,512,16,128], k_out[2,512,4,128])",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0009766,
+      "max_rel_err": 0.0454545,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "30_llama4_rope",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "signature": "(q[2,512,32,128], k[2,512,8,128], freqs_cos[2,512,64]:f32, freqs_sin[2,512,64]:f32) -> (q_out[2,512,32,128], k_out[2,512,8,128])",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0009766,
+      "max_rel_err": 0.0555556,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_streaming_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "31_dynamic_tanh_dyt",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "signature": "(x[4,512,4096], alpha[1], weight[4096], bias[4096]) -> out[4,512,4096]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0009766,
+      "max_rel_err": 5.9604645,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "32_modulated_rmsnorm",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "signature": "(x[4,512,2048], weight[2048], scale_mod[4,2048], shift_mod[4,2048], eps:float) -> out[4,512,2048]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0039062,
+      "max_rel_err": 0.1179073,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 64,
+      "error": null
+    },
+    {
+      "op_id": "33_geglu",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "signature": "(a[4,512,4096], b[4,512,4096]) -> out[4,512,4096]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 0.0019531,
+      "max_rel_err": 0.0178571,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    },
+    {
+      "op_id": "34_multi_token_attention",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "signature": "(scores[2,16,256,256], conv_weight[16,1,3,3], conv_bias[16]) -> probs[2,16,256,256]",
+      "passed": true,
+      "status": "passed",
+      "seeds_tested": [
+        42,
+        123,
+        999
+      ],
+      "dtypes_tested": [
+        "float32",
+        "float16"
+      ],
+      "max_abs_err": 6.1e-05,
+      "max_rel_err": 0.0009634,
+      "dispatch_count_per_call": 1,
+      "zero_fallback": true,
+      "telemetry_hit": true,
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0,
+      "error": null
+    }
+  ]
+}

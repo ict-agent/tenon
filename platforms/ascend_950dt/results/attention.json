@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "target": "ascend_950dt",
+  "timestamp_utc": "2026-12-04T19:11:30Z",
+  "hardware": {
+    "device_name": "Ascend950DT_9582",
+    "cube_core_num": 32,
+    "vector_core_num": 64,
+    "l2_bytes": 134217728,
+    "total_memory_bytes": 98515812352,
+    "torch_version": "2.14.0+cpu",
+    "torch_npu_version": "2.14.0"
+  },
+  "sku_bf16_peak_tflops": 432.54,
+  "empirical_bf16_sol_tflops": 430.82,
+  "c1_fa2_s8192": {
+    "shape": {
+      "B": 2,
+      "H": 16,
+      "S": 8192,
+      "D": 128,
+      "causal": true,
+      "dtype": "bf16"
+    },
+    "external_baselines": [
+      {
+        "name": "cann_fusion_attention",
+        "ok": true,
+        "err": 0.0,
+        "warm": {
+          "median_ms": 1.39041,
+          "min_ms": 1.38858,
+          "p10_ms": 1.3889,
+          "p90_ms": 1.39215,
+          "spread_pct": 0.234,
+          "n_iters": 50,
+          "tflops": 395.39,
+          "pct_sku_peak": 91.41
+        },
+        "cold": {
+          "median_ms": 1.38885,
+          "min_ms": 1.38588,
+          "p10_ms": 1.38727,
+          "p90_ms": 1.39042,
+          "spread_pct": 0.227,
+          "n_iters": 50,
+          "tflops": 395.84,
+          "pct_sku_peak": 91.52
+        }
+      },
+      {
+        "name": "cann_fias",
+        "ok": true,
+        "err": 0.000244,
+        "warm": {
+          "median_ms": 1.52349,
+          "min_ms": 1.5203,
+          "p10_ms": 1.52143,
+          "p90_ms": 1.54808,
+          "spread_pct": 1.749,
+          "n_iters": 50,
+          "tflops": 360.85,
+          "pct_sku_peak": 83.43
+        },
+        "cold": {
+          "median_ms": 1.52412,
+          "min_ms": 1.51932,
+          "p10_ms": 1.52116,
+          "p90_ms": 1.5507,
+          "spread_pct": 1.938,
+          "n_iters": 50,
+          "tflops": 360.7,
+          "pct_sku_peak": 83.39
+        }
+      },
+      {
+        "name": "tilelang_fa2_128x64_simt",
+        "ok": true,
+        "vf_mode": "simt",
+        "err": 0.000488,
+        "bm": 128,
+        "bn": 64,
+        "warm": {
+          "median_ms": 194.93611,
+          "min_ms": 194.93285,
+          "p10_ms": 194.93379,
+          "p90_ms": 194.94009,
+          "spread_pct": 0.003,
+          "n_iters": 15,
+          "tflops": 2.82,
+          "pct_sku_peak": 0.65
+        },
+        "cold": {
+          "median_ms": 194.93669,
+          "min_ms": 194.93489,
+          "p10_ms": 194.93509,
+          "p90_ms": 194.93971,
+          "spread_pct": 0.002,
+          "n_iters": 15,
+          "tflops": 2.82,
+          "pct_sku_peak": 0.65
+        }
+      },
+      {
+        "name": "tilelang_fa2_128x128_simt",
+        "ok": true,
+        "vf_mode": "simt",
+        "err": 0.000244,
+        "bm": 128,
+        "bn": 128,
+        "warm": {
+          "median_ms": 189.36429,
+          "min_ms": 189.35385,
+          "p10_ms": 189.35579,
+          "p90_ms": 189.36949,
+          "spread_pct": 0.007,
+          "n_iters": 15,
+          "tflops": 2.9,
+          "pct_sku_peak": 0.67
+        },
+        "cold": {
+          "median_ms": 189.36081,
+          "min_ms": 189.35246,
+          "p10_ms": 189.35471,
+          "p90_ms": 189.36697,
+          "spread_pct": 0.006,
+          "n_iters": 15,
+          "tflops": 2.9,
+          "pct_sku_peak": 0.67
+        }
+      },
+      {
+        "name": "tilelang_fa2_128x128_reg_p2_simt",
+        "ok": true,
+        "vf_mode": "simt",
+        "err": 0.000244,
+        "bm": 128,
+        "bn": 128,
+        "warm": {
+          "median_ms": 189.37482,
+          "min_ms": 189.36401,
+          "p10_ms": 189.36766,
+          "p90_ms": 189.38269,
+          "spread_pct": 0.008,
+          "n_iters": 15,
+          "tflops": 2.9,
+          "pct_sku_peak": 0.67
+        },
+        "cold": {
+          "median_ms": 189.37274,
+          "min_ms": 189.36548,
+          "p10_ms": 189.36755,
+          "p90_ms": 189.37941,
+          "spread_pct": 0.006,
+          "n_iters": 15,
+          "tflops": 2.9,
+          "pct_sku_peak": 0.67
+        }
+      },
+      {
+        "name": "tilelang_fa2_128x128_simd_opt_s2",
+        "ok": true,
+        "vf_mode": "simd",
+        "err": 0.000244,
+        "bm": 128,
+        "bn": 128,
+        "warm": {
+          "median_ms": 8.49417,
+          "min_ms": 8.48632,
+          "p10_ms": 8.49022,
+          "p90_ms": 8.49812,
+          "spread_pct": 0.093,
+          "n_iters": 50,
+          "tflops": 64.72,
+          "pct_sku_peak": 14.96
+        },
+        "cold": {
+          "median_ms": 8.49515,
+          "min_ms": 8.48841,
+          "p10_ms": 8.49041,
+          "p90_ms": 8.49739,
+          "spread_pct": 0.082,
+          "n_iters": 50,
+          "tflops": 64.71,
+          "pct_sku_peak": 14.96
+        }
+      }
+    ],
+    "phylon_ablation_ladder": [
+      {
+        "stage_id": "F0_unfused_hbm_materialized",
+        "description": "Unfused HBM-materialized Q@K^T + mask + softmax + P@V via Phylon @jit",
+        "compiler_options": {},
+        "parity_3seed_max_abs_err": 0.003906,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 15.36271,
+          "min_ms": 15.32796,
+          "p10_ms": 15.32796,
+          "p90_ms": 15.37746,
+          "spread_pct": 0.322,
+          "n_iters": 5,
+          "tflops": 35.79,
+          "pct_sku_peak": 8.27
+        },
+        "cold": {
+          "median_ms": 15.37097,
+          "min_ms": 15.36123,
+          "p10_ms": 15.36123,
+          "p90_ms": 15.38507,
+          "spread_pct": 0.155,
+          "n_iters": 5,
+          "tflops": 35.77,
+          "pct_sku_peak": 8.27
+        }
+      },
+      {
+        "stage_id": "F1_fixpipe_ring_depth1_serial",
+        "description": "1:2 Fixpipe Ring + NZ(16), serialized Depth-1, sync L1, unit_flag=OFF, generic mask",
+        "compiler_options": {
+          "attn_depth1_serial": true,
+          "attn_disable_unit_flag": true,
+          "attn_disable_l1_prefetch": true,
+          "attn_disable_fast_score_mod": true
+        },
+        "parity_3seed_max_abs_err": 0.000488,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 3.26508,
+          "min_ms": 3.26431,
+          "p10_ms": 3.26458,
+          "p90_ms": 3.26599,
+          "spread_pct": 0.043,
+          "n_iters": 50,
+          "tflops": 168.37,
+          "pct_sku_peak": 38.93
+        },
+        "cold": {
+          "median_ms": 3.26553,
+          "min_ms": 3.26467,
+          "p10_ms": 3.26484,
+          "p90_ms": 3.26621,
+          "spread_pct": 0.042,
+          "n_iters": 50,
+          "tflops": 168.35,
+          "pct_sku_peak": 38.92
+        }
+      },
+      {
+        "stage_id": "F2_plus_async_l1_prefetch",
+        "description": "+ Async double-buffered L1 Q/K/V prefetch",
+        "compiler_options": {
+          "attn_depth1_serial": true,
+          "attn_disable_unit_flag": true,
+          "attn_disable_l1_prefetch": false,
+          "attn_disable_fast_score_mod": true
+        },
+        "parity_3seed_max_abs_err": 0.000488,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 3.26608,
+          "min_ms": 3.26519,
+          "p10_ms": 3.26549,
+          "p90_ms": 3.26762,
+          "spread_pct": 0.065,
+          "n_iters": 50,
+          "tflops": 168.32,
+          "pct_sku_peak": 38.91
+        },
+        "cold": {
+          "median_ms": 3.26638,
+          "min_ms": 3.26507,
+          "p10_ms": 3.26586,
+          "p90_ms": 3.26739,
+          "spread_pct": 0.047,
+          "n_iters": 50,
+          "tflops": 168.31,
+          "pct_sku_peak": 38.91
+        }
+      },
+      {
+        "stage_id": "F3_plus_unit_flag_and_fast_diag",
+        "description": "+ Hardware unit_flag(ENABLE_UPDATE) + branchless diagonal SimdVF",
+        "compiler_options": {
+          "attn_depth1_serial": true,
+          "attn_disable_unit_flag": false,
+          "attn_disable_l1_prefetch": false,
+          "attn_disable_fast_score_mod": false
+        },
+        "parity_3seed_max_abs_err": 0.000488,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 2.78491,
+          "min_ms": 2.78411,
+          "p10_ms": 2.7844,
+          "p90_ms": 2.78645,
+          "spread_pct": 0.074,
+          "n_iters": 50,
+          "tflops": 197.41,
+          "pct_sku_peak": 45.64
+        },
+        "cold": {
+          "median_ms": 2.78523,
+          "min_ms": 2.78414,
+          "p10_ms": 2.78448,
+          "p90_ms": 2.7861,
+          "spread_pct": 0.058,
+          "n_iters": 50,
+          "tflops": 197.38,
+          "pct_sku_peak": 45.63
+        }
+      },
+      {
+        "stage_id": "F4_full_phylon_depth2_ring",
+        "description": "+ Depth-2 QK^T(k+3) || PV(k) ring overlap & 2x L0C_O (Full Phylon default)",
+        "compiler_options": {},
+        "parity_3seed_max_abs_err": 0.000488,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 1.31901,
+          "min_ms": 1.31803,
+          "p10_ms": 1.31857,
+          "p90_ms": 1.31968,
+          "spread_pct": 0.084,
+          "n_iters": 50,
+          "tflops": 416.79,
+          "pct_sku_peak": 96.36
+        },
+        "cold": {
+          "median_ms": 1.31943,
+          "min_ms": 1.31878,
+          "p10_ms": 1.31892,
+          "p90_ms": 1.32022,
+          "spread_pct": 0.099,
+          "n_iters": 50,
+          "tflops": 416.66,
+          "pct_sku_peak": 96.33
+        }
+      }
+    ]
+  },
+  "c2_sparse_3in1_w256": {
+    "shape": {
+      "B": 4,
+      "H": 16,
+      "S": 4096,
+      "D": 128,
+      "W": 256,
+      "softcap": 50.0,
+      "dtype": "bf16"
+    },
+    "external_baselines": [
+      {
+        "name": "cann_sw_alibi_no_softcap",
+        "ok": true,
+        "note": "CANN lacks fused softcap; upper bound",
+        "warm": {
+          "median_ms": 0.26445,
+          "min_ms": 0.26125,
+          "p10_ms": 0.26283,
+          "p90_ms": 0.26676,
+          "spread_pct": 1.488,
+          "n_iters": 50,
+          "tflops": 125.88,
+          "pct_sku_peak": 29.1
+        },
+        "cold": {
+          "median_ms": 0.29158,
+          "min_ms": 0.28907,
+          "p10_ms": 0.28992,
+          "p90_ms": 0.29414,
+          "spread_pct": 1.447,
+          "n_iters": 50,
+          "tflops": 114.17,
+          "pct_sku_peak": 26.4
+        }
+      },
+      {
+        "name": "tilelang_sp3_128x64_simt",
+        "ok": true,
+        "vf_mode": "simt",
+        "err": 0.003906,
+        "bm": 128,
+        "bn": 64,
+        "warm": {
+          "median_ms": 13.36466,
+          "min_ms": 13.36405,
+          "p10_ms": 13.36406,
+          "p90_ms": 13.3672,
+          "spread_pct": 0.024,
+          "n_iters": 15,
+          "tflops": 2.49,
+          "pct_sku_peak": 0.58
+        },
+        "cold": {
+          "median_ms": 13.36504,
+          "min_ms": 13.36382,
+          "p10_ms": 13.36403,
+          "p90_ms": 13.36728,
+          "spread_pct": 0.024,
+          "n_iters": 15,
+          "tflops": 2.49,
+          "pct_sku_peak": 0.58
+        }
+      },
+      {
+        "name": "tilelang_sp3_128x128_simt",
+        "ok": false,
+        "vf_mode": "simt",
+        "error": "RuntimeError: parity FAILED err=1.30078125"
+      },
+      {
+        "name": "tilelang_sp3_128x64_simd_s2",
+        "ok": true,
+        "vf_mode": "simd",
+        "err": 0.003906,
+        "bm": 128,
+        "bn": 64,
+        "warm": {
+          "median_ms": 1.39831,
+          "min_ms": 1.39598,
+          "p10_ms": 1.39715,
+          "p90_ms": 1.39938,
+          "spread_pct": 0.159,
+          "n_iters": 50,
+          "tflops": 23.81,
+          "pct_sku_peak": 5.5
+        },
+        "cold": {
+          "median_ms": 1.39756,
+          "min_ms": 1.39632,
+          "p10_ms": 1.39669,
+          "p90_ms": 1.39843,
+          "spread_pct": 0.125,
+          "n_iters": 50,
+          "tflops": 23.82,
+          "pct_sku_peak": 5.51
+        }
+      },
+      {
+        "name": "tilelang_sp3_128x128_simd_s2",
+        "ok": true,
+        "vf_mode": "simd",
+        "err": 0.003906,
+        "bm": 128,
+        "bn": 128,
+        "warm": {
+          "median_ms": 1.10417,
+          "min_ms": 1.10339,
+          "p10_ms": 1.1036,
+          "p90_ms": 1.10544,
+          "spread_pct": 0.167,
+          "n_iters": 50,
+          "tflops": 30.15,
+          "pct_sku_peak": 6.97
+        },
+        "cold": {
+          "median_ms": 1.10406,
+          "min_ms": 1.10336,
+          "p10_ms": 1.10358,
+          "p90_ms": 1.10552,
+          "spread_pct": 0.176,
+          "n_iters": 50,
+          "tflops": 30.15,
+          "pct_sku_peak": 6.97
+        }
+      }
+    ],
+    "phylon_ablation_ladder": [
+      {
+        "stage_id": "P0_unpruned_dense_causal",
+        "description": "Disable structural window pruning (W=4096 full causal)",
+        "compiler_options": {},
+        "parity_3seed_max_abs_err": 0.0,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 2.84228,
+          "min_ms": 2.84132,
+          "p10_ms": 2.8417,
+          "p90_ms": 2.84351,
+          "spread_pct": 0.064,
+          "n_iters": 50,
+          "tflops": 11.71,
+          "pct_sku_peak": 2.71
+        },
+        "cold": {
+          "median_ms": 2.84246,
+          "min_ms": 2.84121,
+          "p10_ms": 2.84175,
+          "p90_ms": 2.84356,
+          "spread_pct": 0.064,
+          "n_iters": 50,
+          "tflops": 11.71,
+          "pct_sku_peak": 2.71
+        }
+      },
+      {
+        "stage_id": "P1_pruned_w256_depth1_serial",
+        "description": "+ Window pruning (W=256), serialized Depth-1, sync L1, unit_flag=OFF, generic mask",
+        "compiler_options": {
+          "attn_depth1_serial": true,
+          "attn_disable_unit_flag": true,
+          "attn_disable_l1_prefetch": true,
+          "attn_disable_fast_score_mod": true
+        },
+        "parity_3seed_max_abs_err": 0.003906,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 0.85167,
+          "min_ms": 0.85078,
+          "p10_ms": 0.85101,
+          "p90_ms": 0.85265,
+          "spread_pct": 0.193,
+          "n_iters": 50,
+          "tflops": 39.09,
+          "pct_sku_peak": 9.04
+        },
+        "cold": {
+          "median_ms": 0.85219,
+          "min_ms": 0.85131,
+          "p10_ms": 0.85166,
+          "p90_ms": 0.85292,
+          "spread_pct": 0.148,
+          "n_iters": 50,
+          "tflops": 39.06,
+          "pct_sku_peak": 9.03
+        }
+      },
+      {
+        "stage_id": "P2_plus_l1_prefetch_and_unit_flag",
+        "description": "+ Async double-buffered L1 prefetch & hardware unit_flag(ENABLE_UPDATE)",
+        "compiler_options": {
+          "attn_depth1_serial": true,
+          "attn_disable_unit_flag": false,
+          "attn_disable_l1_prefetch": false,
+          "attn_disable_fast_score_mod": true
+        },
+        "parity_3seed_max_abs_err": 0.003906,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 0.82864,
+          "min_ms": 0.82754,
+          "p10_ms": 0.82786,
+          "p90_ms": 0.82958,
+          "spread_pct": 0.208,
+          "n_iters": 50,
+          "tflops": 40.17,
+          "pct_sku_peak": 9.29
+        },
+        "cold": {
+          "median_ms": 0.82916,
+          "min_ms": 0.82841,
+          "p10_ms": 0.82864,
+          "p90_ms": 0.82995,
+          "spread_pct": 0.159,
+          "n_iters": 50,
+          "tflops": 40.15,
+          "pct_sku_peak": 9.28
+        }
+      },
+      {
+        "stage_id": "P3_plus_sp3_quadrant_simd",
+        "description": "+ Sp3Quad quadrant-pruned branchless ALiBi+Softcap SimdVF",
+        "compiler_options": {
+          "attn_depth1_serial": true,
+          "attn_disable_unit_flag": false,
+          "attn_disable_l1_prefetch": false,
+          "attn_disable_fast_score_mod": false
+        },
+        "parity_3seed_max_abs_err": 0.003906,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 0.41107,
+          "min_ms": 0.41035,
+          "p10_ms": 0.41058,
+          "p90_ms": 0.412,
+          "spread_pct": 0.347,
+          "n_iters": 50,
+          "tflops": 80.98,
+          "pct_sku_peak": 18.72
+        },
+        "cold": {
+          "median_ms": 0.412,
+          "min_ms": 0.4115,
+          "p10_ms": 0.41173,
+          "p90_ms": 0.4128,
+          "spread_pct": 0.258,
+          "n_iters": 50,
+          "tflops": 80.8,
+          "pct_sku_peak": 18.68
+        }
+      },
+      {
+        "stage_id": "P4_full_phylon_depth2_ring",
+        "description": "+ Depth-2 QK^T(k+3) || PV(k) ring overlap (Full Phylon default)",
+        "compiler_options": {},
+        "parity_3seed_max_abs_err": 0.003906,
+        "honeycomb_ok": true,
+        "warm": {
+          "median_ms": 0.21742,
+          "min_ms": 0.21641,
+          "p10_ms": 0.21671,
+          "p90_ms": 0.21834,
+          "spread_pct": 0.747,
+          "n_iters": 50,
+          "tflops": 153.11,
+          "pct_sku_peak": 35.4
+        },
+        "cold": {
+          "median_ms": 0.21876,
+          "min_ms": 0.21771,
+          "p10_ms": 0.21807,
+          "p90_ms": 0.21958,
+          "spread_pct": 0.691,
+          "n_iters": 50,
+          "tflops": 152.18,
+          "pct_sku_peak": 35.18
+        }
+      }
+    ]
+  },
+  "tilelang_version": "0.1.15",
+  "tilelang_auto_simdvf_diagnostics": {
+    "fa2_auto_simdvf_parallel_reduce": {
+      "ok": false,
+      "error": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.max(M_ub[i], M_blk_ub[i])"
+    }
+  },
+  "protocol": {
+    "timer": "bench_do_bench (stream-pipelined torch.npu.Event, no per-iter sync)",
+    "cold_l2_flush_bytes": 276824064,
+    "cold_l2_flush_mib": 264,
+    "parity_seeds": [
+      42,
+      123,
+      999
+    ]
+  }
+}

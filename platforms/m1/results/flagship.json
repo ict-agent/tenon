@@ -1,0 +1,586 @@
+{
+  "schema_version": "m1_flagship_gpu_event_v3",
+  "timestamp_utc": "2026-12-08T03:54:47.676614+00:00",
+  "git_head": "1225f63",
+  "device": "Apple M1 Max",
+  "versions": {
+    "pytorch": "2.15.0",
+    "mlx": "0.32.5",
+    "ggml": "0.17.0",
+    "tinygrad": "0.14.0"
+  },
+  "roofline_spec": {
+    "theoretical_fp32_tflops": 10.4,
+    "theoretical_fp16_tflops": 10.4,
+    "theoretical_bw_gbs": 400.0,
+    "empirical_fp32_sgmm_tflops": 10.171,
+    "empirical_fp16_sgmm_tflops": 9.634,
+    "empirical_stream_bw_gbs": 373.83,
+    "empirical_fp32_ridge_flop_per_byte": 27.2076,
+    "empirical_fp16_ridge_flop_per_byte": 25.7711
+  },
+  "ast_macro_violations": [],
+  "timing_mode": "gpu_event",
+  "summary": {
+    "geomean_vs_best_external": 2.101,
+    "geomean_vs_best_external_strict": 2.05,
+    "geomean_vs_mlx": 4.345,
+    "geomean_vs_pytorch_mps_best": 6.414,
+    "per_case_speedup_vs_best": {
+      "01_GEMM_4096_FP32": 1.073,
+      "02_FlashAttention2_GQA_Causal": 1.509,
+      "03_FusedMoE_GroupedGEMM": 1.625,
+      "04_SparseAttention_W128_ALiBi_Softcap": 3.454,
+      "05_DeepSeek_mHC_Sinkhorn20_4x4": 4.888,
+      "06_Conv2D_AlexNet_11x11_s4": 1.934
+    },
+    "per_case_speedup_strict": {
+      "01_GEMM_4096_FP32": 1.073,
+      "02_FlashAttention2_GQA_Causal": 1.401,
+      "03_FusedMoE_GroupedGEMM": 1.594,
+      "04_SparseAttention_W128_ALiBi_Softcap": 3.454,
+      "05_DeepSeek_mHC_Sinkhorn20_4x4": 4.629,
+      "06_Conv2D_AlexNet_11x11_s4": 1.934
+    }
+  },
+  "cases": [
+    {
+      "case": "01_GEMM_4096_FP32",
+      "unit": "TFLOPS",
+      "general_config": {
+        "bm": 64,
+        "bn": 64,
+        "bk": 16,
+        "num_sg": 4,
+        "swizzle_w": 8
+      },
+      "compiler_info": {
+        "translator": "MslKAlgebraGemmTranslator",
+        "backend_path": "gemm_dot_mma2_sgmm",
+        "op_family": "gemm",
+        "tg_dims": [
+          128,
+          1,
+          1
+        ],
+        "vec_width": 4,
+        "fast_math": true,
+        "honeycomb_ok": true,
+        "honeycomb_errors": [],
+        "static_tg_bytes": 9472,
+        "exceeds_16kb_cliff": false,
+        "barrier_count": 6,
+        "loop_barrier_count": 2,
+        "msl_lines": 313,
+        "has_sgmm_mma": true,
+        "has_float4_load": true,
+        "tenon_tile_smem_used": false
+      },
+      "seed_max_abs_err": {
+        "42": 0.0,
+        "123": 0.0,
+        "999": 0.0
+      },
+      "correctness_3seeds": true,
+      "phylon": {
+        "ms": 16.8794,
+        "metric": 8.142,
+        "mfu_pct": 78.29,
+        "mbu_pct": 2.98,
+        "nominal_roof_pct": 78.29,
+        "empirical_sol_pct": 80.06,
+        "pct_of_old_macro": 99.63
+      },
+      "best_external": {
+        "name": "ggml-metal (0.17.0, b20)",
+        "ms": 18.1077,
+        "metric": 7.59,
+        "speedup_phylon_vs_best": 1.073,
+        "strict_protocol_speedup": 1.073
+      },
+      "speedup_vs_mlx": 1.094,
+      "speedup_vs_mps_best": 1.084,
+      "external_baselines": {
+        "ggml_metal_b20": {
+          "ms": 18.1077,
+          "metric": 7.59
+        },
+        "ggml_metal_b40": {
+          "ms": 18.984,
+          "metric": 7.24
+        },
+        "pytorch_mps": {
+          "ms": 18.2893,
+          "metric": 7.515
+        },
+        "mlx": {
+          "ms": 18.4616,
+          "metric": 7.445
+        }
+      }
+    },
+    {
+      "case": "02_FlashAttention2_GQA_Causal",
+      "unit": "TFLOPS",
+      "general_config": {
+        "bm": 64,
+        "bn": 32,
+        "bk": 64,
+        "num_sg": 4
+      },
+      "compiler_info": {
+        "translator": "MslOnlineAttnLifter",
+        "backend_path": "ssa_idiom_lift_split_m_sgmm",
+        "op_family": "attention",
+        "tg_dims": [
+          128,
+          1,
+          1
+        ],
+        "vec_width": 2,
+        "fast_math": true,
+        "honeycomb_ok": true,
+        "honeycomb_errors": [],
+        "static_tg_bytes": 4352,
+        "exceeds_16kb_cliff": false,
+        "barrier_count": 5,
+        "loop_barrier_count": 4,
+        "msl_lines": 625,
+        "has_sgmm_mma": true,
+        "has_float4_load": true,
+        "tenon_tile_smem_used": false
+      },
+      "seed_max_abs_err": {
+        "42": 2e-06,
+        "123": 2e-06,
+        "999": 2e-06
+      },
+      "correctness_3seeds": true,
+      "phylon": {
+        "ms": 1.3054,
+        "metric": 6.58,
+        "mfu_pct": 63.27,
+        "mbu_pct": 8.03,
+        "nominal_roof_pct": 63.27,
+        "empirical_sol_pct": 64.7,
+        "pct_of_old_macro": 114.44
+      },
+      "best_external": {
+        "name": "Apple MLX 0.32.5 (fast.sdpa)",
+        "ms": 1.9699,
+        "metric": 4.361,
+        "speedup_phylon_vs_best": 1.509,
+        "strict_protocol_speedup": 1.401
+      },
+      "speedup_vs_mlx": 1.509,
+      "speedup_vs_mps_best": 1.714,
+      "external_baselines": {
+        "mlx_sdpa_b4": {
+          "ms": 1.9699,
+          "metric": 4.361
+        },
+        "mlx_sdpa_b12": {
+          "ms": 2.3795,
+          "metric": 3.61
+        },
+        "phylon_b12": {
+          "ms": 1.698,
+          "metric": 5.059
+        },
+        "pytorch_mps_sdpa": {
+          "ms": 2.2377,
+          "metric": 3.839
+        },
+        "ggml_metal_b20": {
+          "ms": 3.1272,
+          "metric": 2.747
+        }
+      }
+    },
+    {
+      "case": "03_FusedMoE_GroupedGEMM",
+      "unit": "TFLOPS",
+      "general_config": {
+        "bm": 32,
+        "bn": 64,
+        "bk": 16,
+        "num_sg": 4,
+        "group_n": 16,
+        "contiguous_k": 1,
+        "grid_mode": "flat1d_grouped_n_zero_sync"
+      },
+      "compiler_info": {
+        "translator": "MslTilePipelineTranslator",
+        "backend_path": "tile_ssa_sgmm_pipeline",
+        "op_family": "tile_matmul_pipeline",
+        "tg_dims": [
+          128,
+          1,
+          1
+        ],
+        "vec_width": 1,
+        "fast_math": true,
+        "honeycomb_ok": true,
+        "honeycomb_errors": [],
+        "static_tg_bytes": 6912,
+        "exceeds_16kb_cliff": false,
+        "barrier_count": 13,
+        "loop_barrier_count": 8,
+        "msl_lines": 846,
+        "has_sgmm_mma": true,
+        "has_float4_load": true,
+        "tenon_tile_smem_used": true
+      },
+      "seed_max_abs_err": {
+        "42": 0.0,
+        "123": 0.0,
+        "999": 0.0
+      },
+      "correctness_3seeds": true,
+      "phylon": {
+        "ms": 1.0992,
+        "metric": 7.815,
+        "mfu_pct": 75.14,
+        "mbu_pct": 20.99,
+        "nominal_roof_pct": 75.14,
+        "empirical_sol_pct": 76.83,
+        "pct_of_old_macro": 117.03
+      },
+      "best_external": {
+        "name": "ggml-metal (0.17.0, b20)",
+        "ms": 1.7865,
+        "metric": 4.808,
+        "speedup_phylon_vs_best": 1.625,
+        "strict_protocol_speedup": 1.594
+      },
+      "speedup_vs_mlx": 1.736,
+      "speedup_vs_mps_best": 1.836,
+      "external_baselines": {
+        "ggml_metal_b20": {
+          "ms": 1.7865,
+          "metric": 4.808
+        },
+        "ggml_metal_b40": {
+          "ms": 1.7527,
+          "metric": 4.901
+        },
+        "phylon_b12": {
+          "ms": 1.5412,
+          "metric": 5.574
+        },
+        "mlx_gather_mm_b4": {
+          "ms": 1.9078,
+          "metric": 4.503
+        },
+        "mlx_gather_mm_b12": {
+          "ms": 2.0851,
+          "metric": 4.12
+        },
+        "pytorch_grouped_mm_b4": {
+          "ms": 2.0178,
+          "metric": 4.257
+        },
+        "pytorch_grouped_mm_b12": {
+          "ms": 2.4117,
+          "metric": 3.562
+        }
+      }
+    },
+    {
+      "case": "04_SparseAttention_W128_ALiBi_Softcap",
+      "unit": "TFLOPS",
+      "general_config": {
+        "bm": 16,
+        "bn": 32,
+        "bk": 64,
+        "num_sg": 2
+      },
+      "compiler_info": {
+        "translator": "MslOnlineAttnLifter",
+        "backend_path": "ssa_idiom_lift_split_m_sgmm",
+        "op_family": "attention",
+        "tg_dims": [
+          64,
+          1,
+          1
+        ],
+        "vec_width": 2,
+        "fast_math": true,
+        "honeycomb_ok": true,
+        "honeycomb_errors": [],
+        "static_tg_bytes": 4352,
+        "exceeds_16kb_cliff": false,
+        "barrier_count": 6,
+        "loop_barrier_count": 6,
+        "msl_lines": 596,
+        "has_sgmm_mma": true,
+        "has_float4_load": true,
+        "tenon_tile_smem_used": false
+      },
+      "seed_max_abs_err": {
+        "42": 8e-06,
+        "123": 1.1e-05,
+        "999": 8e-06
+      },
+      "correctness_3seeds": true,
+      "phylon": {
+        "ms": 0.1205,
+        "metric": 4.179,
+        "mfu_pct": 40.18,
+        "mbu_pct": 34.81,
+        "nominal_roof_pct": 40.18,
+        "empirical_sol_pct": 41.09,
+        "pct_of_old_macro": 111.43
+      },
+      "best_external": {
+        "name": "ggml-metal (0.17.0, b20, Gemma-2)",
+        "ms": 0.4163,
+        "metric": 1.21,
+        "speedup_phylon_vs_best": 3.454,
+        "strict_protocol_speedup": 3.454
+      },
+      "speedup_vs_mlx": 13.413,
+      "speedup_vs_mps_best": 43.457,
+      "external_baselines": {
+        "ggml_metal_b20_f32": {
+          "ms": 0.4163,
+          "metric": 1.21
+        },
+        "ggml_metal_b40_f32": {
+          "ms": 0.437,
+          "metric": 1.152
+        },
+        "ggml_metal_b20_f16kv": {
+          "ms": 0.3881,
+          "metric": 1.298
+        },
+        "mlx_compile": {
+          "ms": 1.6169,
+          "metric": 0.311
+        },
+        "pytorch_mps_eager": {
+          "ms": 5.2383,
+          "metric": 0.096
+        }
+      }
+    },
+    {
+      "case": "05_DeepSeek_mHC_Sinkhorn20_4x4",
+      "unit": "GB/s",
+      "general_config": {
+        "block": 256,
+        "iters": 20
+      },
+      "compiler_info": {
+        "translator": "MslScalarTranslator",
+        "backend_path": "scalar_streaming_1d",
+        "op_family": "elementwise",
+        "tg_dims": [
+          256,
+          1,
+          1
+        ],
+        "vec_width": 1,
+        "fast_math": true,
+        "honeycomb_ok": true,
+        "honeycomb_errors": [],
+        "static_tg_bytes": 0,
+        "exceeds_16kb_cliff": false,
+        "barrier_count": 0,
+        "loop_barrier_count": 0,
+        "msl_lines": 76,
+        "has_sgmm_mma": false,
+        "has_float4_load": true,
+        "tenon_tile_smem_used": false
+      },
+      "seed_max_abs_err": {
+        "42": 0.0,
+        "123": 0.0,
+        "999": 0.0
+      },
+      "correctness_3seeds": true,
+      "phylon": {
+        "ms": 0.1245,
+        "metric": 269.51,
+        "mfu_pct": 29.48,
+        "mbu_pct": 67.38,
+        "nominal_roof_pct": 67.38,
+        "empirical_sol_pct": 72.1,
+        "pct_of_old_macro": 95.22
+      },
+      "best_external": {
+        "name": "tinygrad 0.14.0 (DEV=METAL, BEAM=4)",
+        "ms": 0.6085,
+        "metric": 55.14,
+        "speedup_phylon_vs_best": 4.888,
+        "strict_protocol_speedup": 4.629
+      },
+      "speedup_vs_mlx": 72.15,
+      "speedup_vs_mps_best": 242.82,
+      "external_baselines": {
+        "tinygrad_beam4_n44": {
+          "gpu_span_ms": 0.6085,
+          "gpu_ksum_ms": 0.5763,
+          "batched_wall_ms": 0.6342,
+          "gbs_span": 55.14,
+          "gbs_ksum": 58.22,
+          "max_abs_err": 2e-07
+        },
+        "tinygrad_beam0_44n": {
+          "gpu_span_ms": 0.6694,
+          "gpu_ksum_ms": 0.6386,
+          "batched_wall_ms": 0.6943,
+          "gbs_span": 50.12,
+          "gbs_ksum": 52.55,
+          "max_abs_err": 2e-07
+        },
+        "pytorch_inductor_chunk2_soa_ref": {
+          "ms": 0.7878,
+          "metric": 42.59
+        },
+        "mlx_compile_flagship": {
+          "ms": 8.9799,
+          "metric": 3.74
+        },
+        "mlx_compile_44n_add4_ref": {
+          "ms": 4.4679,
+          "metric": 7.51
+        },
+        "pytorch_mps_eager": {
+          "ms": 30.2218,
+          "metric": 1.11
+        }
+      }
+    },
+    {
+      "case": "06_Conv2D_AlexNet_11x11_s4",
+      "unit": "TFLOPS",
+      "general_config": {
+        "bm": 96,
+        "bn": 64,
+        "bk": 16,
+        "num_sg": 12
+      },
+      "compiler_info": {
+        "translator": "MslTilePipelineTranslator",
+        "backend_path": "tile_ssa_sgmm_pipeline",
+        "op_family": "tile_matmul_pipeline",
+        "tg_dims": [
+          384,
+          1,
+          1
+        ],
+        "vec_width": 1,
+        "fast_math": true,
+        "honeycomb_ok": true,
+        "honeycomb_errors": [],
+        "static_tg_bytes": 8704,
+        "exceeds_16kb_cliff": false,
+        "barrier_count": 8,
+        "loop_barrier_count": 4,
+        "msl_lines": 762,
+        "has_sgmm_mma": true,
+        "has_float4_load": true,
+        "tenon_tile_smem_used": true
+      },
+      "seed_max_abs_err": {
+        "42": 0.000122,
+        "123": 0.000114,
+        "999": 0.000145
+      },
+      "correctness_3seeds": true,
+      "phylon": {
+        "ms": 10.4577,
+        "metric": 5.161,
+        "mfu_pct": 49.63,
+        "mbu_pct": 10.8,
+        "nominal_roof_pct": 49.63,
+        "empirical_sol_pct": 50.74,
+        "pct_of_old_macro": 164.44
+      },
+      "best_external": {
+        "name": "PyTorch MPSGraph (NHWC channels_last)",
+        "ms": 20.225,
+        "metric": 2.669,
+        "speedup_phylon_vs_best": 1.934,
+        "strict_protocol_speedup": 1.934
+      },
+      "speedup_vs_mlx": 2.426,
+      "speedup_vs_mps_best": 1.934,
+      "external_baselines": {
+        "pytorch_mps_nhwc": {
+          "ms": 20.225,
+          "metric": 2.669
+        },
+        "pytorch_mps_nchw": {
+          "ms": 31.0309,
+          "metric": 1.739
+        },
+        "mlx_conv2d_nhwc": {
+          "ms": 25.375,
+          "metric": 2.127
+        }
+      }
+    }
+  ],
+  "raw_ggml": {
+    "b20": {
+      "gemm_f32_ms": 18.107708,
+      "fa2_f32_ms": 3.127167,
+      "fa2_f16kv_ms": 2.8152,
+      "moe_f32_ms": 1.786542,
+      "sparse_f32_ms": 0.416256,
+      "sparse_f16kv_ms": 0.388106
+    },
+    "b40": {
+      "gemm_f32_ms": 18.984,
+      "fa2_f32_ms": 3.052696,
+      "fa2_f16kv_ms": 2.716758,
+      "moe_f32_ms": 1.752667,
+      "sparse_f32_ms": 0.43698,
+      "sparse_f16kv_ms": 0.425081
+    }
+  },
+  "raw_b12_checks": {
+    "fa2": {
+      "phylon": 1.6979548612046833,
+      "mlx_sdpa": 2.3794652915967163,
+      "mps_sdpa": 2.785644097457407
+    },
+    "moe": {
+      "phylon": 1.541161458590068,
+      "mlx_gather_mm": 2.0851302500280626,
+      "mps_grouped_mm": 2.411687499867791
+    }
+  },
+  "raw_tinygrad_mhc": {
+    "version": "0.14.0",
+    "backend": "DEV=METAL",
+    "n44_rcp_chunk20_beam4": {
+      "gpu_span_ms": 0.6085,
+      "gpu_ksum_ms": 0.5763,
+      "batched_wall_ms": 0.6342,
+      "gbs_span": 55.14,
+      "gbs_ksum": 58.22,
+      "max_abs_err": 2e-07
+    },
+    "44n_add4_chunk20_beam0": {
+      "gpu_span_ms": 0.6694,
+      "gpu_ksum_ms": 0.6386,
+      "batched_wall_ms": 0.6943,
+      "gbs_span": 50.12,
+      "gbs_ksum": 52.55,
+      "max_abs_err": 2e-07
+    }
+  },
+  "verification": {
+    "build_warnings": 0,
+    "build_errors": 0,
+    "guardrails": "ALL PASSED (5 frozen files SHA-256 verified)",
+    "pytest_m1": "188 passed in 33.27s",
+    "heldout_3seed_spotcheck": "11/11 unique FlashInfer+Liger ops PASS (zero_fallback, honeycomb_clean)",
+    "ast_macro_violations": 0,
+    "honeycomb_all_safe": true,
+    "correctness_3seeds_all_pass": true
+  }
+}

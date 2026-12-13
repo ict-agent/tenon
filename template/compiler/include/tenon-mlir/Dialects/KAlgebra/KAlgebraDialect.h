@@ -1,0 +1,8 @@
+#ifndef TENON_MLIR_DIALECTS_KALGEBRA_KALGEBRADIALECT_H
+#define TENON_MLIR_DIALECTS_KALGEBRA_KALGEBRADIALECT_H
+
+#include "mlir/IR/Dialect.h"
+
+#include "tenon-mlir/Dialects/KAlgebra/KAlgebraDialect.h.inc"
+
+#endif // TENON_MLIR_DIALECTS_KALGEBRA_KALGEBRADIALECT_H

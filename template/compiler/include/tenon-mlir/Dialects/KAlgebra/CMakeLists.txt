@@ -1,0 +1,6 @@
+set(LLVM_TARGET_DEFINITIONS KAlgebraDialect.td)
+mlir_tablegen(KAlgebraDialect.h.inc -gen-dialect-decls -dialect=kalgebra)
+mlir_tablegen(KAlgebraDialect.cpp.inc -gen-dialect-defs -dialect=kalgebra)
+mlir_tablegen(KAlgebraOps.h.inc -gen-op-decls)
+mlir_tablegen(KAlgebraOps.cpp.inc -gen-op-defs)
+add_public_tablegen_target(KAlgebraIncGen)

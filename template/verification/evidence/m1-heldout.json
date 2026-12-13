@@ -1,0 +1,355 @@
+{
+  "operators": [
+    {
+      "op_id": "01_mla_ragged_prefill_causal",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 11072
+    },
+    {
+      "op_id": "02_mla_paged_decode_ps1",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "backend_paths": [
+        "scalar_vec4_fast",
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19264
+    },
+    {
+      "op_id": "03_mla_paged_decode_ps64",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "backend_paths": [
+        "scalar_vec4_fast",
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19520
+    },
+    {
+      "op_id": "04_mla_paged_prefill_causal",
+      "suite": "flashinfer_bench",
+      "category": "mla",
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19520
+    },
+    {
+      "op_id": "05_gdn_prefill_k_last",
+      "suite": "flashinfer_bench",
+      "category": "gdn",
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "06_gdn_decode_k_last",
+      "suite": "flashinfer_bench",
+      "category": "gdn",
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "07_gdn_mtp_k_last",
+      "suite": "flashinfer_bench",
+      "category": "gdn",
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "08_dsa_paged_sparse_attn",
+      "suite": "flashinfer_bench",
+      "category": "sparse_attn",
+      "backend_paths": [
+        "scalar_vec4_fast",
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 18176
+    },
+    {
+      "op_id": "09_gqa_ragged_prefill_d128",
+      "suite": "flashinfer_bench",
+      "category": "gqa",
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 19264
+    },
+    {
+      "op_id": "10_gqa_ragged_prefill_d64",
+      "suite": "flashinfer_bench",
+      "category": "gqa",
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 15744
+    },
+    {
+      "op_id": "11_gqa_paged_decode_ps16",
+      "suite": "flashinfer_bench",
+      "category": "gqa",
+      "backend_paths": [
+        "tile_ssa_sgmm_pipeline"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 13344
+    },
+    {
+      "op_id": "12_mamba_ssu_decode",
+      "suite": "flashinfer_bench",
+      "category": "ssm",
+      "backend_paths": [
+        "scalar_lockstep_reduce_2d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "13_fused_add_rmsnorm",
+      "suite": "flashinfer_bench",
+      "category": "norm_rope",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128
+    },
+    {
+      "op_id": "14_partial_rope_neox",
+      "suite": "flashinfer_bench",
+      "category": "norm_rope",
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "15_fused_linear_cross_entropy",
+      "suite": "liger_kernel",
+      "category": "chunked_linear_loss",
+      "backend_paths": [
+        "gemm_dot_mma2_sgmm",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 9472
+    },
+    {
+      "op_id": "16_fused_linear_jsd",
+      "suite": "liger_kernel",
+      "category": "chunked_linear_loss",
+      "backend_paths": [
+        "gemm_dot_mma2_sgmm",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 256
+    },
+    {
+      "op_id": "17_fused_linear_kl_div",
+      "suite": "liger_kernel",
+      "category": "chunked_linear_loss",
+      "backend_paths": [
+        "gemm_dot_mma2_sgmm",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 256
+    },
+    {
+      "op_id": "18_grpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128
+    },
+    {
+      "op_id": "19_dpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128
+    },
+    {
+      "op_id": "20_orpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "21_cpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "22_simpo_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "23_kto_loss",
+      "suite": "liger_kernel",
+      "category": "alignment_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d",
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128
+    },
+    {
+      "op_id": "24_cross_entropy_zloss_smooth",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 256
+    },
+    {
+      "op_id": "25_jsd_loss",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128
+    },
+    {
+      "op_id": "26_kl_div_loss",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128
+    },
+    {
+      "op_id": "27_tvd_loss",
+      "suite": "liger_kernel",
+      "category": "divergence_loss",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d_fastloop"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 128
+    },
+    {
+      "op_id": "28_sparsemax",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "29_qwen2vl_mrope_3d",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "30_llama4_rope",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "backend_paths": [
+        "scalar_streaming_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "31_dynamic_tanh_dyt",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "32_modulated_rmsnorm",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 64
+    },
+    {
+      "op_id": "33_geglu",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "backend_paths": [
+        "scalar_vec4_fast"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    },
+    {
+      "op_id": "34_multi_token_attention",
+      "suite": "liger_kernel",
+      "category": "posttrain_norm_act_attn",
+      "backend_paths": [
+        "scalar_lockstep_reduce_1d"
+      ],
+      "honeycomb_ok": true,
+      "max_static_tg_bytes": 0
+    }
+  ]
+}

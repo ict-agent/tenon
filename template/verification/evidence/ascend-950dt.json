@@ -1,0 +1,145 @@
+{
+  "platform": "ascend_950dt",
+  "arch": "dav-3510",
+  "timestamp_utc": "2026-12-02T06:26:18Z",
+  "git_base_commit": "33a754a",
+  "layer1_algebraic_and_mlir_proofs": {
+    "dav3510_formal_proofs": {
+      "total": 8,
+      "passed": 8,
+      "proofs": {
+        "fractal_bijections": {
+          "ok": true,
+          "bijections_verified": 9
+        },
+        "l0c2ub_dual_partition": {
+          "ok": true,
+          "tiles_verified": 6,
+          "details": [
+            {
+              "tile": "32x64",
+              "l0c_bytes": 8192,
+              "ub_per_aiv_fp32_bytes": 4096,
+              "db_l0c_legal": true,
+              "db_ub_simd_legal": true,
+              "db_ub_simt_legal": true
+            },
+            {
+              "tile": "64x64",
+              "l0c_bytes": 16384,
+              "ub_per_aiv_fp32_bytes": 8192,
+              "db_l0c_legal": true,
+              "db_ub_simd_legal": true,
+              "db_ub_simt_legal": true
+            },
+            {
+              "tile": "64x128",
+              "l0c_bytes": 32768,
+              "ub_per_aiv_fp32_bytes": 16384,
+              "db_l0c_legal": true,
+              "db_ub_simd_legal": true,
+              "db_ub_simt_legal": true
+            },
+            {
+              "tile": "128x128",
+              "l0c_bytes": 65536,
+              "ub_per_aiv_fp32_bytes": 32768,
+              "db_l0c_legal": true,
+              "db_ub_simd_legal": true,
+              "db_ub_simt_legal": true
+            },
+            {
+              "tile": "128x256",
+              "l0c_bytes": 131072,
+              "ub_per_aiv_fp32_bytes": 65536,
+              "db_l0c_legal": true,
+              "db_ub_simd_legal": true,
+              "db_ub_simt_legal": true
+            },
+            {
+              "tile": "256x128",
+              "l0c_bytes": 131072,
+              "ub_per_aiv_fp32_bytes": 65536,
+              "db_l0c_legal": true,
+              "db_ub_simd_legal": true,
+              "db_ub_simt_legal": true
+            }
+          ]
+        },
+        "six_pipe_sync_deadlock_freedom": {
+          "ok": true,
+          "traces_verified": 64,
+          "deadlock_free": true,
+          "zero_leaked_flags": true
+        },
+        "ub_capacity_soundness": {
+          "ok": true,
+          "ub_configs_verified": 48
+        },
+        "pruning_and_sinkhorn_identities": {
+          "ok": true
+        },
+        "cross_gemm_l0_stride_and_pk32": {
+          "ok": true,
+          "half_buffer_stride_bytes": 32768,
+          "heterogeneous_l0_pairs_verified": 49
+        },
+        "nz16_4x16_row_disjoint_reduction": {
+          "ok": true,
+          "tiles_verified": 4,
+          "quads_verified": 480,
+          "ub2l1_interleaved_tiles_verified": 4
+        },
+        "mix_trip_drain_and_ragged_intra_sync": {
+          "ok": true,
+          "traces_verified": 280,
+          "deadlock_free": true,
+          "zero_leaked_flags": true
+        }
+      }
+    }
+  },
+  "layer2_honeycomb_static_safety": {
+    "live_receipt_workloads_verified": 337,
+    "live_receipt_kernels_verified": 1057
+  },
+  "layer3_silicon_parity_and_guards": {
+    "suites": {
+      "osdi_6cases": {
+        "total_workloads": 56,
+        "honeycomb_passed": 56,
+        "compiled_kernel_telemetries": 71
+      },
+      "kb_l1": {
+        "total_workloads": 100,
+        "honeycomb_passed": 100,
+        "compiled_kernel_telemetries": 197
+      },
+      "kb_l2": {
+        "total_workloads": 100,
+        "honeycomb_passed": 100,
+        "compiled_kernel_telemetries": 656
+      },
+      "l3_engine": {
+        "total_workloads": 10,
+        "honeycomb_passed": 10,
+        "compiled_kernel_telemetries": 39
+      },
+      "multishape_30": {
+        "total_workloads": 30,
+        "honeycomb_passed": 30,
+        "compiled_kernel_telemetries": 45
+      },
+      "heldout_llm_34": {
+        "total_workloads": 34,
+        "honeycomb_passed": 34,
+        "compiled_kernel_telemetries": 39
+      },
+      "osdi_ablation": {
+        "total_workloads": 7,
+        "honeycomb_passed": 7,
+        "compiled_kernel_telemetries": 10
+      }
+    }
+  }
+}

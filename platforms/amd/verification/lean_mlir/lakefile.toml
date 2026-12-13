@@ -1,0 +1,7 @@
+name = "tenon_amd_lean"
+version = "0.1.0"
+defaultTargets = ["TenonAmd"]
+
+[[lean_lib]]
+name = "TenonAmd"
+moreLeanArgs = ["-DwarningAsError=true"]

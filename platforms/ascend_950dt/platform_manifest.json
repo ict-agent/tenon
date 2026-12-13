@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "platform_id": "ascend_950dt",
+  "hardware": "Huawei Ascend 950DT",
+  "source_snapshot": "cbe2bf14ef8673639b11e02d69402df81a2a32e8",
+  "build_target": "ascend_950dt",
+  "dsl": {
+    "frontend_dir": "platforms/ascend_950dt/dsl/ascend950triton",
+    "package": "ascend950triton"
+  },
+  "compiler": {
+    "source_dir": "platforms/ascend_950dt/compiler",
+    "shared": "template/compiler",
+    "target": "AscendC"
+  },
+  "runtime_dir": "platforms/ascend_950dt/runtime",
+  "verification": {
+    "checker": "platforms/ascend_950dt/verification/ascend950_honeycomb_check.py",
+    "dump_checker": "template/verification/check_dump.py",
+    "dense_rule": "template/verification/validate_tile.py",
+    "historical_evidence": "template/verification/evidence/index.json"
+  },
+  "example": "platforms/ascend_950dt/evals/run.py",
+  "archived_records": [
+    "platforms/ascend_950dt/results/flagship.json.gz",
+    "platforms/ascend_950dt/results/gemm_epilogue.json",
+    "platforms/ascend_950dt/results/attention.json",
+    "platforms/ascend_950dt/results/heldout.json.gz",
+    "platforms/ascend_950dt/results/kb_l1.json.gz",
+    "platforms/ascend_950dt/results/kb_l2.json.gz"
+  ],
+  "run_settings": "benchmarks/frozen.json",
+  "record_index": "benchmarks/index.json"
+}

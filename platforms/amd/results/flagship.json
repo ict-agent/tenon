@@ -1,0 +1,3083 @@
+{
+  "schema_version": 1,
+  "platform": "amd_mi300x",
+  "arch": "gfx942",
+  "gpu_env": {
+    "device_count": 1,
+    "name": "AMD Instinct MI300X VF",
+    "gcn_arch": "gfx942:sramecc+:xnack-",
+    "cu_count": 304,
+    "total_gib": 191.69,
+    "free_gib": 191.36,
+    "torch_version": "2.11.0+rocm7.2"
+  },
+  "ast_macro_violations": [],
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "summary": {
+    "total_cases": 6,
+    "passed": 6,
+    "zero_fallback_count": 6,
+    "honeycomb_clean_count": 6,
+    "scratch_free_count": 6,
+    "geomean_vs_eager": 3.5307,
+    "geomean_vs_inductor": 2.4599
+  },
+  "cases": [
+    {
+      "task_id": "general_dsl/01_GEMM_4096_FP16",
+      "case": "01_GEMM_4096_FP16",
+      "shape": "4096x4096x4096",
+      "dtype": "float16",
+      "metric_unit": "TFLOPS",
+      "seed_max_abs_err": {
+        "42": 0.007812,
+        "123": 0.015625,
+        "999": 0.015625
+      },
+      "correctness_3seeds": true,
+      "ok": true,
+      "zero_fallback": true,
+      "sync_verify_ok": true,
+      "scratch_free": true,
+      "tenon_ms": 0.3648,
+      "speedup": 0.755,
+      "kernels": [
+        {
+          "schema_version": 1,
+          "target": "gfx942",
+          "isa": "CDNA3",
+          "kernel_name": "general_gemm_2d_kernel",
+          "backend_path": "hip_mfma_16x16x16_kp2_cdna3_wide",
+          "block_x": 256,
+          "lds_bytes": 32768,
+          "within_occupancy_cliff": true,
+          "num_stages": 1,
+          "mlir_bridge_active": true,
+          "hip_loc": 390,
+          "pass_events": [
+            {
+              "pass": "amd-xcd-swizzle",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 204,
+              "decision_branch": "xcd8_xor8",
+              "reason": "Analyzed 2D GEMM grid linearization and attached CDNA XCD L2 swizzle & LDS XOR8 schedule",
+              "features": {
+                "group_m": 8,
+                "xcd_remap": true,
+                "xcd_count": 8,
+                "lds_swizzle": "xor8",
+                "grid_2d": true,
+                "m_est": 0,
+                "n_est": 0
+              },
+              "ir_delta": {
+                "attr": "amd.xcd_swizzle"
+              }
+            },
+            {
+              "pass": "amd-mfma-register-plan",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 194,
+              "decision_branch": "cdna3_wide_agpr",
+              "reason": "Planned CDNA MFMA tile geometry, register budget, and tied-AGPR usage",
+              "features": {
+                "variant": "cdna3_wide",
+                "dtype": "f16",
+                "use_agpr": true,
+                "mfma_instr": "v_mfma_f32_16x16x16f16",
+                "bm": 128,
+                "bn": 128,
+                "bk": 64,
+                "block_x": 256,
+                "lds_bytes": 32768,
+                "within_cliff": true
+              },
+              "ir_delta": {
+                "attr": "amd.mfma_reg_plan"
+              }
+            },
+            {
+              "pass": "amd-kloop-software-pipeline",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 197,
+              "decision_branch": "cdna3_wide_s1_v8",
+              "reason": "Scheduled GEMM K-loop prefetch, LDS XOR8 pipeline, barriers, and SSA epilogue",
+              "features": {
+                "stages": 1,
+                "prefetch_vec": 8,
+                "fast_k_loop": true,
+                "trans_b": true,
+                "use_stagger_k": false,
+                "has_epilogue": false,
+                "split_k": 1
+              },
+              "ir_delta": {
+                "attr": "amd.kloop_pipeline"
+              }
+            },
+            {
+              "pass": "amd-online-attn-lift",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 169,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-mfma-duality",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 160,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-sparse-loop-prune",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 160,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-gqa-xcd-coschedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 164,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-ragged-expert-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 185,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-dual-dot-swiglu-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 183,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-block-scale-dequant",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 160,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-implicit-gemm-gather-hoist",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 165,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-small-matrix-reg-resident",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 157,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-vector-stream-fuse",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 161,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-gemm-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 198,
+              "decision_branch": "mfma_cliff_safe",
+              "reason": "cdna_mfma_cliff_cost_model_selected_tile",
+              "features": {
+                "m": 2048,
+                "n": 2048,
+                "k": 2048,
+                "dtype": "f16",
+                "structure": "dense",
+                "epilogue": "none",
+                "vec4_aligned": true
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 64,
+                "bk": 32,
+                "stages": 2,
+                "block_x": 256,
+                "lds_bytes": 24576,
+                "split_k": 1,
+                "use_mfma_f32": true,
+                "active_waves_per_cu": 8
+              }
+            },
+            {
+              "pass": "amd-kb-conv-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 150,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-reduce-norm-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 150,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-structure-pruning",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 165,
+              "decision_branch": "dense_full",
+              "reason": "dense workload",
+              "features": {
+                "prune_kind": "dense"
+              },
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-epilogue-cost-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 164,
+              "decision_branch": "no_epilogue_fusion",
+              "reason": "no fusable epilogue ops",
+              "features": {
+                "fusion_decision": "no_epilogue_fusion"
+              },
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-algebraic-norm-fold",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 197,
+              "decision_branch": "not_applicable",
+              "reason": "no norm/softmax/foldable epilogue",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-lower-to-kalgebra",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 255,
+              "decision_branch": "kalgebra_target_bound",
+              "reason": "CDNA target metadata attached",
+              "features": {
+                "mma_atoms": 0,
+                "reg_reduces": 0,
+                "contracts_reflected": false
+              },
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 64,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "canonicalize",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 531,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 64,
+                "ops_after": 58,
+                "ops_delta": -6
+              }
+            },
+            {
+              "pass": "cse",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 270,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 58,
+                "ops_after": 56,
+                "ops_delta": -2
+              }
+            },
+            {
+              "pass": "loop-invariant-code-motion",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 170,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 56,
+                "ops_after": 56,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-contiguity-vec4",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 168,
+              "decision_branch": "vec1_scalar",
+              "reason": "scalar fallback (unaligned, non-contiguous, or bf16)",
+              "features": {
+                "vec_width": 1,
+                "tensor_mem_ops": 3,
+                "vectorized_mem_ops": 0
+              },
+              "ir_delta": {
+                "ops_before": 56,
+                "ops_after": 56,
+                "ops_delta": 0,
+                "vec_width": 1
+              }
+            },
+            {
+              "pass": "amd-kb-slp-analysis",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 141,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 56,
+                "ops_after": 56,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-kalgebra-pipeline",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 183,
+              "decision_branch": "kalgebra_pipeline_annotated",
+              "reason": "CDNA s_waitcnt pipeline metadata attached",
+              "features": {
+                "stages": 2,
+                "pipe_syncs": 0
+              },
+              "ir_delta": {
+                "ops_before": 56,
+                "ops_after": 56,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-occupancy-cliff-cost",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 203,
+              "decision_branch": "within_32kb_cliff_2wgp",
+              "reason": "LDS <= 32 KiB (high-occupancy preserved on gfx942)",
+              "features": {
+                "lds_bytes": 16384,
+                "occupancy_cliff_bytes": 32768,
+                "hard_lds_limit_bytes": 65536
+              },
+              "ir_delta": {
+                "ops_before": 56,
+                "ops_after": 56,
+                "ops_delta": 0,
+                "lds_bytes": 16384
+              }
+            }
+          ],
+          "pass_overrides": {}
+        }
+      ],
+      "sync_verify_audit": [
+        {
+          "kernel_name": "general_gemm_2d_kernel",
+          "offline_compile_ok": true,
+          "scratch_free": true,
+          "lds_bytes": 32768,
+          "vgpr_count": 188,
+          "agpr_count": 64,
+          "sgpr_count": 45,
+          "private_segment_fixed_size": 0,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "sync_verify_status": "SKIPPED",
+          "sync_verify_cert_ok": false,
+          "violation_count": -1,
+          "ok": true
+        }
+      ],
+      "audit": {
+        "backend_path": "hip_mfma_16x16x16_kp2_cdna3_wide",
+        "static_lds_bytes": 32768,
+        "vgpr_count": 188,
+        "sgpr_count": 45,
+        "scratch_bytes": 0,
+        "honeycomb_ok": true,
+        "sync_verify_status": "SKIPPED",
+        "sync_verify_cert_ok": false,
+        "sync_verify_violations": 0,
+        "errors": []
+      },
+      "perf": {
+        "general_dsl_ms": 0.3648,
+        "general_dsl_metric": 376.75,
+        "pct_sol": 60.38,
+        "co_full_ms": 0.2323,
+        "co_full_metric": 591.67,
+        "pct_of_co_full": 63.68,
+        "pytorch_eager_ms": 0.2755,
+        "torch_compile_ms": 0.2565,
+        "torch_compile_error": null,
+        "vendor_name": "rocBLAS",
+        "vendor_ms": 0.2454,
+        "speedup_vs_eager": 0.755,
+        "speedup_vs_inductor": 0.703,
+        "speedup_vs_vendor": 0.673
+      }
+    },
+    {
+      "task_id": "general_dsl/02_FA2_GQA_Causal",
+      "case": "02_FA2_GQA_Causal",
+      "shape": "B=4,Hq=32,Hkv=8,L=2048,D=128",
+      "dtype": "float16",
+      "metric_unit": "TFLOPS",
+      "seed_max_abs_err": {
+        "42": 0.000488,
+        "123": 0.000488,
+        "999": 0.000488
+      },
+      "correctness_3seeds": true,
+      "ok": true,
+      "zero_fallback": true,
+      "sync_verify_ok": true,
+      "scratch_free": true,
+      "tenon_ms": 0.8337,
+      "speedup": 0.76,
+      "kernels": [
+        {
+          "schema_version": 1,
+          "target": "gfx942",
+          "isa": "CDNA3",
+          "kernel_name": "general_fa2_gqa_causal_kernel",
+          "backend_path": "hip_flash_attention_mfma_duality",
+          "block_x": 128,
+          "lds_bytes": 32768,
+          "within_occupancy_cliff": true,
+          "num_stages": 2,
+          "mlir_bridge_active": true,
+          "hip_loc": 423,
+          "pass_events": [
+            {
+              "pass": "amd-xcd-swizzle",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 470,
+              "decision_branch": "not_applicable",
+              "reason": "non_dense_gemm_dialect_op",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-mfma-register-plan",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 454,
+              "decision_branch": "not_applicable",
+              "reason": "non_dense_gemm_dialect_op",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-kloop-software-pipeline",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 478,
+              "decision_branch": "not_applicable",
+              "reason": "non_dense_gemm_dialect_op",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-online-attn-lift",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 535,
+              "decision_branch": "flash_attn_f16_d128",
+              "reason": "lifted 2-dot online softmax loop into amd.online_attn_plan",
+              "features": {
+                "kind": "flash_attn",
+                "dtype": "f16",
+                "head_dim": 128,
+                "block_m": 32,
+                "block_n": 64,
+                "auto_tile": false,
+                "dot_count": 2,
+                "reduce_count": 2
+              },
+              "ir_delta": {
+                "online_attn_lifted": 1
+              }
+            },
+            {
+              "pass": "amd-mfma-duality",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 533,
+              "decision_branch": "duality_zero_transpose_d128",
+              "reason": "planned zero-transpose MFMA P*V register duality within 32 KiB LDS",
+              "features": {
+                "use_attn_duality": true,
+                "mfma_m": 16,
+                "bm": 32,
+                "bn": 32,
+                "stages": 2,
+                "lds_bytes": 32768,
+                "swizzle": "xor8",
+                "within_occupancy_cliff": true
+              },
+              "ir_delta": {
+                "bm": 32,
+                "bn": 32,
+                "lds_bytes": 32768
+              }
+            },
+            {
+              "pass": "amd-sparse-loop-prune",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 505,
+              "decision_branch": "causal",
+              "reason": "pruned KV loop bounds and extracted score-mod SSA chain",
+              "features": {
+                "prune_kind": "causal",
+                "causal": true,
+                "has_window": false,
+                "has_softcap": false,
+                "has_alibi": false,
+                "is_block_sparse": false,
+                "use_interior_unmasked": true
+              },
+              "ir_delta": {
+                "loop_annotated": true
+              }
+            },
+            {
+              "pass": "amd-gqa-xcd-coschedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 469,
+              "decision_branch": "xcd8_gqa_kv_group_colocated",
+              "reason": "co-located GQA Q/KV head groups across 8 CDNA3 XCDs for L2 reuse",
+              "features": {
+                "use_xcd_swizzle": true,
+                "xcd_count": 8,
+                "kv_group_const": 4
+              },
+              "ir_delta": {
+                "use_xcd_swizzle": true
+              }
+            },
+            {
+              "pass": "amd-ragged-expert-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 478,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-dual-dot-swiglu-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 490,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-block-scale-dequant",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 451,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-implicit-gemm-gather-hoist",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 467,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-small-matrix-reg-resident",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 449,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-vector-stream-fuse",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 473,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-gemm-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 520,
+              "decision_branch": "mfma_cliff_safe",
+              "reason": "cdna_mfma_cliff_cost_model_selected_tile",
+              "features": {
+                "m": 2048,
+                "n": 2048,
+                "k": 2048,
+                "dtype": "f16",
+                "structure": "dense",
+                "epilogue": "bias_silu",
+                "vec4_aligned": true
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 64,
+                "bk": 32,
+                "stages": 2,
+                "block_x": 256,
+                "lds_bytes": 24576,
+                "split_k": 1,
+                "use_mfma_f32": true,
+                "active_waves_per_cu": 8
+              }
+            },
+            {
+              "pass": "amd-kb-conv-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 440,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-reduce-norm-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 451,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-structure-pruning",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 475,
+              "decision_branch": "dense_full",
+              "reason": "dense workload",
+              "features": {
+                "prune_kind": "dense"
+              },
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-epilogue-cost-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 459,
+              "decision_branch": "no_epilogue_fusion",
+              "reason": "no fusable epilogue ops",
+              "features": {
+                "fusion_decision": "no_epilogue_fusion"
+              },
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-algebraic-norm-fold",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 552,
+              "decision_branch": "not_applicable",
+              "reason": "no norm/softmax/foldable epilogue",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-lower-to-kalgebra",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 721,
+              "decision_branch": "kalgebra_target_bound",
+              "reason": "CDNA target metadata attached",
+              "features": {
+                "mma_atoms": 0,
+                "reg_reduces": 0,
+                "contracts_reflected": false
+              },
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 178,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "canonicalize",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 1484,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 178,
+                "ops_after": 158,
+                "ops_delta": -20
+              }
+            },
+            {
+              "pass": "cse",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 791,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 158,
+                "ops_after": 147,
+                "ops_delta": -11
+              }
+            },
+            {
+              "pass": "loop-invariant-code-motion",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 467,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 147,
+                "ops_after": 147,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-contiguity-vec4",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 467,
+              "decision_branch": "vec1_scalar",
+              "reason": "scalar fallback (unaligned, non-contiguous, or bf16)",
+              "features": {
+                "vec_width": 1,
+                "tensor_mem_ops": 4,
+                "vectorized_mem_ops": 0
+              },
+              "ir_delta": {
+                "ops_before": 147,
+                "ops_after": 147,
+                "ops_delta": 0,
+                "vec_width": 1
+              }
+            },
+            {
+              "pass": "amd-kb-slp-analysis",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 382,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 147,
+                "ops_after": 147,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-kalgebra-pipeline",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 487,
+              "decision_branch": "kalgebra_pipeline_annotated",
+              "reason": "CDNA s_waitcnt pipeline metadata attached",
+              "features": {
+                "stages": 2,
+                "pipe_syncs": 0
+              },
+              "ir_delta": {
+                "ops_before": 147,
+                "ops_after": 147,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-occupancy-cliff-cost",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 523,
+              "decision_branch": "within_32kb_cliff_2wgp",
+              "reason": "LDS <= 32 KiB (high-occupancy preserved on gfx942)",
+              "features": {
+                "lds_bytes": 24576,
+                "occupancy_cliff_bytes": 32768,
+                "hard_lds_limit_bytes": 65536
+              },
+              "ir_delta": {
+                "ops_before": 147,
+                "ops_after": 147,
+                "ops_delta": 0,
+                "lds_bytes": 24576
+              }
+            }
+          ],
+          "pass_overrides": {}
+        }
+      ],
+      "sync_verify_audit": [
+        {
+          "kernel_name": "general_fa2_gqa_causal_kernel",
+          "offline_compile_ok": true,
+          "scratch_free": true,
+          "lds_bytes": 32768,
+          "vgpr_count": 204,
+          "agpr_count": 40,
+          "sgpr_count": 59,
+          "private_segment_fixed_size": 0,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "sync_verify_status": "SKIPPED",
+          "sync_verify_cert_ok": false,
+          "violation_count": -1,
+          "ok": true
+        }
+      ],
+      "audit": {
+        "backend_path": "hip_flash_attention_mfma_duality",
+        "static_lds_bytes": 32768,
+        "vgpr_count": 204,
+        "sgpr_count": 59,
+        "scratch_bytes": 0,
+        "honeycomb_ok": true,
+        "sync_verify_status": "SKIPPED",
+        "sync_verify_cert_ok": false,
+        "sync_verify_violations": 0,
+        "errors": []
+      },
+      "perf": {
+        "general_dsl_ms": 0.8337,
+        "general_dsl_metric": 164.85,
+        "pct_sol": 26.42,
+        "co_full_ms": 0.2103,
+        "co_full_metric": 326.74,
+        "pct_of_co_full": 25.22,
+        "pytorch_eager_ms": 0.6338,
+        "torch_compile_ms": 0.6417,
+        "torch_compile_error": null,
+        "vendor_name": "PyTorch_SDPA",
+        "vendor_ms": 0.6289,
+        "speedup_vs_eager": 0.76,
+        "speedup_vs_inductor": 0.77,
+        "speedup_vs_vendor": 0.754
+      }
+    },
+    {
+      "task_id": "general_dsl/03_FusedMoE_GroupedGEMM",
+      "case": "03_FusedMoE_GroupedGEMM",
+      "shape": "E=8,tok=4608,N=2048,K=1024",
+      "dtype": "float16",
+      "metric_unit": "TFLOPS",
+      "seed_max_abs_err": {
+        "42": 0.003906,
+        "123": 0.003906,
+        "999": 0.003906
+      },
+      "correctness_3seeds": true,
+      "ok": true,
+      "zero_fallback": true,
+      "sync_verify_ok": true,
+      "scratch_free": true,
+      "tenon_ms": 0.0536,
+      "speedup": 3.519,
+      "kernels": [
+        {
+          "schema_version": 1,
+          "target": "gfx942",
+          "isa": "CDNA3",
+          "kernel_name": "general_moe_grouped_gemm_kernel",
+          "backend_path": "hip_mlir_moe_kp2_xor8",
+          "block_x": 256,
+          "lds_bytes": 32768,
+          "within_occupancy_cliff": true,
+          "num_stages": 1,
+          "mlir_bridge_active": true,
+          "hip_loc": 316,
+          "pass_events": [
+            {
+              "pass": "amd-xcd-swizzle",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 492,
+              "decision_branch": "not_applicable",
+              "reason": "dot_not_in_top_level_k_loop",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-mfma-register-plan",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 489,
+              "decision_branch": "not_applicable",
+              "reason": "dot_not_in_top_level_k_loop",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-kloop-software-pipeline",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 450,
+              "decision_branch": "not_applicable",
+              "reason": "dot_not_in_top_level_k_loop",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-online-attn-lift",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 454,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-mfma-duality",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 457,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-sparse-loop-prune",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 449,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-gqa-xcd-coschedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 440,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-ragged-expert-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 670,
+              "decision_branch": "kp2_ragged_mfma",
+              "reason": "scheduled_persistent_ragged_expert_dispatch",
+              "features": {
+                "dtype": "f16",
+                "has_expert_loop": false,
+                "fused_swiglu": false,
+                "block_scale": false,
+                "trans_b": true
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 128,
+                "bk": 64,
+                "block_x": 256,
+                "lds_bytes": 32768,
+                "use_kp2": true,
+                "use_xcd_swizzle": true
+              }
+            },
+            {
+              "pass": "amd-dual-dot-swiglu-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 420,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-block-scale-dequant",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 420,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-implicit-gemm-gather-hoist",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 521,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-small-matrix-reg-resident",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 479,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-vector-stream-fuse",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 524,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-gemm-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 523,
+              "decision_branch": "mfma_cliff_safe",
+              "reason": "cdna_mfma_cliff_cost_model_selected_tile",
+              "features": {
+                "m": 2048,
+                "n": 2048,
+                "k": 2048,
+                "dtype": "f16",
+                "structure": "dense",
+                "epilogue": "none",
+                "vec4_aligned": true
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 64,
+                "bk": 32,
+                "stages": 2,
+                "block_x": 256,
+                "lds_bytes": 24576,
+                "split_k": 1,
+                "use_mfma_f32": true,
+                "active_waves_per_cu": 8
+              }
+            },
+            {
+              "pass": "amd-kb-conv-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 404,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-reduce-norm-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 417,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-structure-pruning",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 454,
+              "decision_branch": "dense_full",
+              "reason": "dense workload",
+              "features": {
+                "prune_kind": "dense"
+              },
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-epilogue-cost-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 423,
+              "decision_branch": "no_epilogue_fusion",
+              "reason": "no fusable epilogue ops",
+              "features": {
+                "fusion_decision": "no_epilogue_fusion"
+              },
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-algebraic-norm-fold",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 576,
+              "decision_branch": "not_applicable",
+              "reason": "no norm/softmax/foldable epilogue",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-lower-to-kalgebra",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 824,
+              "decision_branch": "kalgebra_target_bound",
+              "reason": "CDNA target metadata attached",
+              "features": {
+                "mma_atoms": 0,
+                "reg_reduces": 0,
+                "contracts_reflected": false
+              },
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 336,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "canonicalize",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 1617,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 336,
+                "ops_after": 251,
+                "ops_delta": -85
+              }
+            },
+            {
+              "pass": "cse",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 841,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 251,
+                "ops_after": 243,
+                "ops_delta": -8
+              }
+            },
+            {
+              "pass": "loop-invariant-code-motion",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 460,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 243,
+                "ops_after": 243,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-contiguity-vec4",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 501,
+              "decision_branch": "vec1_scalar",
+              "reason": "scalar fallback (unaligned, non-contiguous, or bf16)",
+              "features": {
+                "vec_width": 1,
+                "tensor_mem_ops": 12,
+                "vectorized_mem_ops": 0
+              },
+              "ir_delta": {
+                "ops_before": 243,
+                "ops_after": 243,
+                "ops_delta": 0,
+                "vec_width": 1
+              }
+            },
+            {
+              "pass": "amd-kb-slp-analysis",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 398,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 243,
+                "ops_after": 243,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-kalgebra-pipeline",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 553,
+              "decision_branch": "kalgebra_pipeline_annotated",
+              "reason": "CDNA s_waitcnt pipeline metadata attached",
+              "features": {
+                "stages": 2,
+                "pipe_syncs": 0
+              },
+              "ir_delta": {
+                "ops_before": 243,
+                "ops_after": 243,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-occupancy-cliff-cost",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 647,
+              "decision_branch": "within_32kb_cliff_2wgp",
+              "reason": "LDS <= 32 KiB (high-occupancy preserved on gfx942)",
+              "features": {
+                "lds_bytes": 12288,
+                "occupancy_cliff_bytes": 32768,
+                "hard_lds_limit_bytes": 65536
+              },
+              "ir_delta": {
+                "ops_before": 243,
+                "ops_after": 243,
+                "ops_delta": 0,
+                "lds_bytes": 12288
+              }
+            }
+          ],
+          "pass_overrides": {}
+        }
+      ],
+      "sync_verify_audit": [
+        {
+          "kernel_name": "general_moe_grouped_gemm_kernel",
+          "offline_compile_ok": true,
+          "scratch_free": true,
+          "lds_bytes": 32768,
+          "vgpr_count": 210,
+          "agpr_count": 0,
+          "sgpr_count": 43,
+          "private_segment_fixed_size": 0,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "sync_verify_status": "SKIPPED",
+          "sync_verify_cert_ok": false,
+          "violation_count": -1,
+          "ok": true
+        }
+      ],
+      "audit": {
+        "backend_path": "hip_mlir_moe_kp2_xor8",
+        "static_lds_bytes": 32768,
+        "vgpr_count": 210,
+        "sgpr_count": 43,
+        "scratch_bytes": 0,
+        "honeycomb_ok": true,
+        "sync_verify_status": "SKIPPED",
+        "sync_verify_cert_ok": false,
+        "sync_verify_violations": 0,
+        "errors": []
+      },
+      "perf": {
+        "general_dsl_ms": 0.0536,
+        "general_dsl_metric": 360.58,
+        "pct_sol": 57.79,
+        "co_full_ms": 0.0516,
+        "co_full_metric": 374.58,
+        "pct_of_co_full": 96.27,
+        "pytorch_eager_ms": 0.1886,
+        "torch_compile_ms": 0.1141,
+        "torch_compile_error": null,
+        "vendor_name": null,
+        "vendor_ms": null,
+        "speedup_vs_eager": 3.519,
+        "speedup_vs_inductor": 2.129,
+        "speedup_vs_vendor": null
+      }
+    },
+    {
+      "task_id": "general_dsl/04_SparseAttn_SWA_ALiBi_Softcap",
+      "case": "04_SparseAttn_SWA_ALiBi_Softcap",
+      "shape": "B=4,Hq=16,L=2048,D=128,W=256",
+      "dtype": "float16",
+      "metric_unit": "TFLOPS",
+      "seed_max_abs_err": {
+        "42": 0.000488,
+        "123": 0.000488,
+        "999": 0.000488
+      },
+      "correctness_3seeds": true,
+      "ok": true,
+      "zero_fallback": true,
+      "sync_verify_ok": true,
+      "scratch_free": true,
+      "tenon_ms": 0.1307,
+      "speedup": 47.493,
+      "kernels": [
+        {
+          "schema_version": 1,
+          "target": "gfx942",
+          "isa": "CDNA3",
+          "kernel_name": "general_sparse_attn_swa_alibi_softcap_kernel",
+          "backend_path": "hip_sparse_compositional_mfma_duality",
+          "block_x": 128,
+          "lds_bytes": 16384,
+          "within_occupancy_cliff": true,
+          "num_stages": 1,
+          "mlir_bridge_active": true,
+          "hip_loc": 428,
+          "pass_events": [
+            {
+              "pass": "amd-xcd-swizzle",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 576,
+              "decision_branch": "not_applicable",
+              "reason": "non_dense_gemm_dialect_op",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-mfma-register-plan",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 548,
+              "decision_branch": "not_applicable",
+              "reason": "non_dense_gemm_dialect_op",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-kloop-software-pipeline",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 513,
+              "decision_branch": "not_applicable",
+              "reason": "non_dense_gemm_dialect_op",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-online-attn-lift",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 612,
+              "decision_branch": "sparse_attn_f16_d128",
+              "reason": "lifted 2-dot online softmax loop into amd.online_attn_plan",
+              "features": {
+                "kind": "sparse_attn",
+                "dtype": "f16",
+                "head_dim": 128,
+                "block_m": 32,
+                "block_n": 64,
+                "auto_tile": false,
+                "dot_count": 2,
+                "reduce_count": 2
+              },
+              "ir_delta": {
+                "online_attn_lifted": 1
+              }
+            },
+            {
+              "pass": "amd-mfma-duality",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 548,
+              "decision_branch": "duality_zero_transpose_d128",
+              "reason": "planned zero-transpose MFMA P*V register duality within 32 KiB LDS",
+              "features": {
+                "use_attn_duality": true,
+                "mfma_m": 16,
+                "bm": 32,
+                "bn": 32,
+                "stages": 1,
+                "lds_bytes": 16384,
+                "swizzle": "xor8",
+                "within_occupancy_cliff": true
+              },
+              "ir_delta": {
+                "bm": 32,
+                "bn": 32,
+                "lds_bytes": 16384
+              }
+            },
+            {
+              "pass": "amd-sparse-loop-prune",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 537,
+              "decision_branch": "compositional_3in1",
+              "reason": "pruned KV loop bounds and extracted score-mod SSA chain",
+              "features": {
+                "prune_kind": "compositional_3in1",
+                "causal": true,
+                "has_window": true,
+                "has_softcap": true,
+                "has_alibi": true,
+                "is_block_sparse": false,
+                "use_interior_unmasked": true
+              },
+              "ir_delta": {
+                "loop_annotated": true
+              }
+            },
+            {
+              "pass": "amd-gqa-xcd-coschedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 525,
+              "decision_branch": "xcd8_gqa_kv_group_colocated",
+              "reason": "co-located GQA Q/KV head groups across 8 CDNA3 XCDs for L2 reuse",
+              "features": {
+                "use_xcd_swizzle": true,
+                "xcd_count": 8,
+                "kv_group_const": 1
+              },
+              "ir_delta": {
+                "use_xcd_swizzle": true
+              }
+            },
+            {
+              "pass": "amd-ragged-expert-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 528,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-dual-dot-swiglu-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 531,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-block-scale-dequant",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 522,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-implicit-gemm-gather-hoist",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 526,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-small-matrix-reg-resident",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 527,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-vector-stream-fuse",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 543,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-gemm-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 590,
+              "decision_branch": "mfma_cliff_safe",
+              "reason": "cdna_mfma_cliff_cost_model_selected_tile",
+              "features": {
+                "m": 2048,
+                "n": 2048,
+                "k": 2048,
+                "dtype": "f16",
+                "structure": "dense",
+                "epilogue": "bias_gelu",
+                "vec4_aligned": true
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 64,
+                "bk": 32,
+                "stages": 2,
+                "block_x": 256,
+                "lds_bytes": 24576,
+                "split_k": 1,
+                "use_mfma_f32": true,
+                "active_waves_per_cu": 8
+              }
+            },
+            {
+              "pass": "amd-kb-conv-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 532,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-reduce-norm-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 472,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-structure-pruning",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 513,
+              "decision_branch": "dense_full",
+              "reason": "dense workload",
+              "features": {
+                "prune_kind": "dense"
+              },
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-epilogue-cost-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 472,
+              "decision_branch": "no_epilogue_fusion",
+              "reason": "no fusable epilogue ops",
+              "features": {
+                "fusion_decision": "no_epilogue_fusion"
+              },
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-algebraic-norm-fold",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 572,
+              "decision_branch": "not_applicable",
+              "reason": "no norm/softmax/foldable epilogue",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-lower-to-kalgebra",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 839,
+              "decision_branch": "kalgebra_target_bound",
+              "reason": "CDNA target metadata attached",
+              "features": {
+                "mma_atoms": 0,
+                "reg_reduces": 0,
+                "contracts_reflected": false
+              },
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 201,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "canonicalize",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 1728,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 201,
+                "ops_after": 180,
+                "ops_delta": -21
+              }
+            },
+            {
+              "pass": "cse",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 875,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 180,
+                "ops_after": 160,
+                "ops_delta": -20
+              }
+            },
+            {
+              "pass": "loop-invariant-code-motion",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 492,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 160,
+                "ops_after": 160,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-contiguity-vec4",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 489,
+              "decision_branch": "vec1_scalar",
+              "reason": "scalar fallback (unaligned, non-contiguous, or bf16)",
+              "features": {
+                "vec_width": 1,
+                "tensor_mem_ops": 5,
+                "vectorized_mem_ops": 0
+              },
+              "ir_delta": {
+                "ops_before": 160,
+                "ops_after": 160,
+                "ops_delta": 0,
+                "vec_width": 1
+              }
+            },
+            {
+              "pass": "amd-kb-slp-analysis",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 403,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 160,
+                "ops_after": 160,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-kalgebra-pipeline",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 487,
+              "decision_branch": "kalgebra_pipeline_annotated",
+              "reason": "CDNA s_waitcnt pipeline metadata attached",
+              "features": {
+                "stages": 2,
+                "pipe_syncs": 0
+              },
+              "ir_delta": {
+                "ops_before": 160,
+                "ops_after": 160,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-occupancy-cliff-cost",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 586,
+              "decision_branch": "within_32kb_cliff_2wgp",
+              "reason": "LDS <= 32 KiB (high-occupancy preserved on gfx942)",
+              "features": {
+                "lds_bytes": 24576,
+                "occupancy_cliff_bytes": 32768,
+                "hard_lds_limit_bytes": 65536
+              },
+              "ir_delta": {
+                "ops_before": 160,
+                "ops_after": 160,
+                "ops_delta": 0,
+                "lds_bytes": 24576
+              }
+            }
+          ],
+          "pass_overrides": {}
+        }
+      ],
+      "sync_verify_audit": [
+        {
+          "kernel_name": "general_sparse_attn_swa_alibi_softcap_kernel",
+          "offline_compile_ok": true,
+          "scratch_free": true,
+          "lds_bytes": 16384,
+          "vgpr_count": 173,
+          "agpr_count": 0,
+          "sgpr_count": 67,
+          "private_segment_fixed_size": 0,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "sync_verify_status": "SKIPPED",
+          "sync_verify_cert_ok": false,
+          "violation_count": -1,
+          "ok": true
+        }
+      ],
+      "audit": {
+        "backend_path": "hip_sparse_compositional_mfma_duality",
+        "static_lds_bytes": 16384,
+        "vgpr_count": 173,
+        "sgpr_count": 67,
+        "scratch_bytes": 0,
+        "honeycomb_ok": true,
+        "sync_verify_status": "SKIPPED",
+        "sync_verify_cert_ok": false,
+        "sync_verify_violations": 0,
+        "errors": []
+      },
+      "perf": {
+        "general_dsl_ms": 0.1307,
+        "general_dsl_metric": 123.71,
+        "pct_sol": 19.83,
+        "co_full_ms": 0.1049,
+        "co_full_metric": 153.55,
+        "pct_of_co_full": 80.26,
+        "pytorch_eager_ms": 6.2074,
+        "torch_compile_ms": 2.8914,
+        "torch_compile_error": null,
+        "vendor_name": null,
+        "vendor_ms": null,
+        "speedup_vs_eager": 47.493,
+        "speedup_vs_inductor": 22.122,
+        "speedup_vs_vendor": null
+      }
+    },
+    {
+      "task_id": "general_dsl/05_DeepSeek_mHC_Sinkhorn20_4x4",
+      "case": "05_DeepSeek_mHC_Sinkhorn20_4x4",
+      "shape": "mats=65536,4x4,iters=20",
+      "dtype": "float32",
+      "metric_unit": "GB/s",
+      "seed_max_abs_err": {
+        "42": 0.0,
+        "123": 0.0,
+        "999": 0.0
+      },
+      "correctness_3seeds": true,
+      "ok": true,
+      "zero_fallback": true,
+      "sync_verify_ok": true,
+      "scratch_free": true,
+      "tenon_ms": 0.0128,
+      "speedup": 53.016,
+      "kernels": [
+        {
+          "schema_version": 1,
+          "target": "gfx942",
+          "isa": "CDNA3",
+          "kernel_name": "general_mhc_sinkhorn_4x4_kernel",
+          "backend_path": "hip_mhc_sinkhorn_f4_0lds",
+          "block_x": 256,
+          "lds_bytes": 0,
+          "within_occupancy_cliff": true,
+          "num_stages": 1,
+          "mlir_bridge_active": true,
+          "hip_loc": 161,
+          "pass_events": [
+            {
+              "pass": "amd-xcd-swizzle",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 618,
+              "decision_branch": "not_applicable",
+              "reason": "dot_count_not_1",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-mfma-register-plan",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 625,
+              "decision_branch": "not_applicable",
+              "reason": "dot_count_not_1",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-kloop-software-pipeline",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 606,
+              "decision_branch": "not_applicable",
+              "reason": "dot_count_not_1",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-online-attn-lift",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 702,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-mfma-duality",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 675,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-sparse-loop-prune",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 667,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-gqa-xcd-coschedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 663,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-ragged-expert-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 680,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-dual-dot-swiglu-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 681,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-block-scale-dequant",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 682,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-implicit-gemm-gather-hoist",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 693,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-small-matrix-reg-resident",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 768,
+              "decision_branch": "dpp_quad_reg_resident_fwd_0lds",
+              "reason": "promoted_4x4_sinkhorn_loop_to_vgpr_dpp_quad_swizzle",
+              "features": {
+                "is_bwd": false,
+                "mode": "exp",
+                "n": 4,
+                "iters": 20,
+                "eps": 1e-06
+              },
+              "ir_delta": {
+                "threads_per_mat": 4,
+                "block_x": 256,
+                "mats_per_wg": 64,
+                "lds_bytes": 0
+              }
+            },
+            {
+              "pass": "tenon-amd-mhc-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 768,
+              "decision_branch": "gfx942_mhc_reg_tpm4",
+              "reason": "scheduled wave64 register-shuffle mHC Sinkhorn kernel",
+              "features": {
+                "block_x": 256,
+                "threads_per_mat": 4,
+                "mats_per_wg": 64,
+                "lds_bytes": 0
+              },
+              "ir_delta": {
+                "mats_per_wg": 64
+              }
+            },
+            {
+              "pass": "amd-vector-stream-fuse",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 618,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-gemm-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 679,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-conv-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 601,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-reduce-norm-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 679,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-structure-pruning",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 733,
+              "decision_branch": "dense_full",
+              "reason": "dense workload",
+              "features": {
+                "prune_kind": "dense"
+              },
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-epilogue-cost-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 674,
+              "decision_branch": "no_epilogue_fusion",
+              "reason": "no fusable epilogue ops",
+              "features": {
+                "fusion_decision": "no_epilogue_fusion"
+              },
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-algebraic-norm-fold",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 757,
+              "decision_branch": "not_applicable",
+              "reason": "no norm/softmax/foldable epilogue",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-lower-to-kalgebra",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 983,
+              "decision_branch": "kalgebra_target_bound",
+              "reason": "CDNA target metadata attached",
+              "features": {
+                "mma_atoms": 0,
+                "reg_reduces": 0,
+                "contracts_reflected": false
+              },
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 340,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "canonicalize",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 1639,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 340,
+                "ops_after": 255,
+                "ops_delta": -85
+              }
+            },
+            {
+              "pass": "cse",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 860,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 255,
+                "ops_after": 194,
+                "ops_delta": -61
+              }
+            },
+            {
+              "pass": "loop-invariant-code-motion",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 461,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 194,
+                "ops_after": 194,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-contiguity-vec4",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 567,
+              "decision_branch": "vec1_scalar",
+              "reason": "scalar fallback (unaligned, non-contiguous, or bf16)",
+              "features": {
+                "vec_width": 1,
+                "tensor_mem_ops": 32,
+                "vectorized_mem_ops": 0
+              },
+              "ir_delta": {
+                "ops_before": 194,
+                "ops_after": 194,
+                "ops_delta": 0,
+                "vec_width": 1
+              }
+            },
+            {
+              "pass": "amd-kb-slp-analysis",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 476,
+              "decision_branch": "scalar_loop_lane",
+              "reason": "scf_for_lane_execution",
+              "features": {
+                "loads": 16,
+                "stores": 16,
+                "max_tile_elems": 128,
+                "all_loads_contiguous": false,
+                "all_stores_contiguous": false,
+                "has_reduce": false,
+                "has_scf_for": true
+              },
+              "ir_delta": {
+                "block_x": 64,
+                "vec_width": 1,
+                "all_idx32": false,
+                "fast_math": true
+              }
+            },
+            {
+              "pass": "tenon-kalgebra-pipeline",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 548,
+              "decision_branch": "kalgebra_pipeline_annotated",
+              "reason": "CDNA s_waitcnt pipeline metadata attached",
+              "features": {
+                "stages": 2,
+                "pipe_syncs": 0
+              },
+              "ir_delta": {
+                "ops_before": 194,
+                "ops_after": 194,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-occupancy-cliff-cost",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 535,
+              "decision_branch": "within_32kb_cliff_2wgp",
+              "reason": "LDS <= 32 KiB (high-occupancy preserved on gfx942)",
+              "features": {
+                "lds_bytes": 0,
+                "occupancy_cliff_bytes": 32768,
+                "hard_lds_limit_bytes": 65536
+              },
+              "ir_delta": {
+                "ops_before": 194,
+                "ops_after": 194,
+                "ops_delta": 0,
+                "lds_bytes": 0
+              }
+            }
+          ],
+          "pass_overrides": {}
+        }
+      ],
+      "sync_verify_audit": [
+        {
+          "kernel_name": "general_mhc_sinkhorn_4x4_kernel",
+          "offline_compile_ok": true,
+          "scratch_free": true,
+          "lds_bytes": 0,
+          "vgpr_count": 14,
+          "agpr_count": 0,
+          "sgpr_count": 21,
+          "private_segment_fixed_size": 0,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "sync_verify_status": "SKIPPED",
+          "sync_verify_cert_ok": false,
+          "violation_count": -1,
+          "ok": true
+        }
+      ],
+      "audit": {
+        "backend_path": "hip_mhc_sinkhorn_f4_0lds",
+        "static_lds_bytes": 0,
+        "vgpr_count": 14,
+        "sgpr_count": 21,
+        "scratch_bytes": 0,
+        "honeycomb_ok": true,
+        "sync_verify_status": "SKIPPED",
+        "sync_verify_cert_ok": false,
+        "sync_verify_violations": 0,
+        "errors": []
+      },
+      "perf": {
+        "general_dsl_ms": 0.0128,
+        "general_dsl_metric": 655.36,
+        "pct_sol": 17.81,
+        "co_full_ms": 0.0146,
+        "co_full_metric": 573.27,
+        "pct_of_co_full": 114.06,
+        "pytorch_eager_ms": 0.6786,
+        "torch_compile_ms": 0.2569,
+        "torch_compile_error": null,
+        "vendor_name": null,
+        "vendor_ms": null,
+        "speedup_vs_eager": 53.016,
+        "speedup_vs_inductor": 20.07,
+        "speedup_vs_vendor": null
+      }
+    },
+    {
+      "task_id": "general_dsl/06_Conv2D_3x3_s1_p1",
+      "case": "06_Conv2D_3x3_s1_p1",
+      "shape": "N=16,H=56x56,Ci=128,Co=128,K=3x3",
+      "dtype": "float16",
+      "metric_unit": "TFLOPS",
+      "seed_max_abs_err": {
+        "42": 0.007812,
+        "123": 0.003906,
+        "999": 0.003906
+      },
+      "correctness_3seeds": true,
+      "ok": true,
+      "zero_fallback": true,
+      "sync_verify_ok": true,
+      "scratch_free": true,
+      "tenon_ms": 0.1814,
+      "speedup": 0.381,
+      "kernels": [
+        {
+          "schema_version": 1,
+          "target": "gfx942",
+          "isa": "CDNA3",
+          "kernel_name": "general_conv2d_implicit_gemm_kernel",
+          "backend_path": "hip_conv2d_nchw_kp2_xor8_b128",
+          "block_x": 256,
+          "lds_bytes": 32768,
+          "within_occupancy_cliff": true,
+          "num_stages": 1,
+          "mlir_bridge_active": true,
+          "hip_loc": 218,
+          "pass_events": [
+            {
+              "pass": "amd-xcd-swizzle",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 464,
+              "decision_branch": "not_applicable",
+              "reason": "non_affine_k_loop_div_rem",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-mfma-register-plan",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 479,
+              "decision_branch": "not_applicable",
+              "reason": "non_affine_k_loop_div_rem",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-kloop-software-pipeline",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 441,
+              "decision_branch": "not_applicable",
+              "reason": "non_affine_k_loop_div_rem",
+              "features": {},
+              "ir_delta": {}
+            },
+            {
+              "pass": "amd-online-attn-lift",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 440,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-mfma-duality",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 433,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-sparse-loop-prune",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 426,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-gqa-xcd-coschedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 446,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-ragged-expert-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 458,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-dual-dot-swiglu-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 446,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-block-scale-dequant",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 560,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-implicit-gemm-gather-hoist",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 640,
+              "decision_branch": "nchw_implicit_gemm_kp2",
+              "reason": "hoisted_conv2d_spatial_coordinates_and_planned_cliff_safe_mfma_tile",
+              "features": {
+                "layout": "nchw",
+                "dtype": "f16",
+                "bias_dtype": "f16",
+                "has_bias": true,
+                "has_relu": false,
+                "is_1x1_gemm": false,
+                "kh": 3,
+                "kw": 3
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 128,
+                "bk": 64,
+                "stages": 1,
+                "lds_bytes": 32768,
+                "use_conv_hoist": true,
+                "swizzle_mode": "xor8_b128"
+              }
+            },
+            {
+              "pass": "tenon-amd-conv-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 640,
+              "decision_branch": "gfx942_nchw_implicit_gemm_xor8_b128",
+              "reason": "scheduled wave64 MFMA implicit-GEMM conv2d under 32KiB cliff",
+              "features": {
+                "bm": 128,
+                "bn": 128,
+                "bk": 64,
+                "waves_m": 2,
+                "waves_n": 2,
+                "stages": 1,
+                "lds_bytes": 32768,
+                "vec_load": 8,
+                "vec_store": 4,
+                "use_conv_hoist": true,
+                "conv_is_1x1_gemm": false
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 128
+              }
+            },
+            {
+              "pass": "amd-small-matrix-reg-resident",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 463,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-vector-stream-fuse",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 466,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-gemm-schedule",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 489,
+              "decision_branch": "mfma_cliff_safe",
+              "reason": "cdna_mfma_cliff_cost_model_selected_tile",
+              "features": {
+                "m": 2048,
+                "n": 2048,
+                "k": 2048,
+                "dtype": "f16",
+                "structure": "dense",
+                "epilogue": "bias",
+                "vec4_aligned": true
+              },
+              "ir_delta": {
+                "bm": 128,
+                "bn": 64,
+                "bk": 32,
+                "stages": 2,
+                "block_x": 256,
+                "lds_bytes": 24576,
+                "split_k": 1,
+                "use_mfma_f32": true,
+                "active_waves_per_cu": 8
+              }
+            },
+            {
+              "pass": "amd-kb-conv-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 430,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "amd-kb-reduce-norm-schedule",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 428,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-structure-pruning",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 464,
+              "decision_branch": "dense_full",
+              "reason": "dense workload",
+              "features": {
+                "prune_kind": "dense"
+              },
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-epilogue-cost-fusion",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 446,
+              "decision_branch": "no_epilogue_fusion",
+              "reason": "no fusable epilogue ops",
+              "features": {
+                "fusion_decision": "no_epilogue_fusion"
+              },
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-algebraic-norm-fold",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 532,
+              "decision_branch": "not_applicable",
+              "reason": "no norm/softmax/foldable epilogue",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-lower-to-kalgebra",
+              "triggered": false,
+              "ir_mutated": true,
+              "elapsed_us": 682,
+              "decision_branch": "kalgebra_target_bound",
+              "reason": "CDNA target metadata attached",
+              "features": {
+                "mma_atoms": 0,
+                "reg_reduces": 0,
+                "contracts_reflected": false
+              },
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 188,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "canonicalize",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 1401,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 188,
+                "ops_after": 154,
+                "ops_delta": -34
+              }
+            },
+            {
+              "pass": "cse",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 749,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 154,
+                "ops_after": 142,
+                "ops_delta": -12
+              }
+            },
+            {
+              "pass": "loop-invariant-code-motion",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 458,
+              "decision_branch": "ir_transformed",
+              "reason": "MLIR pass transformed module",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 142,
+                "ops_after": 142,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-contiguity-vec4",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 455,
+              "decision_branch": "vec1_scalar",
+              "reason": "scalar fallback (unaligned, non-contiguous, or bf16)",
+              "features": {
+                "vec_width": 1,
+                "tensor_mem_ops": 4,
+                "vectorized_mem_ops": 1
+              },
+              "ir_delta": {
+                "ops_before": 142,
+                "ops_after": 142,
+                "ops_delta": 0,
+                "vec_width": 1
+              }
+            },
+            {
+              "pass": "amd-kb-slp-analysis",
+              "triggered": false,
+              "ir_mutated": false,
+              "elapsed_us": 366,
+              "decision_branch": "no_change",
+              "reason": "IR unchanged",
+              "features": {},
+              "ir_delta": {
+                "ops_before": 142,
+                "ops_after": 142,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-kalgebra-pipeline",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 448,
+              "decision_branch": "kalgebra_pipeline_annotated",
+              "reason": "CDNA s_waitcnt pipeline metadata attached",
+              "features": {
+                "stages": 2,
+                "pipe_syncs": 0
+              },
+              "ir_delta": {
+                "ops_before": 142,
+                "ops_after": 142,
+                "ops_delta": 0
+              }
+            },
+            {
+              "pass": "tenon-occupancy-cliff-cost",
+              "triggered": true,
+              "ir_mutated": true,
+              "elapsed_us": 493,
+              "decision_branch": "within_32kb_cliff_2wgp",
+              "reason": "LDS <= 32 KiB (high-occupancy preserved on gfx942)",
+              "features": {
+                "lds_bytes": 16384,
+                "occupancy_cliff_bytes": 32768,
+                "hard_lds_limit_bytes": 65536
+              },
+              "ir_delta": {
+                "ops_before": 142,
+                "ops_after": 142,
+                "ops_delta": 0,
+                "lds_bytes": 16384
+              }
+            }
+          ],
+          "pass_overrides": {}
+        }
+      ],
+      "sync_verify_audit": [
+        {
+          "kernel_name": "general_conv2d_implicit_gemm_kernel",
+          "offline_compile_ok": true,
+          "scratch_free": true,
+          "lds_bytes": 32768,
+          "vgpr_count": 118,
+          "agpr_count": 0,
+          "sgpr_count": 38,
+          "private_segment_fixed_size": 0,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "sync_verify_status": "SKIPPED",
+          "sync_verify_cert_ok": false,
+          "violation_count": -1,
+          "ok": true
+        }
+      ],
+      "audit": {
+        "backend_path": "hip_conv2d_nchw_kp2_xor8_b128",
+        "static_lds_bytes": 32768,
+        "vgpr_count": 118,
+        "sgpr_count": 38,
+        "scratch_bytes": 0,
+        "honeycomb_ok": true,
+        "sync_verify_status": "SKIPPED",
+        "sync_verify_cert_ok": false,
+        "sync_verify_violations": 0,
+        "errors": []
+      },
+      "perf": {
+        "general_dsl_ms": 0.1814,
+        "general_dsl_metric": 81.57,
+        "pct_sol": 13.07,
+        "co_full_ms": 0.0457,
+        "co_full_metric": 324.05,
+        "pct_of_co_full": 25.19,
+        "pytorch_eager_ms": 0.0691,
+        "torch_compile_ms": 0.0785,
+        "torch_compile_error": null,
+        "vendor_name": "MIOpen",
+        "vendor_ms": 0.0691,
+        "speedup_vs_eager": 0.381,
+        "speedup_vs_inductor": 0.433,
+        "speedup_vs_vendor": 0.381
+      }
+    }
+  ]
+}

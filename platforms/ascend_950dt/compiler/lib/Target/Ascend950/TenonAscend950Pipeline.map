@@ -1,0 +1,8 @@
+{
+  global:
+    tenon_ascend950_compile_mlir;
+    tenon_ascend950_free_str;
+    _ZN5tenon9ascend95019compile_mlir_to_asc*;
+  local:
+    *;
+};

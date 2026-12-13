@@ -1,0 +1,8 @@
+#ifndef TENON_MLIR_DIALECTS_TENONHL_TENONHLDIALECT_H
+#define TENON_MLIR_DIALECTS_TENONHL_TENONHLDIALECT_H
+
+#include "mlir/IR/Dialect.h"
+
+#include "tenon-mlir/Dialects/TenonHL/TenonHLDialect.h.inc"
+
+#endif // TENON_MLIR_DIALECTS_TENONHL_TENONHLDIALECT_H

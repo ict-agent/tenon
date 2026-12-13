@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "archive_snapshots": {
+    "m1": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+    "amd": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+    "ascend_950dt": "cbe2bf14ef8673639b11e02d69402df81a2a32e8"
+  },
+  "entries": [
+    {
+      "path": "../platforms/m1/results/flagship.json",
+      "sha256": "73b8fd6e5e482b09f128651fa6fa32d1bf5eed719af1e47d7c0d0bebaac4f0e7",
+      "bytes": 15113,
+      "counts": {
+        "cases": 6,
+        "correctness_3seeds": 6
+      },
+      "archive_path": "platforms/m1/results/tenon_mlir_m1_flagship_gpu_event_final.json",
+      "archive_blob": "cb08ebc786b2c9da9fdf78d3f17a9269571fb265",
+      "archive_sha256": "bfa6d801a152a31d177cea175bbd02321b993c376ff55e36c8b8081bbe4c97cf",
+      "last_record_commit": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+      "omitted_fields": [
+        "agx_before",
+        "agx_after",
+        "power_status"
+      ]
+    },
+    {
+      "path": "../platforms/m1/results/general_dsl.json",
+      "sha256": "dd9773a15995847c581f3b6f9bd9302d0ddaac54c128e8a12cbcca8eeda069af",
+      "bytes": 35533,
+      "counts": {
+        "cases": 6,
+        "correctness_3seeds": 6
+      },
+      "archive_path": "platforms/m1/results/tenon_mlir_osdi_general_dsl_flagship.json",
+      "archive_blob": "a646c11b08e70be6f342bc550a6efc7249ebc619",
+      "archive_sha256": "dd9773a15995847c581f3b6f9bd9302d0ddaac54c128e8a12cbcca8eeda069af",
+      "last_record_commit": "a5872a54357043c1043a665f023252a1bd8b0b8c",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/m1/results/heldout.json.gz",
+      "sha256": "530d17eec67a4d24c4cafcb264ae00c83a50c2a3fa5bf95b6c04e98f9ce4a78e",
+      "bytes": 12636,
+      "counts": {
+        "total_ops": 34,
+        "passed": 34,
+        "failed": 0,
+        "zero_fallback_count": 34,
+        "telemetry_hit_count": 34
+      },
+      "archive_path": "platforms/m1/results/tenon_mlir_osdi_heldout.json",
+      "archive_blob": "363435e27f5661718dc3139d9b6a22bffa9b7638",
+      "archive_sha256": "ac1a0e26d953fbe8bf07538a11704a1cb28d849128ffb697c60f45bb36ba1f1c",
+      "last_record_commit": "f0bc718dd6470f0f3a0d388d79777b22871f1092",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/m1/results/heldout_correctness.json",
+      "sha256": "6f629781d0790ba8e680a17c4a36b06f6dcbd331efff566a57e4f1d9747d9630",
+      "bytes": 28308,
+      "counts": {
+        "total_ops": 34,
+        "passed": 34,
+        "failed": 0,
+        "zero_fallback_count": 34,
+        "telemetry_hit_count": 34
+      },
+      "archive_path": "platforms/m1/results/tenon_mlir_osdi_heldout_correctness.json",
+      "archive_blob": "5a8092be85b9d3375b28704a3529a3371751a0f7",
+      "archive_sha256": "6f629781d0790ba8e680a17c4a36b06f6dcbd331efff566a57e4f1d9747d9630",
+      "last_record_commit": "a5872a54357043c1043a665f023252a1bd8b0b8c",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/m1/results/kb_l1.json.gz",
+      "sha256": "a301c48e3f632d6c2efd33c35c9501236bd53ae0b02882b3530ef0e65fe242c2",
+      "bytes": 9983,
+      "counts": {
+        "total_evaluated": 100,
+        "passed": 100,
+        "failed": 0,
+        "beats_baseline": 70,
+        "cpu_baselines": 1
+      },
+      "archive_path": "platforms/m1/results/tenon_mlir_l1_100.json",
+      "archive_blob": "302a0993ea23b96af6a2ebb2042d6cea436e1f66",
+      "archive_sha256": "7c35aa041ebc4939e8fe582aecbe60cc108ddbacf8c936c5337ebdf356701011",
+      "last_record_commit": "ea4554c4a6849cf51950d76f601cd0db3f609554",
+      "omitted_fields": [
+        "tasks[*].candidate_file"
+      ]
+    },
+    {
+      "path": "../platforms/m1/results/kb_l2.json.gz",
+      "sha256": "f80ca5f033a8dcafe67eceb63e8f26fa3e68c0641b13bc8179e465b855749fe7",
+      "bytes": 11353,
+      "counts": {
+        "total_evaluated": 100,
+        "passed": 100,
+        "failed": 0,
+        "beats_baseline": 100,
+        "cpu_baselines": 0
+      },
+      "archive_path": "platforms/m1/results/tenon_mlir_l2_100.json",
+      "archive_blob": "819c2179e5d892d1a04f3944311cdaf1bbbae505",
+      "archive_sha256": "eeeee89dcc5cb62fcba6775baf75f39e5b16594cc0a25e7de53951f2b9d24822",
+      "last_record_commit": "ea4554c4a6849cf51950d76f601cd0db3f609554",
+      "omitted_fields": [
+        "tasks[*].candidate_file"
+      ]
+    },
+    {
+      "path": "../platforms/m1/results/pass_summary.json",
+      "sha256": "144e0a6e4f640ad4a0a1559f70ac1f111d432ca6267c73aeb407bd1a2336b231",
+      "bytes": 69940,
+      "counts": {
+        "l1": 100,
+        "l2": 100
+      },
+      "archive_path": "platforms/m1/results/tenon_mlir_pass_telemetry_report.json",
+      "archive_blob": "8eef5ba84c21bd27d56cba5dcedf3914a79d3339",
+      "archive_sha256": "1ccae2d26430c356e434e27ca2260f892e2b7795f5d1800bdf9b96b25cca3b14",
+      "last_record_commit": "ab81896225821384fc87b357d7856e96abc4b2e0",
+      "omitted_fields": [
+        "coverage",
+        "summaries.l3",
+        "blast_radius_diffs",
+        "controlled_ab_races"
+      ]
+    },
+    {
+      "path": "../platforms/ascend_950dt/results/flagship.json.gz",
+      "sha256": "53d8b06382bbd0646dac53c863dd65870bc59855613476032fec7ee81d825514",
+      "bytes": 69308,
+      "counts": {
+        "families": 6,
+        "shapes": 56,
+        "ok": 56,
+        "kernel_records": 71,
+        "pass_events": 994
+      },
+      "archive_path": "platforms/ascend_950dt/results/osdi_6cases_950dt.json",
+      "archive_blob": "61ead6fa30236002e4324d9aa39eeceadf86ba77",
+      "archive_sha256": "e43c61b7f80eaf10ea0c8a7e6ad34eafa7e00b92bf20ecef6986e398babbb666",
+      "last_record_commit": "e15116ca87e35d5e6182474fe9a55120df9bf94a",
+      "omitted_fields": [
+        "hardware.ascend_rt_visible_devices"
+      ]
+    },
+    {
+      "path": "../platforms/ascend_950dt/results/gemm_epilogue.json",
+      "sha256": "556cf89132e02e6aff4e5b2ef56d0108094f4474cc1d9277cf2ba09a603912bc",
+      "bytes": 18067,
+      "counts": {
+        "bias_gelu_ablation": 6,
+        "bias_gelu_leave_one_out": 6,
+        "relu_fixpipe_ablation": 2
+      },
+      "archive_path": "platforms/ascend_950dt/results/case_study_gemm_epilogue_950dt.json",
+      "archive_blob": "96e44696c9008ac2a74ab9ed635de863bbd6df76",
+      "archive_sha256": "bccdd2ba40b420a969964deaa28a170a79f2d22d19a92f77004d8f306e7f5265",
+      "last_record_commit": "d391519706f60ad7c60d2f488a9cd51af6548c6e",
+      "omitted_fields": [
+        "hardware.ascend_rt_visible_devices"
+      ]
+    },
+    {
+      "path": "../platforms/ascend_950dt/results/attention.json",
+      "sha256": "08b8c5387cfb1e83cf791c6c77d604d7d96beef49d83ca9a2c35318fd0749d41",
+      "bytes": 17382,
+      "counts": {
+        "stages": 10
+      },
+      "archive_path": "platforms/ascend_950dt/results/case_study_attention_950dt.json",
+      "archive_blob": "7003c9aa97cbea090aaec3be6f0e5bcd757ec8bf",
+      "archive_sha256": "3d7bd53e89568085d2c5ffda64e4e8651411fb6e7b8c5263baa4d7c4db93f1c7",
+      "last_record_commit": "cbe2bf14ef8673639b11e02d69402df81a2a32e8",
+      "omitted_fields": [
+        "hardware.ascend_rt_visible_devices"
+      ]
+    },
+    {
+      "path": "../platforms/ascend_950dt/results/heldout.json.gz",
+      "sha256": "354b1ca1aadc394046914f7368f76779feccd50b9398e1668f2a6f6665c27c5b",
+      "bytes": 13060,
+      "counts": {
+        "total": 34,
+        "passed": 34,
+        "kernel_records": 36,
+        "pass_events": 504
+      },
+      "archive_path": "platforms/ascend_950dt/results/phylon_heldout_llm_950dt.json",
+      "archive_blob": "a867e8107e5e13820cc2575b3422799797058dd3",
+      "archive_sha256": "4f8e5e3fdf1daaa90d1aa26a1cb2ba890eba870d3d6a89cb7eddf60de249ecd7",
+      "last_record_commit": "d391519706f60ad7c60d2f488a9cd51af6548c6e",
+      "omitted_fields": [
+        "hardware.ascend_rt_visible_devices"
+      ]
+    },
+    {
+      "path": "../platforms/ascend_950dt/results/kb_l1.json.gz",
+      "sha256": "d96d7812d80d4b1f4cfa8256e75035c97b89a79966f8fd5be2778d6f72470b0f",
+      "bytes": 45940,
+      "counts": {
+        "total": 100,
+        "passed": 100,
+        "paired_times": 99,
+        "kernel_records": 167,
+        "pass_events": 2338
+      },
+      "archive_path": "platforms/ascend_950dt/results/phylon_kb_l1_950dt.json",
+      "archive_blob": "c47676377b9314f0c6158c4e587a723cb4ff20c2",
+      "archive_sha256": "620d46c1fb31cc5bd79bf7a46881bae3cebc0bbfe3e6ab516a8dcbd86f5691c2",
+      "last_record_commit": "7e39607623cb13e6e4efd03f4ceae4a19778453d",
+      "omitted_fields": [
+        "hardware.ascend_rt_visible_devices"
+      ]
+    },
+    {
+      "path": "../platforms/ascend_950dt/results/kb_l2.json.gz",
+      "sha256": "7f736e5390e6d0f0e9ca68a8d7646c6f58b5f2d0057881371dbaae5b44a55cff",
+      "bytes": 158423,
+      "counts": {
+        "total": 100,
+        "passed": 100,
+        "paired_times": 100,
+        "kernel_records": 389,
+        "pass_events": 5446
+      },
+      "archive_path": "platforms/ascend_950dt/results/phylon_kb_l2_950dt.json",
+      "archive_blob": "965021bd471808f1a25b3ba3a36d53ace9eecb8d",
+      "archive_sha256": "1f3d00799198b600e23cd3e7f5db5038a70e74cf279bb06e2d59d805efaefdfc",
+      "last_record_commit": "7e39607623cb13e6e4efd03f4ceae4a19778453d",
+      "omitted_fields": [
+        "hardware.ascend_rt_visible_devices",
+        "hardware.sharded_npus"
+      ]
+    },
+    {
+      "path": "../platforms/amd/results/flagship.json",
+      "sha256": "3f02d3b6de0c2ab6859ccff69f4d4709a55816db78737f5bc7b8497625a10361",
+      "bytes": 98437,
+      "counts": {
+        "total_cases": 6,
+        "passed": 6,
+        "kernel_records": 6,
+        "pass_events": 164,
+        "kernel_sync_status": {
+          "SKIPPED": 6
+        }
+      },
+      "archive_path": "platforms/amd/results/osdi_general_dsl_flagship_mi300x.json",
+      "archive_blob": "fac5ef91170172b21dcf505db84347c9aede8c6a",
+      "archive_sha256": "3f02d3b6de0c2ab6859ccff69f4d4709a55816db78737f5bc7b8497625a10361",
+      "last_record_commit": "fb63e89cb87cf8544d631b594c0f9651e7022bd4",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/amd/results/six_families.json.gz",
+      "sha256": "470ce5e18dec09873c8968c551efa2714d4eb7a1d9641e949a812ec23d38a941",
+      "bytes": 16378,
+      "counts": {
+        "total_workloads": 19,
+        "all_correct": true,
+        "kernel_records": 20,
+        "pass_events": 547,
+        "archived_sync_status": {
+          "VERIFIED": 19
+        }
+      },
+      "archive_path": "platforms/amd/results/osdi_6cases_mi300x.json",
+      "archive_blob": "a2a5b81584222e53ac6439a7b67d2ab7518c5963",
+      "archive_sha256": "1b97da29f1d968022a7aa25b40b70d36380eb0fa1cc71fdb7b9fc5d650aee4c4",
+      "last_record_commit": "fb63e89cb87cf8544d631b594c0f9651e7022bd4",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/amd/results/kb_l1.json.gz",
+      "sha256": "4057073e9a6822e86ea5d94751f54f708c09884f7696f085d7f05da04373dc5f",
+      "bytes": 52541,
+      "counts": {
+        "total_selected": 100,
+        "passed": 100,
+        "failed": 0,
+        "kernel_records": 130,
+        "pass_events": 3400,
+        "kernel_sync_status": {
+          "NOT_CHECKED": 130
+        }
+      },
+      "archive_path": "platforms/amd/results/kb_l1_100_mi300x.json",
+      "archive_blob": "e73eb478a6561fff44de7f9553614c89bea9889d",
+      "archive_sha256": "5c61abeb00332c9bb9f602a9be43f7f9ed6515c010043f79507de231a971b4ad",
+      "last_record_commit": "fb63e89cb87cf8544d631b594c0f9651e7022bd4",
+      "omitted_fields": [
+        "gpus",
+        "sync_verify_bin",
+        "tasks[*].sync_verify_audit[*].asm_path"
+      ]
+    },
+    {
+      "path": "../platforms/amd/results/kb_l2.json.gz",
+      "sha256": "008271d619f171613fdcfbe09e239588bfff81182b0c1ba170e2d21be76a3db0",
+      "bytes": 173405,
+      "counts": {
+        "total_selected": 100,
+        "passed": 100,
+        "failed": 0,
+        "kernel_records": 327,
+        "pass_events": 8594,
+        "kernel_sync_status": {
+          "NOT_CHECKED": 327
+        }
+      },
+      "archive_path": "platforms/amd/results/kb_l2_100_mi300x.json",
+      "archive_blob": "d1f0eee6c26639f8172835375f345700301154bd",
+      "archive_sha256": "3675d79c38ed11ea0d39e28adee211c57c4938837fc88731bfa76d3026d95550",
+      "last_record_commit": "fb63e89cb87cf8544d631b594c0f9651e7022bd4",
+      "omitted_fields": [
+        "gpus",
+        "sync_verify_bin",
+        "tasks[*].sync_verify_audit[*].asm_path"
+      ]
+    },
+    {
+      "path": "../platforms/amd/results/heldout.json.gz",
+      "sha256": "bf5c63cf0c81d2a2e551465549d701e49a5da72480537b07aa81807d333bf2cb",
+      "bytes": 20994,
+      "counts": {
+        "total_ops": 34,
+        "passed": 34,
+        "failed": 0,
+        "kernel_records": 44,
+        "pass_events": 1188,
+        "kernel_sync_status": {
+          "SKIPPED": 44
+        }
+      },
+      "archive_path": "platforms/amd/results/osdi_heldout_mi300x.json",
+      "archive_blob": "728e013f40de183bb07395c0d834a0574cb17b76",
+      "archive_sha256": "cf7529b9501b014769671d73161c9d6902ee9f833bd486b2a57683d90634c6ff",
+      "last_record_commit": "fb63e89cb87cf8544d631b594c0f9651e7022bd4",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/amd/results/heldout_dc.json",
+      "sha256": "dd624c07f585220e62ac64429dd8bae45d437229fa4542f4e4adc60e4714f8d2",
+      "bytes": 64368,
+      "counts": {
+        "total_ops": 34,
+        "passed": 34,
+        "failed": 0,
+        "kernel_sync_status": {
+          "SKIPPED": 43
+        }
+      },
+      "archive_path": "platforms/amd/results/osdi_heldout_dc_mi300x.json",
+      "archive_blob": "bf9979444a2343664200404ca2f027bd5ce5837c",
+      "archive_sha256": "dd624c07f585220e62ac64429dd8bae45d437229fa4542f4e4adc60e4714f8d2",
+      "last_record_commit": "82caa24dbe63b28ab1f680490d437d9f7c09e29a",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/amd/results/probe.json",
+      "sha256": "717d9b32caa8ce660a8028fc54be41a3740ed39d1ca73dffd558a7b9888ca583",
+      "bytes": 3579,
+      "counts": {
+        "mfma_peaks": 4,
+        "gemm_rooflines": 3,
+        "bandwidth_sweep": 3,
+        "lds_residency_sweep": 9
+      },
+      "archive_path": "platforms/amd/results/mi300x_mmabench_roofline.json",
+      "archive_blob": "a93e74d3971b18c91115c3675941d80a6b27a324",
+      "archive_sha256": "717d9b32caa8ce660a8028fc54be41a3740ed39d1ca73dffd558a7b9888ca583",
+      "last_record_commit": "e14d9e91ec245bbe3262761d183493b510406009",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/amd/results/ave.json",
+      "sha256": "37e1ebc531b683420a28b2d33eed1389cc3aa114a922f3681e1b6b126bd29644",
+      "bytes": 13430,
+      "counts": {
+        "gemm_bf16": 5,
+        "attn_bf16_gqa_causal": 5,
+        "moe_fp8_blockscale": 5
+      },
+      "archive_path": "platforms/amd/results/ave_live_head2head_mi300x.json",
+      "archive_blob": "e51f0d62304d1b3bc84697cd22700c96fd0d8e53",
+      "archive_sha256": "37e1ebc531b683420a28b2d33eed1389cc3aa114a922f3681e1b6b126bd29644",
+      "last_record_commit": "fb63e89cb87cf8544d631b594c0f9651e7022bd4",
+      "omitted_fields": []
+    },
+    {
+      "path": "../platforms/amd/results/fx.json",
+      "sha256": "a71e9fb4c593f589b2a930061adc135769c3834a6778107b58805994d8f5e661",
+      "bytes": 7982,
+      "counts": {
+        "total_cases": 6,
+        "passed": 6
+      },
+      "archive_path": "platforms/amd/results/fx_lowering_mi300x.json",
+      "archive_blob": "3febaa450f3cf3cdc399e47f188370e8a8196810",
+      "archive_sha256": "a71e9fb4c593f589b2a930061adc135769c3834a6778107b58805994d8f5e661",
+      "last_record_commit": "fb63e89cb87cf8544d631b594c0f9651e7022bd4",
+      "omitted_fields": []
+    }
+  ],
+  "amd_last_platform_commit": "82caa24dbe63b28ab1f680490d437d9f7c09e29a",
+  "derived_sha256": {
+    "frozen.json": "7d090f52648186065f1d02e043dfb581da349614483c432737bd57606c5d7e3d",
+    "flagship.csv": "57a0de35a49b5eef9f50dd795f567360bfa24c35c1760058bb5e513a8f1dc9ff"
+  }
+}

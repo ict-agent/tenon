@@ -1,0 +1,120 @@
+{
+  "git_head": "1225f63",
+  "timestamp_utc": "2026-12-08T03:54:47.676614+00:00",
+  "cases": [
+    {
+      "case": "01_GEMM_4096_FP32",
+      "compiler_info": {
+        "translator": "MslKAlgebraGemmTranslator",
+        "backend_path": "gemm_dot_mma2_sgmm",
+        "op_family": "gemm",
+        "tg_dims": [
+          128,
+          1,
+          1
+        ],
+        "vec_width": 4,
+        "honeycomb_ok": true,
+        "static_tg_bytes": 9472,
+        "barrier_count": 6,
+        "loop_barrier_count": 2,
+        "msl_lines": 313
+      }
+    },
+    {
+      "case": "02_FlashAttention2_GQA_Causal",
+      "compiler_info": {
+        "translator": "MslOnlineAttnLifter",
+        "backend_path": "ssa_idiom_lift_split_m_sgmm",
+        "op_family": "attention",
+        "tg_dims": [
+          128,
+          1,
+          1
+        ],
+        "vec_width": 2,
+        "honeycomb_ok": true,
+        "static_tg_bytes": 4352,
+        "barrier_count": 5,
+        "loop_barrier_count": 4,
+        "msl_lines": 625
+      }
+    },
+    {
+      "case": "03_FusedMoE_GroupedGEMM",
+      "compiler_info": {
+        "translator": "MslTilePipelineTranslator",
+        "backend_path": "tile_ssa_sgmm_pipeline",
+        "op_family": "tile_matmul_pipeline",
+        "tg_dims": [
+          128,
+          1,
+          1
+        ],
+        "vec_width": 1,
+        "honeycomb_ok": true,
+        "static_tg_bytes": 6912,
+        "barrier_count": 13,
+        "loop_barrier_count": 8,
+        "msl_lines": 846
+      }
+    },
+    {
+      "case": "04_SparseAttention_W128_ALiBi_Softcap",
+      "compiler_info": {
+        "translator": "MslOnlineAttnLifter",
+        "backend_path": "ssa_idiom_lift_split_m_sgmm",
+        "op_family": "attention",
+        "tg_dims": [
+          64,
+          1,
+          1
+        ],
+        "vec_width": 2,
+        "honeycomb_ok": true,
+        "static_tg_bytes": 4352,
+        "barrier_count": 6,
+        "loop_barrier_count": 6,
+        "msl_lines": 596
+      }
+    },
+    {
+      "case": "05_DeepSeek_mHC_Sinkhorn20_4x4",
+      "compiler_info": {
+        "translator": "MslScalarTranslator",
+        "backend_path": "scalar_streaming_1d",
+        "op_family": "elementwise",
+        "tg_dims": [
+          256,
+          1,
+          1
+        ],
+        "vec_width": 1,
+        "honeycomb_ok": true,
+        "static_tg_bytes": 0,
+        "barrier_count": 0,
+        "loop_barrier_count": 0,
+        "msl_lines": 76
+      }
+    },
+    {
+      "case": "06_Conv2D_AlexNet_11x11_s4",
+      "compiler_info": {
+        "translator": "MslTilePipelineTranslator",
+        "backend_path": "tile_ssa_sgmm_pipeline",
+        "op_family": "tile_matmul_pipeline",
+        "tg_dims": [
+          384,
+          1,
+          1
+        ],
+        "vec_width": 1,
+        "honeycomb_ok": true,
+        "static_tg_bytes": 8704,
+        "barrier_count": 8,
+        "loop_barrier_count": 4,
+        "msl_lines": 762
+      }
+    }
+  ]
+}

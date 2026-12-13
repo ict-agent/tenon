@@ -1,0 +1,1195 @@
+{
+  "schema_version": 1,
+  "scope": "Tenon AMD Lean model library",
+  "archive_snapshot": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+  "source_tree": "08272a1dde29a731882b7639782826d55fd080e2",
+  "files": [
+    {
+      "path": "TenonAmd.lean",
+      "sha256": "e337204a383b926b39ef9c6ebe6d90c61856e465d5a16f2fe4d142aeab406360",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd.lean",
+      "archive_sha256": "e337204a383b926b39ef9c6ebe6d90c61856e465d5a16f2fe4d142aeab406360",
+      "archive_blob": "1f36976328a86fbc7a28043d99c6eb50e8460bb3",
+      "last_record_commit": "596c31b2eada39205b609ae5a55d2a3013b60394",
+      "imports": [
+        "TenonAmd.TargetSpec",
+        "TenonAmd.StructurePruning",
+        "TenonAmd.KAlgebraCdna",
+        "TenonAmd.SoftmaxSinkhornSwiglu",
+        "TenonAmd.PipelineSoundness",
+        "TenonAmd.Dialect",
+        "TenonAmd.OnlineSoftmaxField",
+        "TenonAmd.StaggerAndMoe",
+        "TenonAmd.SlotBPipeFifo",
+        "TenonAmd.EvolvedPasses"
+      ]
+    },
+    {
+      "path": "TenonAmd/Dialect.lean",
+      "sha256": "581c8829693c93001ebd0917f29981de54f617d56fccb62a2e1752f06d10f729",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/Dialect.lean",
+      "archive_sha256": "581c8829693c93001ebd0917f29981de54f617d56fccb62a2e1752f06d10f729",
+      "archive_blob": "48b4343170b1b5596a6a89572174fbb8a5ff5c04",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/EvolvedPasses.lean",
+      "sha256": "5a715c167b0b7906d2ddf37ffd1449534025fe462a3645f903b635ddeb171137",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/EvolvedPasses.lean",
+      "archive_sha256": "5a715c167b0b7906d2ddf37ffd1449534025fe462a3645f903b635ddeb171137",
+      "archive_blob": "830a118d9437bb015071009eeb576c2a7ef31162",
+      "last_record_commit": "596c31b2eada39205b609ae5a55d2a3013b60394",
+      "imports": [
+        "TenonAmd.KAlgebraCdna"
+      ]
+    },
+    {
+      "path": "TenonAmd/KAlgebraCdna.lean",
+      "sha256": "8fc1d3605da1616cb6f6189297ac0354bc37c46f95fa0d8181de87ef4412695e",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/KAlgebraCdna.lean",
+      "archive_sha256": "8fc1d3605da1616cb6f6189297ac0354bc37c46f95fa0d8181de87ef4412695e",
+      "archive_blob": "b47a7d61324c3639d23e34fab105725f5341f74b",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/OnlineSoftmaxField.lean",
+      "sha256": "c588578d6fcb5aa6e927ae70322e3ad6616e4fd64bed3e65f1b9f71850f6e374",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/OnlineSoftmaxField.lean",
+      "archive_sha256": "c588578d6fcb5aa6e927ae70322e3ad6616e4fd64bed3e65f1b9f71850f6e374",
+      "archive_blob": "494af60d508c43b00b398af77e2108ec8507f67f",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/PipelineSoundness.lean",
+      "sha256": "ca2d4550efb0ae625c503222201e9a1ff24d8214c50b9d25e01ba6889db3f774",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/PipelineSoundness.lean",
+      "archive_sha256": "ca2d4550efb0ae625c503222201e9a1ff24d8214c50b9d25e01ba6889db3f774",
+      "archive_blob": "e67037f7417b4ded57a825d2a0f8c2f6e616a75a",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/SlotBPipeFifo.lean",
+      "sha256": "812f15cd0a37120ff5857ff2539e7759a776e5f8025f1c85da8caa1776ae1a6b",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/SlotBPipeFifo.lean",
+      "archive_sha256": "812f15cd0a37120ff5857ff2539e7759a776e5f8025f1c85da8caa1776ae1a6b",
+      "archive_blob": "07650d1b49e9cd330bcbe7dfdb308fd5d78d0189",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/SoftmaxSinkhornSwiglu.lean",
+      "sha256": "517ee12ddd02a9f613d4cbc2ecbbffe4889c164064fa5ddf71c7750578970eae",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/SoftmaxSinkhornSwiglu.lean",
+      "archive_sha256": "517ee12ddd02a9f613d4cbc2ecbbffe4889c164064fa5ddf71c7750578970eae",
+      "archive_blob": "e541a85857f1d0355be8377b2ab6ae34a8b82553",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/StaggerAndMoe.lean",
+      "sha256": "171db5ddf482dceda9733a37aadc5c380b3c60fc959b8668ca93e5e0064287e6",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/StaggerAndMoe.lean",
+      "archive_sha256": "171db5ddf482dceda9733a37aadc5c380b3c60fc959b8668ca93e5e0064287e6",
+      "archive_blob": "02d197150a31008a2da1bf31852061b642d91da4",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/StructurePruning.lean",
+      "sha256": "305840f51f1aaa121045b38263fe483542cc696f1681fd167c14ba7875a91fc3",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/StructurePruning.lean",
+      "archive_sha256": "305840f51f1aaa121045b38263fe483542cc696f1681fd167c14ba7875a91fc3",
+      "archive_blob": "e93574235b570fc813008aa1a61de607b09dab7b",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "TenonAmd/TargetSpec.lean",
+      "sha256": "60a1e683d41ead2220f96418630617c2cf619f35c52e3b1ed457798811b5051e",
+      "archive_path": "platforms/amd/verification/lean_mlir/TenonAmd/TargetSpec.lean",
+      "archive_sha256": "60a1e683d41ead2220f96418630617c2cf619f35c52e3b1ed457798811b5051e",
+      "archive_blob": "f49c0fcee50c79e97fa85908750457db557b8c41",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "imports": []
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "a2d417d6edc92bff8772b788c4b671de5b4b3fb748ade5f4142275a48a0df1db",
+      "archive_path": "platforms/amd/verification/lean_mlir/lakefile.toml",
+      "archive_sha256": "994a9ce43fc9a5690492267b2085d3df234a89e03c8ad3581e792bf544dddf8e",
+      "archive_blob": "af8f931c3f18ec60be153c7bc0976bd5abc46414",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "selection": "Keep only the library target. Omit the metadata CLI."
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "archive_path": "platforms/amd/verification/lean_mlir/lean-toolchain",
+      "archive_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "archive_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00"
+    },
+    {
+      "path": "evidence/build-25.log",
+      "sha256": "8ccfa78bd591ce6bbf303beb1f30d2fe57b7bc0b6d851b622f59cf012f2e93b8",
+      "archive_path": "platforms/amd/results/layer1_lean_mlir_build.log",
+      "archive_sha256": "9ddfab9599af7b9ea4ec62c75fb22be9fb79a016b41743704624eb13386383f2",
+      "archive_blob": "efa08a6e22b7fc213e58a38c60225b87a1fe78a6",
+      "last_record_commit": "b331f8eb6c9f26036bc977f88b5d5ccf7bc47e00",
+      "selection": "Original lines 2–48. Removed host information and omitted subsequent checks and CLI examples."
+    },
+    {
+      "path": "evidence/axioms-42.json",
+      "sha256": "268f66815e361e3d70b9d837a22d90ea493bff07eb9f0a12036b37e98712a85a",
+      "archive_path": "platforms/amd/results/layer1_evolved_verify.json",
+      "archive_sha256": "2757510fdd52c0095f5e97988b60b6e6cee3a07123282ef906bb97e0ba4d2f77",
+      "archive_blob": "86d7c4cf7cf128ec39dbeb975646cdf1d73e5cb2",
+      "last_record_commit": "596c31b2eada39205b609ae5a55d2a3013b60394",
+      "selection": "Retain Lean toolchain, theorem count and axiom report. Omit independent solver and CLI results."
+    }
+  ],
+  "relation": "Source anchors show related compiler logic. The proofs do not extract, verify or execute the C++ code.",
+  "source_anchors": {
+    "target": {
+      "path": "../../compiler/lib/Passes/AmdTargetSpec.cpp",
+      "line": 58,
+      "symbol_or_pass": "kGfx942Spec",
+      "sha256": "89f3ef4066bcf3d3d86a0cf5eb7287eaaf4197c70ac659a7fba62b42dea200bf"
+    },
+    "gemm_layout": {
+      "path": "../../compiler/lib/Passes/AmdGemmCodegenPasses.cpp",
+      "line": 845,
+      "symbol_or_pass": "amd-xcd-swizzle",
+      "sha256": "10b691f8565f637a12a6b04bcef7e0bfc3b028c0668b0061e82a3045fdb2fc2e"
+    },
+    "gemm_plan": {
+      "path": "../../compiler/lib/Passes/AmdGemmCodegenPasses.cpp",
+      "line": 941,
+      "symbol_or_pass": "amd-mfma-register-plan",
+      "sha256": "10b691f8565f637a12a6b04bcef7e0bfc3b028c0668b0061e82a3045fdb2fc2e"
+    },
+    "loop": {
+      "path": "../../compiler/lib/Passes/AmdGemmCodegenPasses.cpp",
+      "line": 1297,
+      "symbol_or_pass": "amd-kloop-software-pipeline",
+      "sha256": "10b691f8565f637a12a6b04bcef7e0bfc3b028c0668b0061e82a3045fdb2fc2e"
+    },
+    "window": {
+      "path": "../../compiler/lib/Passes/AmdAttnCodegenPasses.cpp",
+      "line": 1879,
+      "symbol_or_pass": "amd-sparse-loop-prune",
+      "sha256": "cb2b5dc2805bdc3e1207bbed677f49ad7726b7960407b9c59d00e8e91bf1dbca"
+    },
+    "attn": {
+      "path": "../../compiler/lib/Passes/AmdAttnCodegenPasses.cpp",
+      "line": 1563,
+      "symbol_or_pass": "amd-online-attn-lift",
+      "sha256": "cb2b5dc2805bdc3e1207bbed677f49ad7726b7960407b9c59d00e8e91bf1dbca"
+    },
+    "duality": {
+      "path": "../../compiler/lib/Passes/AmdAttnCodegenPasses.cpp",
+      "line": 1617,
+      "symbol_or_pass": "amd-mfma-duality",
+      "sha256": "cb2b5dc2805bdc3e1207bbed677f49ad7726b7960407b9c59d00e8e91bf1dbca"
+    },
+    "gqa": {
+      "path": "../../compiler/lib/Passes/AmdAttnCodegenPasses.cpp",
+      "line": 2028,
+      "symbol_or_pass": "amd-gqa-xcd-coschedule",
+      "sha256": "cb2b5dc2805bdc3e1207bbed677f49ad7726b7960407b9c59d00e8e91bf1dbca"
+    },
+    "conv": {
+      "path": "../../compiler/lib/Passes/AmdConvMhcCodegenPasses.cpp",
+      "line": 735,
+      "symbol_or_pass": "amd-implicit-gemm-gather-hoist",
+      "sha256": "e9f75f626eeb13136c110fd3bdce38660c89a885d4c07e4c1ababc8063bf93e2"
+    },
+    "conv_choice": {
+      "path": "../../compiler/lib/Passes/AmdConvMhcCodegenPasses.cpp",
+      "line": 812,
+      "symbol_or_pass": "def_b128",
+      "sha256": "e9f75f626eeb13136c110fd3bdce38660c89a885d4c07e4c1ababc8063bf93e2"
+    },
+    "mhc": {
+      "path": "../../compiler/lib/Passes/AmdConvMhcCodegenPasses.cpp",
+      "line": 1141,
+      "symbol_or_pass": "amd-small-matrix-reg-resident",
+      "sha256": "e9f75f626eeb13136c110fd3bdce38660c89a885d4c07e4c1ababc8063bf93e2"
+    },
+    "moe": {
+      "path": "../../compiler/lib/Passes/AmdMoECodegenPasses.cpp",
+      "line": 686,
+      "symbol_or_pass": "amd-ragged-expert-schedule",
+      "sha256": "fc01e191c16b7e5d885b6b00278ce55429c2571a182de317a0cf42dd0f0eadb7"
+    },
+    "swiglu": {
+      "path": "../../compiler/lib/Passes/AmdMoECodegenPasses.cpp",
+      "line": 1336,
+      "symbol_or_pass": "amd-dual-dot-swiglu-fusion",
+      "sha256": "fc01e191c16b7e5d885b6b00278ce55429c2571a182de317a0cf42dd0f0eadb7"
+    },
+    "dpp": {
+      "path": "../../compiler/lib/Target/HIP/HipTileAttnLoopEmitter.cpp",
+      "line": 1569,
+      "symbol_or_pass": "tenon_dpp_add<0x0b1>",
+      "sha256": "76beb52b3a29528a1d9991ed6a09012d57725a51568f47ee81425d9bf830fca7"
+    },
+    "stagger": {
+      "path": "../../compiler/lib/Target/HIP/HipTileGemmKLoopEmitter.cpp",
+      "line": 1525,
+      "symbol_or_pass": "k_stagger",
+      "sha256": "ae5763bb8712e996de1d8f9c639c249bcc2a7050dfdd83aa3df7f2afb308d89d"
+    }
+  },
+  "evidence_notes": {
+    "build_25": "Archived Lake build for an earlier revision. No build of the released subset was performed.",
+    "axioms_42": "Names match the 42 #print axioms directives. No signed binding to these exact source bytes.",
+    "reported_axioms": "null means no entry. An empty list means the archive reports no kernel axioms. Explicit theorem premises and typeclass laws still apply."
+  },
+  "counts": {
+    "model_modules": 10,
+    "public_theorems": 62,
+    "print_axioms": 42,
+    "archived_axiom_entries": 42,
+    "earlier_build_axiom_entries": 25
+  },
+  "theorems": [
+    {
+      "name": "TenonAmd.tvChain4_sound",
+      "file": "TenonAmd/Dialect.lean",
+      "line": 38,
+      "statement": "theorem tvChain4_sound {Sem : Type u} {D0 D1 D2 D3 D4 : Dialect Sem}\n    (v1 : TVPass D0 D1) (v2 : TVPass D1 D2) (v3 : TVPass D2 D3) (v4 : TVPass D3 D4)\n    {p0 : D0.Prog} {p1 : D1.Prog} {p2 : D2.Prog} {p3 : D3.Prog} {p4 : D4.Prog}\n    (h : checkTVChain4 v1 v2 v3 v4 p0 p1 p2 p3 p4 = true) :\n    D4.denote p4 = D0.denote p0",
+      "model_scope": "Abstract dialect denotations. All four validators must supply validate_sound. All four checks must accept.",
+      "source_anchors": [],
+      "print_axioms_line": 25,
+      "reported_axioms": [
+        "propext"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.duality_accum_to_B_operand",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 20,
+      "statement": "theorem duality_accum_to_B_operand (lane : Fin 64) (elem : Fin 4) :\n    ((mfmaAccumCoord lane elem).2, (mfmaAccumCoord lane elem).1) =\n      mfmaInputCoord lane elem",
+      "model_scope": "MFMA 16 × 16 tile and four elements per lane. Queries and keys are finite indices.",
+      "source_anchors": [
+        "duality"
+      ],
+      "print_axioms_line": 37,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.duality_shfl_xor_preserves_query",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 39,
+      "statement": "theorem duality_shfl_xor_preserves_query (lane : Fin 64) :\n    ((lane.1 ^^^ 16) % 16 = lane.1 % 16 ∧ (lane.1 ^^^ 16) < 64) ∧\n    ((lane.1 ^^^ 32) % 16 = lane.1 % 16 ∧ (lane.1 ^^^ 32) < 64)",
+      "model_scope": "MFMA 16 × 16 tile and four elements per lane. Queries and keys are finite indices.",
+      "source_anchors": [
+        "duality"
+      ],
+      "print_axioms_line": 38,
+      "reported_axioms": [
+        "propext"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.duality_query_group_covers_keys",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 46,
+      "statement": "theorem duality_query_group_covers_keys (q k : Fin 16) :\n    ∃ (g i : Fin 4),\n      let lane : Fin 64 := ⟨g.1 * 16 + q.1, by omega⟩\n      mfmaAccumCoord lane i = (k, q) ∧\n      lane.1 % 16 = q.1 ∧\n      ∀ (l' : Fin 64) (i' : Fin 4), mfmaAccumCoord l' i' = (k, q) → l' = lane ∧ i' = i",
+      "model_scope": "MFMA 16 × 16 tile and four elements per lane. Queries and keys are finite indices.",
+      "source_anchors": [
+        "duality"
+      ],
+      "print_axioms_line": 39,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.sumNatRange_ext",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 75,
+      "statement": "theorem sumNatRange_ext (n : Nat) (f g : Nat → Int)\n    (h : ∀ i, i < n → f i = g i) : sumNatRange n f = sumNatRange n g",
+      "model_scope": "Finite integer sums and a pointwise integer score function. No floating-point reassociation guarantee.",
+      "source_anchors": [
+        "duality"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.duality_algebraic_equiv",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 85,
+      "statement": "theorem duality_algebraic_equiv (D Lkv : Nat)\n    (Q K V : Nat → Nat → Int) (scoreFn : Int → Int) (q d : Nat) :\n    let sT : Nat → Nat → Int := fun k q' => sumNatRange D (fun t => K k t * Q q' t)\n    let sFwd : Nat → Nat → Int := fun q' k => sumNatRange D (fun t => Q q' t * K k t)\n    let pT : Nat → Nat → Int := fun k q' => scoreFn (sT k q')\n    let pFwd : Nat → Nat → Int := fun q' k => scoreFn (sFwd q' k)\n    let oT := sumNatRange Lkv (fun k => V k d * pT k q)\n    let oFwd := sumNatRange Lkv (fun k => pFwd q k * V k d)\n    (∀ k, sT k q = sFwd q k) ∧ oT = oFwd",
+      "model_scope": "Finite integer sums and a pointwise integer score function. No floating-point reassociation guarantee.",
+      "source_anchors": [
+        "duality"
+      ],
+      "print_axioms_line": 40,
+      "reported_axioms": [
+        "propext"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.conv1x1_out_dim",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 107,
+      "statement": "theorem conv1x1_out_dim (inDim : Nat) (hPos : 0 < inDim) :\n    convOutDim inDim 1 1 0 = inDim",
+      "model_scope": "Unit-stride 1 × 1 convolution, zero padding and positive spatial dimensions. The indexing claim assumes NHWC.",
+      "source_anchors": [
+        "conv"
+      ],
+      "print_axioms_line": 41,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.conv1x1_nhwc_eq_gemm",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 118,
+      "statement": "theorem conv1x1_nhwc_eq_gemm (N Hi Wi Ci gm gk : Nat)\n    (hHi : 0 < Hi) (hWi : 0 < Wi) (_hCi : 0 < Ci)\n    (_hgm : gm < N * Hi * Wi) (hgk : gk < 1 * 1 * Ci) :\n    let Ho := convOutDim Hi 1 1 0\n    let Wo := convOutDim Wi 1 1 0\n    let n_i := gm / (Ho * Wo)\n    let rem := gm % (Ho * Wo)\n    let ho := rem / Wo\n    let wo := rem % Wo\n    let k_sp := gk / Ci\n    let ci := gk % Ci\n    let kh := k_sp / 1\n    let kw := k_sp % 1\n    let hi_int : Int := Int.ofNat ho * 1 - 0 + Int.ofNat kh\n    let wi_int : Int := Int.ofNat wo * 1 - 0 + Int.ofNat kw\n    (hi_int = Int.ofNat ho ∧ ho < Hi) ∧\n    (wi_int = Int.ofNat wo ∧ wo < Wi) ∧\n    nhwcOffset Hi Wi Ci n_i ho wo ci = gm * Ci + gk",
+      "model_scope": "Unit-stride 1 × 1 convolution, zero padding and positive spatial dimensions. The indexing claim assumes NHWC.",
+      "source_anchors": [
+        "conv"
+      ],
+      "print_axioms_line": 42,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwzB128Col32_preserves_align8",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 183,
+      "statement": "theorem ldsSwzB128Col32_preserves_align8 :\n    ∀ row col : BitVec 5, (ldsSwzB128Col32 row col) &&& 7#5 = col &&& 7#5",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 43,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwzB128Col32_bijective",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 187,
+      "statement": "theorem ldsSwzB128Col32_bijective (row c1 c2 : BitVec 5)\n    (h : ldsSwzB128Col32 row c1 = ldsSwzB128Col32 row c2) : c1 = c2",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 44,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwzB128_32_collides_8rows",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 194,
+      "statement": "theorem ldsSwzB128_32_collides_8rows :\n    ∀ col : BitVec 5,\n      ldsSwzB128Col32 0#5 col = ldsSwzB128Col32 4#5 col ∧ (0#5 : BitVec 5) ≠ 4#5",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 45,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwzB128_32_4way_bank_conflict",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 201,
+      "statement": "theorem ldsSwzB128_32_4way_bank_conflict :\n    ∀ (r : Fin 4) (col : BitVec 5),\n      let r0 : Fin 16 := ⟨r.1, by omega⟩\n      let r1 : Fin 16 := ⟨r.1 + 4, by omega⟩\n      let r2 : Fin 16 := ⟨r.1 + 8, by omega⟩\n      let r3 : Fin 16 := ⟨r.1 + 12, by omega⟩\n      ldsBank32 r0 (ldsSwzB128Col32 (BitVec.ofNat 5 r0.1) col) =\n        ldsBank32 r1 (ldsSwzB128Col32 (BitVec.ofNat 5 r1.1) col) ∧\n      ldsBank32 r0 (ldsSwzB128Col32 (BitVec.ofNat 5 r0.1) col) =\n        ldsBank32 r2 (ldsSwzB128Col32 (BitVec.ofNat 5 r2.1) col) ∧\n      ldsBank32 r0 (ldsSwzB128Col32 (BitVec.ofNat 5 r0.1) col) =\n        ldsBank32 r3 (ldsSwzB128Col32 (BitVec.ofNat 5 r3.1) col)",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 46,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwzXor8_32_16rows_conflict_free",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 217,
+      "statement": "theorem ldsSwzXor8_32_16rows_conflict_free :\n    ∀ (r1 r2 : Fin 16) (col : BitVec 5),\n      r1 ≠ r2 →\n      ldsBankPair32 r1 (ldsSwizzleCol32 (BitVec.ofNat 5 r1.1) col) ≠\n        ldsBankPair32 r2 (ldsSwizzleCol32 (BitVec.ofNat 5 r2.1) col)",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 47,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwzB128Col64_preserves_align8",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 224,
+      "statement": "theorem ldsSwzB128Col64_preserves_align8 :\n    ∀ row col : BitVec 6, (ldsSwzB128Col64 row col) &&& 7#6 = col &&& 7#6",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 48,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwzB128_64_distinct_8rows",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 230,
+      "statement": "theorem ldsSwzB128_64_distinct_8rows :\n    ∀ (r1 r2 : Fin 8) (col : BitVec 6),\n      r1 ≠ r2 →\n      ldsSwzB128Col64 (BitVec.ofNat 6 r1.1) col ≠\n        ldsSwzB128Col64 (BitVec.ofNat 6 r2.1) col",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 49,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.b128_gating_bk32_iff",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 243,
+      "statement": "theorem b128_gating_bk32_iff (bm bn : Nat) :\n    validB128Swizzle bm bn 32 = true ↔ bm ≥ 128 ∧ bn ≥ 128",
+      "model_scope": "Finite bit-vector bank model for BK=32 or 64. The predicate validB128Swizzle models a policy. Overrides and device timing are outside its scope.",
+      "source_anchors": [
+        "conv",
+        "conv_choice",
+        "gemm_layout"
+      ],
+      "print_axioms_line": 50,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.gqa_coschedule_bijection",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 262,
+      "statement": "theorem gqa_coschedule_bijection (Hkv G : Nat) (hG : 0 < G) :\n    (∀ (hkv : Fin Hkv) (g : Fin G),\n      let hq := hkv.1 * G + g.1\n      hq < Hkv * G ∧ hq / G = hkv.1 ∧ hq % G = g.1) ∧\n    (∀ (hq : Fin (Hkv * G)),\n      (hq.1 / G) * G + (hq.1 % G) = hq.1 ∧ hq.1 / G < Hkv ∧ hq.1 % G < G)",
+      "model_scope": "Positive group size G. The offset result assumes Hkv > 0 and g < G with Hq = Hkv × G.",
+      "source_anchors": [
+        "gqa"
+      ],
+      "print_axioms_line": 51,
+      "reported_axioms": [
+        "propext"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.gqa_coschedule_offset_equiv",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 293,
+      "statement": "theorem gqa_coschedule_offset_equiv (b hkv Hkv G Lkv D k d numSplits sp : Nat)\n    (hHkv : 0 < Hkv) (hG : 0 < G) (hg : g < G) :\n    let Hq := Hkv * G\n    let hq := hkv * G + g\n    Hq / Hkv = G ∧\n    hq / (Hq / Hkv) = hkv ∧\n    gqaKvOffset b (hq / (Hq / Hkv)) Hkv Lkv D k d = gqaKvOffset b hkv Hkv Lkv D k d ∧\n    gqaQOffset b hq Hq D d = (b * Hq + (hkv * G + g)) * D + d ∧\n    gqaPartialOffset b hq Hq numSplits sp = (b * Hq + (hkv * G + g)) * numSplits + sp",
+      "model_scope": "Positive group size G. The offset result assumes Hkv > 0 and g < G with Hq = Hkv × G.",
+      "source_anchors": [
+        "gqa"
+      ],
+      "print_axioms_line": 52,
+      "reported_axioms": [
+        "propext"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.dppReduce16_exact",
+      "file": "TenonAmd/EvolvedPasses.lean",
+      "line": 411,
+      "statement": "theorem dppReduce16_exact (x : Fin 16 → Int) (i : Fin 16) :\n    dppReduce16 x i = sum16 x",
+      "model_scope": "Four modeled DPP exchanges over 16 integer lanes. Floating-point order effects and hardware execution are outside the theorem.",
+      "source_anchors": [
+        "gqa",
+        "dpp"
+      ],
+      "print_axioms_line": 53,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.mfmaInput_left_inv",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 16,
+      "statement": "theorem mfmaInput_left_inv (p : Fin 64 × Fin 4) :\n    mfmaInputInv (mfmaInputCoord p.1 p.2) = p",
+      "model_scope": "Finite 64-lane, four-element model of a 16 × 16 tile.",
+      "source_anchors": [
+        "gemm_plan",
+        "duality"
+      ],
+      "print_axioms_line": 16,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.mfmaInput_right_inv",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 21,
+      "statement": "theorem mfmaInput_right_inv (rc : Fin 16 × Fin 16) :\n    mfmaInputCoord (mfmaInputInv rc).1 (mfmaInputInv rc).2 = rc",
+      "model_scope": "Finite 64-lane, four-element model of a 16 × 16 tile.",
+      "source_anchors": [
+        "gemm_plan",
+        "duality"
+      ],
+      "print_axioms_line": 17,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.mfmaAccum_left_inv",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 34,
+      "statement": "theorem mfmaAccum_left_inv (p : Fin 64 × Fin 4) :\n    mfmaAccumInv (mfmaAccumCoord p.1 p.2) = p",
+      "model_scope": "Finite 64-lane, four-element model of a 16 × 16 tile.",
+      "source_anchors": [
+        "gemm_plan",
+        "duality"
+      ],
+      "print_axioms_line": 18,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.mfmaAccum_right_inv",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 39,
+      "statement": "theorem mfmaAccum_right_inv (rc : Fin 16 × Fin 16) :\n    mfmaAccumCoord (mfmaAccumInv rc).1 (mfmaAccumInv rc).2 = rc",
+      "model_scope": "Finite 64-lane, four-element model of a 16 × 16 tile.",
+      "source_anchors": [
+        "gemm_plan",
+        "duality"
+      ],
+      "print_axioms_line": 19,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.ldsSwizzleMask_low2_zero",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 52,
+      "statement": "theorem ldsSwizzleMask_low2_zero :\n    ∀ row : BitVec 5, (ldsSwizzleMask row) &&& 3#5 = 0#5",
+      "model_scope": "Five-bit XOR map. Bank group claims use the row limits in each theorem.",
+      "source_anchors": [
+        "gemm_layout"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.ldsSwizzleCol32_preserves_align4",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 60,
+      "statement": "theorem ldsSwizzleCol32_preserves_align4 (row col : BitVec 5) :\n    (ldsSwizzleCol32 row col) &&& 3#5 = col &&& 3#5",
+      "model_scope": "Five-bit XOR map. Bank group claims use the row limits in each theorem.",
+      "source_anchors": [
+        "gemm_layout"
+      ],
+      "print_axioms_line": 20,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.ldsSwizzleCol32_bijective",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 64,
+      "statement": "theorem ldsSwizzleCol32_bijective (row c1 c2 : BitVec 5)\n    (h : ldsSwizzleCol32 row c1 = ldsSwizzleCol32 row c2) : c1 = c2",
+      "model_scope": "Five-bit XOR map. Bank group claims use the row limits in each theorem.",
+      "source_anchors": [
+        "gemm_layout"
+      ],
+      "print_axioms_line": 21,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.ldsSwizzle_distinct_bank_groups_8rows",
+      "file": "TenonAmd/KAlgebraCdna.lean",
+      "line": 78,
+      "statement": "theorem ldsSwizzle_distinct_bank_groups_8rows (r1 r2 col : BitVec 5)\n    (hr1 : r1.toNat < 8) (hr2 : r2.toNat < 8) (hne : r1 ≠ r2) :\n    ldsSwizzleCol32 r1 col ≠ ldsSwizzleCol32 r2 col",
+      "model_scope": "Five-bit XOR map. Bank group claims use the row limits in each theorem.",
+      "source_anchors": [
+        "gemm_layout"
+      ],
+      "print_axioms_line": 22,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.online_softmax_two_tile_equiv",
+      "file": "TenonAmd/OnlineSoftmaxField.lean",
+      "line": 81,
+      "statement": "theorem online_softmax_two_tile_equiv\n    (x1 x2 v1 v2 m1 m2 mNew : F) :\n    let w1 := expW (subF x1 m1)\n    let w2 := expW (subF x2 m2)\n    let a1 := expW (subF m1 mNew)\n    let a2 := expW (subF m2 mNew)\n    let numOnline := add (mul a1 (mul w1 v1)) (mul a2 (mul w2 v2))\n    let denOnline := add (mul a1 w1) (mul a2 w2)\n    let numExact := add (mul (expW x1) v1) (mul (expW x2) v2)\n    let denExact := add (expW x1) (expW x2)\n    divF numOnline denOnline = divF numExact denExact",
+      "model_scope": "Requires the ExpOrderedField laws at lines 4–26, including strictly positive exponential and exact algebra. No floating-point error bound.",
+      "source_anchors": [
+        "attn"
+      ],
+      "print_axioms_line": 26,
+      "reported_axioms": [],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.sinkhorn_denom_pos",
+      "file": "TenonAmd/OnlineSoftmaxField.lean",
+      "line": 112,
+      "statement": "theorem sinkhorn_denom_pos (a0 a1 a2 a3 eps : Int)\n    (h0 : 0 ≤ a0) (h1 : 0 ≤ a1) (h2 : 0 ≤ a2) (h3 : 0 ≤ a3) (heps : 0 < eps) :\n    0 < a0 + a1 + a2 + a3 + eps",
+      "model_scope": "Four nonnegative integers and strictly positive epsilon.",
+      "source_anchors": [
+        "mhc"
+      ],
+      "print_axioms_line": 27,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.swiglu_nonhomog_counterexample",
+      "file": "TenonAmd/OnlineSoftmaxField.lean",
+      "line": 121,
+      "statement": "theorem swiglu_nonhomog_counterexample :\n    3 * (satGate 1 * 1) ≠ satGate (3 * 1) * 1",
+      "model_scope": "Counterexample uses an integer saturation surrogate. It does not model the complete floating-point activation.",
+      "source_anchors": [
+        "swiglu"
+      ],
+      "print_axioms_line": 28,
+      "reported_axioms": [],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.toggleStage_ne",
+      "file": "TenonAmd/PipelineSoundness.lean",
+      "line": 19,
+      "statement": "theorem toggleStage_ne (s : Nat) : toggleStage s ≠ s",
+      "model_scope": "Sequential two-buffer state machine with integer tile values. The final accumulation theorem requires K ≥ 1. Hardware synchronization is outside this model.",
+      "source_anchors": [
+        "loop"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.toggleStage_lt2",
+      "file": "TenonAmd/PipelineSoundness.lean",
+      "line": 23,
+      "statement": "theorem toggleStage_lt2 (s : Nat) : toggleStage s < 2",
+      "model_scope": "Sequential two-buffer state machine with integer tile values. The final accumulation theorem requires K ≥ 1. Hardware synchronization is outside this model.",
+      "source_anchors": [
+        "loop"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.writeNextBuf_preserves_readBuf",
+      "file": "TenonAmd/PipelineSoundness.lean",
+      "line": 63,
+      "statement": "theorem writeNextBuf_preserves_readBuf (st : PipeState) (nextTile : Nat) :\n    readBuf (writeNextBuf st nextTile) = readBuf st",
+      "model_scope": "Sequential two-buffer state machine with integer tile values. The final accumulation theorem requires K ≥ 1. Hardware synchronization is outside this model.",
+      "source_anchors": [
+        "loop"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.refSum_add",
+      "file": "TenonAmd/PipelineSoundness.lean",
+      "line": 69,
+      "statement": "theorem refSum_add (tileVal : Nat → Int) (a b : Nat) :\n    refSum tileVal (a + b) = refSum tileVal a + (refSum (fun i => tileVal (a + i)) b)",
+      "model_scope": "Sequential two-buffer state machine with integer tile values. The final accumulation theorem requires K ≥ 1. Hardware synchronization is outside this model.",
+      "source_anchors": [
+        "loop"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.pipeline_invariant_general",
+      "file": "TenonAmd/PipelineSoundness.lean",
+      "line": 77,
+      "statement": "theorem pipeline_invariant_general (tileVal : Nat → Int) (kTotal steps : Nat) (st : PipeState)\n    (hStg : st.stg < 2)\n    (hActive : readBuf st = some st.stepIdx)\n    (hAcc : st.acc = refSum tileVal st.stepIdx)\n    (hBound : st.stepIdx + steps ≤ kTotal) :\n    let fin := runPipelineSteps tileVal kTotal steps st\n    fin.stepIdx = st.stepIdx + steps ∧\n    fin.acc = refSum tileVal (st.stepIdx + steps) ∧\n    fin.stg < 2 ∧\n    ((st.stepIdx + steps < kTotal) → readBuf fin = some (st.stepIdx + steps))",
+      "model_scope": "Sequential two-buffer state machine with integer tile values. The final accumulation theorem requires K ≥ 1. Hardware synchronization is outside this model.",
+      "source_anchors": [
+        "loop"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.arbitrary_k_pipeline_sound",
+      "file": "TenonAmd/PipelineSoundness.lean",
+      "line": 134,
+      "statement": "theorem arbitrary_k_pipeline_sound (tileVal : Nat → Int) (kTotal : Nat) (_hk : 1 ≤ kTotal) :\n    let fin := runPipelineSteps tileVal kTotal kTotal initPipe\n    fin.acc = refSum tileVal kTotal ∧ fin.stepIdx = kTotal",
+      "model_scope": "Sequential two-buffer state machine with integer tile values. The final accumulation theorem requires K ≥ 1. Hardware synchronization is outside this model.",
+      "source_anchors": [
+        "loop"
+      ],
+      "print_axioms_line": 24,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.slotB_parity_drain_passes_evenK16",
+      "file": "TenonAmd/SlotBPipeFifo.lean",
+      "line": 52,
+      "statement": "theorem slotB_parity_drain_passes_evenK16 :\n    isFifoOk (evalLoopFifoPipe .parityOdd 16) = true",
+      "model_scope": "Two-slot FIFO model. Parity drain has examples at K=16 and K=5. The final isLast1 claim quantifies over positive K. No ISA correspondence is provided.",
+      "source_anchors": [],
+      "print_axioms_line": 34,
+      "reported_axioms": [],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.slotB_parity_drain_fails_oddK5",
+      "file": "TenonAmd/SlotBPipeFifo.lean",
+      "line": 57,
+      "statement": "theorem slotB_parity_drain_fails_oddK5 :\n    isFifoErr (evalLoopFifoPipe .parityOdd 5) = true",
+      "model_scope": "Two-slot FIFO model. Parity drain has examples at K=16 and K=5. The final isLast1 claim quantifies over positive K. No ISA correspondence is provided.",
+      "source_anchors": [],
+      "print_axioms_line": 35,
+      "reported_axioms": [],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.slotB_isLast_fix_verified_allK",
+      "file": "TenonAmd/SlotBPipeFifo.lean",
+      "line": 94,
+      "statement": "theorem slotB_isLast_fix_verified_allK (K : Nat) (hK : 0 < K) :\n    evalLoopFifoPipe .isLast1 K = Except.ok { fifo := [] }",
+      "model_scope": "Two-slot FIFO model. Parity drain has examples at K=16 and K=5. The final isLast1 claim quantifies over positive K. No ISA correspondence is provided.",
+      "source_anchors": [],
+      "print_axioms_line": 36,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.onlineMerge_eq_flat",
+      "file": "TenonAmd/SoftmaxSinkhornSwiglu.lean",
+      "line": 18,
+      "statement": "theorem onlineMerge_eq_flat (c1 c2 c3 : Int) (b1 b2 b3 : OnlineBlock) :\n    onlineMerge 1 c3 (onlineMerge c1 c2 b1 b2) b3 =\n    { denom := c1 * b1.denom + c2 * b2.denom + c3 * b3.denom\n      numer := c1 * b1.numer + c2 * b2.numer + c3 * b3.numer }",
+      "model_scope": "Integer numerator and denominator identities. No hardware exponential is evaluated.",
+      "source_anchors": [
+        "attn"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.onlineRescale_preserves_ratio",
+      "file": "TenonAmd/SoftmaxSinkhornSwiglu.lean",
+      "line": 26,
+      "statement": "theorem onlineRescale_preserves_ratio (k : Int) (b : OnlineBlock) :\n    (k * b.numer) * b.denom = b.numer * (k * b.denom)",
+      "model_scope": "Integer numerator and denominator identities. No hardware exponential is evaluated.",
+      "source_anchors": [
+        "attn"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.dotProd_zero_left",
+      "file": "TenonAmd/SoftmaxSinkhornSwiglu.lean",
+      "line": 46,
+      "statement": "theorem dotProd_zero_left (xs : List Int) : dotProd (List.replicate xs.length 0) xs = 0",
+      "model_scope": "Integer lists and exact dot products. The VJP theorem assumes equal lengths, sum S and dot product c.",
+      "source_anchors": [
+        "mhc"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.sinkhorn_vjp_scale_invariant_num",
+      "file": "TenonAmd/SoftmaxSinkhornSwiglu.lean",
+      "line": 80,
+      "statement": "theorem sinkhorn_vjp_scale_invariant_num (S c : Int) (gs ys : List Int)\n    (hLen : gs.length = ys.length)\n    (hSum : sumList ys = S)\n    (hDot : dotProd gs ys = c) :\n    dotProd ys (List.zipWith (fun g _ => S * g - c) gs ys) = 0",
+      "model_scope": "Integer lists and exact dot products. The VJP theorem assumes equal lengths, sum S and dot product c.",
+      "source_anchors": [
+        "mhc"
+      ],
+      "print_axioms_line": 23,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.swiglu_gate_zero_annihilates",
+      "file": "TenonAmd/SoftmaxSinkhornSwiglu.lean",
+      "line": 91,
+      "statement": "theorem swiglu_gate_zero_annihilates (u : Int) : swigluGateZero u = 0",
+      "model_scope": "The surrogate gate is identically zero.",
+      "source_anchors": [
+        "swiglu"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.staggerK_bijective",
+      "file": "TenonAmd/StaggerAndMoe.lean",
+      "line": 4,
+      "statement": "theorem staggerK_bijective {kTiles stride : Nat}\n    (_hk : 0 < kTiles) (hcop : Nat.Coprime stride kTiles)\n    (a b : Fin kTiles) (heq : (a.val * stride) % kTiles = (b.val * stride) % kTiles) :\n    a = b",
+      "model_scope": "Modular multiplication is injective for a coprime stride. The concrete emitter also uses additive offsets, outside this statement.",
+      "source_anchors": [
+        "loop",
+        "stagger"
+      ],
+      "print_axioms_line": 29,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.staggerK_gcd2_not_injective",
+      "file": "TenonAmd/StaggerAndMoe.lean",
+      "line": 34,
+      "statement": "theorem staggerK_gcd2_not_injective :\n    (0 * 2) % 8 = (4 * 2) % 8 ∧ (0 : Nat) ≠ 4",
+      "model_scope": "Modular multiplication is injective for a coprime stride. The concrete emitter also uses additive offsets, outside this statement.",
+      "source_anchors": [
+        "loop",
+        "stagger"
+      ],
+      "print_axioms_line": 30,
+      "reported_axioms": [],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.gqa_hkv_lt",
+      "file": "TenonAmd/StaggerAndMoe.lean",
+      "line": 39,
+      "statement": "theorem gqa_hkv_lt (hq Hq Hkv : Nat) (hkvPos : 0 < Hkv) (hdiv : Hkv ∣ Hq) (hhq : hq < Hq) :\n    hq / (Hq / Hkv) < Hkv",
+      "model_scope": "Positive KV head count divides the query head count. Query index must be in range.",
+      "source_anchors": [
+        "gqa"
+      ],
+      "print_axioms_line": 31,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.moe_slices_disjoint",
+      "file": "TenonAmd/StaggerAndMoe.lean",
+      "line": 53,
+      "statement": "theorem moe_slices_disjoint (off : Nat → Nat)\n    (hmono : ∀ i, off i ≤ off (i + 1))\n    {e1 e2 x : Nat} (hlt : e1 < e2)\n    (hx1 : off e1 ≤ x ∧ x < off (e1 + 1)) :\n    ¬ (off e2 ≤ x ∧ x < off (e2 + 1))",
+      "model_scope": "Monotone offsets and strictly ordered experts define disjoint half-open slices.",
+      "source_anchors": [
+        "moe"
+      ],
+      "print_axioms_line": 32,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.output_where_2x2_unsound",
+      "file": "TenonAmd/StaggerAndMoe.lean",
+      "line": 67,
+      "statement": "theorem output_where_2x2_unsound :\n    let a : Fin 2 → Fin 2 → Int := fun r c => if r.val == 0 || c.val == 1 then 1 else 0\n    let b : Fin 2 → Fin 2 → Int := fun r c => if c.val == 0 || r.val == 1 then 1 else 0\n    let denseC00 := a 0 0 * b 0 0 + a 0 1 * b 1 0\n    let prunedC00 := a 0 0 * b 0 0\n    denseC00 ≠ prunedC00",
+      "model_scope": "Concrete integer 2 × 2 counterexample to pruning a contraction from its output mask.",
+      "source_anchors": [],
+      "print_axioms_line": 33,
+      "reported_axioms": [
+        "propext"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.rangeSum_prefix_eq_masked",
+      "file": "TenonAmd/StructurePruning.lean",
+      "line": 35,
+      "statement": "theorem rangeSum_prefix_eq_masked (q L : Nat) (f : Nat → Int) :\n    maskedRangeSum L f (fun k => decide (k ≤ q)) =\n    rangeSum 0 (min L (q + 1)) f",
+      "model_scope": "Natural-number mask indices and integer sums. Sliding windows require positive width. Output masks alone cannot justify input pruning.",
+      "source_anchors": [
+        "window"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.causal_pruning_sound",
+      "file": "TenonAmd/StructurePruning.lean",
+      "line": 51,
+      "statement": "theorem causal_pruning_sound (q L : Nat) (f : Nat → Int) :\n    maskedRangeSum L f (isCausalValid q) = rangeSum 0 (min L (q + 1)) f",
+      "model_scope": "Natural-number mask indices and integer sums. Sliding windows require positive width. Output masks alone cannot justify input pruning.",
+      "source_anchors": [
+        "window"
+      ],
+      "print_axioms_line": 14,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.swa_range_equiv",
+      "file": "TenonAmd/StructurePruning.lean",
+      "line": 56,
+      "statement": "theorem swa_range_equiv (win q L : Nat) (_hWin : win > 0) :\n    let lo := if q + 1 ≥ win then q + 1 - win else 0\n    ∀ k, k < L → (isSwaValid win q k = true ↔ (lo ≤ k ∧ k < min L (q + 1)))",
+      "model_scope": "Natural-number mask indices and integer sums. Sliding windows require positive width. Output masks alone cannot justify input pruning.",
+      "source_anchors": [
+        "window"
+      ],
+      "print_axioms_line": 15,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.swa_masked_sum_split",
+      "file": "TenonAmd/StructurePruning.lean",
+      "line": 69,
+      "statement": "theorem swa_masked_sum_split (win q L : Nat) (f : Nat → Int) (_hWin : win > 0) :\n    ∀ k, k < L → min L (q + 1) ≤ k → (if isSwaValid win q k then f k else 0) = 0",
+      "model_scope": "Natural-number mask indices and integer sums. Sliding windows require positive width. Output masks alone cannot justify input pruning.",
+      "source_anchors": [
+        "window"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.block_sparse_inactive_zero",
+      "file": "TenonAmd/StructurePruning.lean",
+      "line": 76,
+      "statement": "theorem block_sparse_inactive_zero (active : Nat → Bool) (f : Nat → Int) (k : Nat)\n    (hInactive : active k = false) :\n    (if active k then f k else 0) = 0",
+      "model_scope": "Natural-number mask indices and integer sums. Sliding windows require positive width. Output masks alone cannot justify input pruning.",
+      "source_anchors": [
+        "window"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.output_where_rejected",
+      "file": "TenonAmd/StructurePruning.lean",
+      "line": 81,
+      "statement": "theorem output_where_rejected :\n    canPruneKLoop .outputWhere = false ∧ canPruneKLoop .inputStructure = true",
+      "model_scope": "Natural-number mask indices and integer sums. Sliding windows require positive width. Output masks alone cannot justify input pruning.",
+      "source_anchors": [
+        "window"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.cliff_le_hard_lds",
+      "file": "TenonAmd/TargetSpec.lean",
+      "line": 64,
+      "statement": "theorem cliff_le_hard_lds (arch : AmdArch) :\n    (targetSpec arch).occupancyCliffBytes ≤ (targetSpec arch).hardLdsBytes",
+      "model_scope": "Fixed target records and natural-number LDS formulas. Default GEMM is two stages of 128 × 128 × 32 at two bytes per element.",
+      "source_anchors": [
+        "target",
+        "gemm_plan"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.withinCliff_implies_withinHardLds",
+      "file": "TenonAmd/TargetSpec.lean",
+      "line": 68,
+      "statement": "theorem withinCliff_implies_withinHardLds (arch : AmdArch) (bytes : Nat)\n    (h : withinCliff (targetSpec arch) bytes) :\n    withinHardLds (targetSpec arch) bytes",
+      "model_scope": "Fixed target records and natural-number LDS formulas. Default GEMM is two stages of 128 × 128 × 32 at two bytes per element.",
+      "source_anchors": [
+        "target",
+        "gemm_plan"
+      ],
+      "print_axioms_line": 12,
+      "reported_axioms": [
+        "propext"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.wave64_mfma_shape_invariant",
+      "file": "TenonAmd/TargetSpec.lean",
+      "line": 74,
+      "statement": "theorem wave64_mfma_shape_invariant (arch : AmdArch) :\n    (targetSpec arch).waveSize = 64 ∧\n    (targetSpec arch).mfmaM = 16 ∧\n    (targetSpec arch).mfmaN = 16 ∧\n    (targetSpec arch).mfmaK = 16 ∧\n    (targetSpec arch).ldsBanks = 32",
+      "model_scope": "Fixed target records and natural-number LDS formulas. Default GEMM is two stages of 128 × 128 × 32 at two bytes per element.",
+      "source_anchors": [
+        "target",
+        "gemm_plan"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.gemm_default_schedule_lds_valid",
+      "file": "TenonAmd/TargetSpec.lean",
+      "line": 82,
+      "statement": "theorem gemm_default_schedule_lds_valid (arch : AmdArch) :\n    withinHardLds (targetSpec arch) (scheduleLdsBytes 2 128 128 32 0 2) ∧\n    withinCliff (targetSpec arch) (scheduleLdsBytes 2 128 128 32 0 2)",
+      "model_scope": "Fixed target records and natural-number LDS formulas. Default GEMM is two stages of 128 × 128 × 32 at two bytes per element.",
+      "source_anchors": [
+        "target",
+        "gemm_plan"
+      ],
+      "print_axioms_line": 13,
+      "reported_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "in_earlier_build_report": true
+    },
+    {
+      "name": "TenonAmd.grouped_moe_swiglu_lds_valid",
+      "file": "TenonAmd/TargetSpec.lean",
+      "line": 87,
+      "statement": "theorem grouped_moe_swiglu_lds_valid (arch : AmdArch) :\n    withinHardLds (targetSpec arch) (2 * (64 + 128) * 32 * 2)",
+      "model_scope": "Fixed target records and natural-number LDS formulas. Default GEMM is two stages of 128 × 128 × 32 at two bytes per element.",
+      "source_anchors": [
+        "target",
+        "gemm_plan"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.epilogue_fallback_preserves_lds_budget",
+      "file": "TenonAmd/TargetSpec.lean",
+      "line": 91,
+      "statement": "theorem epilogue_fallback_preserves_lds_budget (arch : AmdArch) (req baseBytes : Nat)\n    (hBase : withinHardLds (targetSpec arch) baseBytes)\n    (_hValid : req ≤ (targetSpec arch).hardLdsBytes) :\n    let eff := if baseBytes + req ≤ (targetSpec arch).occupancyCliffBytes then req else 0\n    withinHardLds (targetSpec arch) (baseBytes + eff)",
+      "model_scope": "Fixed target records and natural-number LDS formulas. Default GEMM is two stages of 128 × 128 × 32 at two bytes per element.",
+      "source_anchors": [
+        "target",
+        "gemm_plan"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    },
+    {
+      "name": "TenonAmd.xcd_partition_divisible",
+      "file": "TenonAmd/TargetSpec.lean",
+      "line": 105,
+      "statement": "theorem xcd_partition_divisible :\n    gfx942Spec.xcdCount * 38 = gfx942Spec.computeUnits ∧\n    gfx90aSpec.xcdCount * 104 = gfx90aSpec.computeUnits",
+      "model_scope": "Fixed target records and natural-number LDS formulas. Default GEMM is two stages of 128 × 128 × 32 at two bytes per element.",
+      "source_anchors": [
+        "target",
+        "gemm_plan"
+      ],
+      "print_axioms_line": null,
+      "reported_axioms": null,
+      "in_earlier_build_report": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "platform_id": "amd",
+  "hardware": "AMD Instinct MI300X",
+  "source_snapshot": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+  "build_target": "mi300x",
+  "dsl": {
+    "frontend_dir": "platforms/amd/dsl/amd_triton",
+    "package": "amd_triton"
+  },
+  "compiler": {
+    "source_dir": "platforms/amd/compiler",
+    "shared": "template/compiler",
+    "target": "HIP"
+  },
+  "runtime_dir": "platforms/amd/runtime",
+  "verification": {
+    "checker": "platforms/amd/verification/hip_honeycomb_check.py",
+    "dump_checker": "template/verification/check_dump.py",
+    "dense_rule": "template/verification/validate_tile.py",
+    "historical_evidence": "template/verification/evidence/index.json",
+    "model_index": "platforms/amd/verification/lean_mlir/index.json"
+  },
+  "example": "platforms/amd/evals/bench_general_dsl_flagship_mi300x.py",
+  "archived_records": [
+    "platforms/amd/results/flagship.json",
+    "platforms/amd/results/six_families.json.gz",
+    "platforms/amd/results/kb_l1.json.gz",
+    "platforms/amd/results/kb_l2.json.gz",
+    "platforms/amd/results/heldout.json.gz",
+    "platforms/amd/results/heldout_dc.json",
+    "platforms/amd/results/probe.json",
+    "platforms/amd/results/ave.json",
+    "platforms/amd/results/fx.json"
+  ],
+  "run_settings": "benchmarks/frozen.json",
+  "record_index": "benchmarks/index.json"
+}

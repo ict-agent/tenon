@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "Historical records only. File hashes identify reports and extracts. No executable or proof certificate was checked during export.",
+  "records": [
+    {
+      "path": "amd-gfx942.json",
+      "sha256": "ce78dff0ece2b4b93bf74a20b1629ecedfb9be5b4531711368098a7d9a4e75b1",
+      "coverage": {
+        "kernel_records": 19,
+        "verified": 19
+      },
+      "selection": "results where arch=gfx942 and track=track1_hip",
+      "archive_path": "platforms/amd/results/layer2_evolved_amdgcn_verify.json",
+      "archive_sha256": "417194277d9a8858a93b95e9bc108236a1bf76ebdcba57efea1476b85481e6e8",
+      "snapshot": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+      "archive_blob": "da21a962d3d6d764d9961c412571308024670dca",
+      "last_record_commit": "69a48594c6bffbbe29b15ffc0ad33706b24318b1"
+    },
+    {
+      "path": "ascend-950dt.json",
+      "sha256": "c28757dc5b260ade60144dbd2a3b93eb026aab2a5d5162c8864252c595efb1c1",
+      "coverage": {
+        "live_receipt_workloads_verified": 337,
+        "live_receipt_kernels_verified": 1057
+      },
+      "selection": "layer1_algebraic_and_mlir_proofs.dav3510_formal_proofs, layer2_honeycomb_static_safety, layer3_silicon_parity_and_guards.suites",
+      "archive_path": "platforms/ascend_950dt/results/verification_summary_950dt.json",
+      "archive_sha256": "55e9fac52df0347251ea4e26e3e1eae854d1daad73f509e18ff232c4b32c9272",
+      "snapshot": "cbe2bf14ef8673639b11e02d69402df81a2a32e8",
+      "archive_blob": "f42e811d5abe8f59a2de5fa4c71f9afa887ba9ea",
+      "last_record_commit": "fc38e4ec9ac0d9ed1de577ee6e6fb0bad8305850"
+    },
+    {
+      "path": "m1-flagship.json",
+      "sha256": "93ce3ae1513d784378826446b75e9e481ae565fb944d7c45a36d9fb19d155e51",
+      "coverage": {
+        "cases": 6,
+        "honeycomb_ok": 6
+      },
+      "selection": "cases[].compiler_info",
+      "archive_path": "platforms/m1/results/tenon_mlir_m1_flagship_gpu_event_final.json",
+      "archive_sha256": "bfa6d801a152a31d177cea175bbd02321b993c376ff55e36c8b8081bbe4c97cf",
+      "snapshot": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+      "archive_blob": "cb08ebc786b2c9da9fdf78d3f17a9269571fb265",
+      "last_record_commit": "7f0e70f3fed96988bc906aeabe5eee67d38aba68"
+    },
+    {
+      "path": "m1-heldout.json",
+      "sha256": "d9eb6ea4de37adb9a7f686b7562a54d66d225f9031d02b9f7572f3eec4bb093b",
+      "coverage": {
+        "operators": 34,
+        "honeycomb_ok": 34
+      },
+      "selection": "operators[]",
+      "archive_path": "platforms/m1/results/tenon_mlir_osdi_heldout.json",
+      "archive_sha256": "ac1a0e26d953fbe8bf07538a11704a1cb28d849128ffb697c60f45bb36ba1f1c",
+      "snapshot": "7f0e70f3fed96988bc906aeabe5eee67d38aba68",
+      "archive_blob": "363435e27f5661718dc3139d9b6a22bffa9b7638",
+      "last_record_commit": "f0bc718dd6470f0f3a0d388d79777b22871f1092"
+    }
+  ]
+}

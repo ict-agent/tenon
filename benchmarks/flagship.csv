@@ -1,0 +1,69 @@
+platform,workload,tenon_ms,metric,unit,backend_paths,record
+m1,01_GEMM_4096_FP32,16.8794,8.142,TFLOPS,gemm_dot_mma2_sgmm,../platforms/m1/results/flagship.json
+m1,02_FlashAttention2_GQA_Causal,1.3054,6.58,TFLOPS,ssa_idiom_lift_split_m_sgmm,../platforms/m1/results/flagship.json
+m1,03_FusedMoE_GroupedGEMM,1.0992,7.815,TFLOPS,tile_ssa_sgmm_pipeline,../platforms/m1/results/flagship.json
+m1,04_SparseAttention_W128_ALiBi_Softcap,0.1205,4.179,TFLOPS,ssa_idiom_lift_split_m_sgmm,../platforms/m1/results/flagship.json
+m1,05_DeepSeek_mHC_Sinkhorn20_4x4,0.1245,269.51,GB/s,scalar_streaming_1d,../platforms/m1/results/flagship.json
+m1,06_Conv2D_AlexNet_11x11_s4,10.4577,5.161,TFLOPS,tile_ssa_sgmm_pipeline,../platforms/m1/results/flagship.json
+ascend_950dt,01_gemm/4096x4096x4096_bf16,0.32455,423.48,TFLOPS,asc950_cube_pure_bf16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/4096x4096x4096_fp16,0.32475,423.21,TFLOPS,asc950_cube_pure_f16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/8192x8192x8192_bf16,2.55824,429.79,TFLOPS,asc950_cube_pure_bf16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/8192x8192x8192_fp16,2.55822,429.8,TFLOPS,asc950_cube_pure_f16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/4096x14336x4096_bf16,1.126,427.21,TFLOPS,asc950_cube_pure_bf16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/4096x14336x4096_fp16,1.126,427.21,TFLOPS,asc950_cube_pure_f16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/2048x11008x4096_bf16,0.47748,386.79,TFLOPS,asc950_cube_pure_bf16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/2048x11008x4096_fp16,0.47822,386.19,TFLOPS,asc950_cube_pure_f16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/128x4096x4096_bf16,0.02054,209.1,TFLOPS,asc950_cube_pure_bf16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/128x4096x4096_fp16,0.02058,208.7,TFLOPS,asc950_cube_pure_f16_f32,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/4096x4096x4096_bf16_bias_gelu,0.33001,416.47,TFLOPS,asc950_mix_gemm_256x256_gelu,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/4096x4096x4096_fp16_bias_gelu,0.33018,416.25,TFLOPS,asc950_mix_gemm_256x256_gelu,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/4096x4096x4096_bf16_relu,0.3246,423.41,TFLOPS,asc950_cube_pure_bf16_f32_fixrelu,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,01_gemm/4096x4096x4096_fp16_relu,0.32471,423.27,TFLOPS,asc950_cube_pure_f16_f32_fixrelu,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,02_flash_attention/prefill_B4_H16_S4096_D128_bf16_causal,0.68461,401.51,TFLOPS,asc950_attn_depth2_hybrid_nz,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,02_flash_attention/prefill_B4_H16_S4096_D128_fp16_causal,0.70507,389.86,TFLOPS,asc950_attn_depth2_hybrid_nz,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,02_flash_attention/prefill_B4_Hq32_Hkv4_S4096_D128_gqa_bf16_causal,1.36104,403.92,TFLOPS,asc950_attn_depth2_hybrid_nz,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,02_flash_attention/prefill_B2_H16_S8192_D128_bf16_causal,1.31994,416.5,TFLOPS,asc950_attn_depth2_hybrid_nz,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,02_flash_attention/prefill_B4_H16_S2048_D64_bf16_causal,0.15559,220.84,TFLOPS,asc950_attn_depth2_hybrid_nz,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,02_flash_attention/decode_B32_Hq32_Hkv4_Lkv4096_D128_bf16,0.10866,2475.24,GB/s,asc950_cube_gqa_decode_ring | asc950_simd_splitkv_combine,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,02_flash_attention/decode_B32_Hq32_Hkv4_Lkv4096_D128_fp16,0.10849,2479.12,GB/s,asc950_cube_gqa_decode_ring | asc950_simd_splitkv_combine,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,03_fused_moe/E8_T4096_H4096_I2048_k2_bal,1.14345,360.59,full TFLOPS,asc950_simd_indirect_row_gather | asc950_moe_dual_dot_swiglu_l1x4 | asc950_moe_down_cube_l1x4 | asc950_simd_indirect_weighted_combine,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,03_fused_moe/E8_T4096_H4096_I2048_k2_skew,1.1418,361.11,full TFLOPS,asc950_simd_indirect_row_gather | asc950_moe_dual_dot_swiglu_l1x4 | asc950_moe_down_cube_l1x4 | asc950_simd_indirect_weighted_combine,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,03_fused_moe/E64_T2048_H4096_I1408_k8_bal,1.68099,337.26,full TFLOPS,asc950_simd_indirect_row_gather | asc950_moe_dual_dot_swiglu_l1x4 | asc950_moe_down_cube_l1x4 | asc950_simd_indirect_weighted_combine,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,03_fused_moe/E64_T2048_H4096_I1408_k8_skew,1.58157,358.46,full TFLOPS,asc950_simd_indirect_row_gather | asc950_moe_dual_dot_swiglu_l1x4 | asc950_moe_down_cube_l1x4 | asc950_simd_indirect_weighted_combine,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,04_sparse_attention/sparse_3in1_W256_alibi_softcap50_B4_H16_S2048_D128_bf16,0.11239,143.34,effective TFLOPS,asc950_attn_depth2_hybrid_nz,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,04_sparse_attention/sparse_3in1_W256_alibi_softcap50_B4_H16_S4096_D128_bf16,0.21879,152.16,effective TFLOPS,asc950_attn_depth2_hybrid_nz,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,04_sparse_attention/block_sparse_50pct_B4_H16_S4096_D128_bf16,0.69426,395.93,effective TFLOPS,asc950_attn_csr_superblock,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,04_sparse_attention/block_sparse_75pct_B4_H16_S4096_D128_bf16,0.40503,339.33,effective TFLOPS,asc950_attn_csr_superblock,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,04_sparse_attention/block_sparse_90pct_B4_H16_S4096_D128_bf16,0.16346,315.3,effective TFLOPS,asc950_attn_csr_superblock,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_fwd_N262144_n4_T10_fp32,0.05516,608.31,GB/s,asc950_simt_sinkhorn_birkhoff_fwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_fwd_N262144_n4_T20_fp32,0.07362,455.78,GB/s,asc950_simt_sinkhorn_birkhoff_fwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_fwd_N1048576_n4_T10_fp32,0.20824,644.53,GB/s,asc950_simt_sinkhorn_birkhoff_fwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_fwd_N1048576_n4_T20_fp32,0.28143,476.91,GB/s,asc950_simt_sinkhorn_birkhoff_fwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_fwd_N262144_n8_T10_fp32,0.42615,314.95,GB/s,asc950_simt_sinkhorn_birkhoff_fwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_fwd_N262144_n8_T20_fp32,0.50018,268.34,GB/s,asc950_simt_sinkhorn_birkhoff_fwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_bwd_N262144_n4_T10_fp32,0.14133,356.13,GB/s,asc950_simt_sinkhorn_birkhoff_bwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_bwd_N262144_n4_T20_fp32,0.21723,231.7,GB/s,asc950_simt_sinkhorn_birkhoff_bwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_sinkhorn_bwd_N1048576_n4_T10_fp32,0.54598,368.74,GB/s,asc950_simt_sinkhorn_birkhoff_bwd,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_post_fwd_4096x4x7168_bf16,0.16995,3109.63,GB/s,asc950_simd_strided_stream_mix,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_pre_apply_mix_4096x4x7168_bf16,0.09016,3256.45,GB/s,asc950_simd_strided_stream_mix,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,05_mhc/mhc_pre_big_fuse_4096x4x7168_bf16,0.19939,1472.5,GB/s,asc950_simt_general_scf_program | asc950_simd_strided_stream_mix,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C256_Co256_H56_bf16,0.61741,383.47,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C256_Co256_H56_fp16,0.61736,383.5,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C512_Co512_H28_bf16,0.48016,493.09,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C512_Co512_H28_fp16,0.4806,492.63,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s2_N64_C128_Co256_H56_bf16,0.11539,256.48,TFLOPS,asc950_conv2d_3x3_k144_ub2l1,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s2_N64_C128_Co256_H56_fp16,0.11558,256.06,TFLOPS,asc950_conv2d_3x3_k144_ub2l1,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_7x7_s2_N64_C3_Co64_H224_bf16,0.07304,206.82,TFLOPS,asc950_conv2d_7x7_s2_ub2l1,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_7x7_s2_N64_C3_Co64_H224_fp16,0.07341,205.77,TFLOPS,asc950_conv2d_7x7_s2_ub2l1,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_1x1_s1_N64_C256_Co1024_H28_bf16,0.11719,224.48,TFLOPS,asc950_conv2d_1x1_nchw_cube,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_1x1_s1_N64_C256_Co1024_H28_fp16,0.11623,226.33,TFLOPS,asc950_conv2d_1x1_nchw_cube,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C256_Co256_H56_bias_relu_bf16,0.61841,382.85,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C256_Co256_H56_bias_relu_fp16,0.61805,383.08,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C512_Co512_H28_bias_relu_bf16,0.479,494.28,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+ascend_950dt,06_conv2d/conv2d_3x3_s1_N64_C512_Co512_H28_bias_relu_fp16,0.48026,492.98,TFLOPS,asc950_conv2d_winograd_f2x2_3x3,../platforms/ascend_950dt/results/flagship.json.gz
+amd,01_GEMM_4096_FP16,0.3648,376.75,TFLOPS,hip_mfma_16x16x16_kp2_cdna3_wide,../platforms/amd/results/flagship.json
+amd,02_FA2_GQA_Causal,0.8337,164.85,TFLOPS,hip_flash_attention_mfma_duality,../platforms/amd/results/flagship.json
+amd,03_FusedMoE_GroupedGEMM,0.0536,360.58,TFLOPS,hip_mlir_moe_kp2_xor8,../platforms/amd/results/flagship.json
+amd,04_SparseAttn_SWA_ALiBi_Softcap,0.1307,123.71,TFLOPS,hip_sparse_compositional_mfma_duality,../platforms/amd/results/flagship.json
+amd,05_DeepSeek_mHC_Sinkhorn20_4x4,0.0128,655.36,GB/s,hip_mhc_sinkhorn_f4_0lds,../platforms/amd/results/flagship.json
+amd,06_Conv2D_3x3_s1_p1,0.1814,81.57,TFLOPS,hip_conv2d_nchw_kp2_xor8_b128,../platforms/amd/results/flagship.json

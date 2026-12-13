@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "total_cases": 6,
+    "passed": 6,
+    "zero_eager_fallback_cases": 6,
+    "honeycomb_clean_cases": 6,
+    "scratch_free_cases": 6,
+    "geomean_vs_eager": 1.2948,
+    "geomean_vs_inductor": 1.0903
+  },
+  "cases": [
+    {
+      "case_id": "01_fx_fused_pointwise_bcast_silu",
+      "passed": true,
+      "max_abs_err": 0.001953,
+      "compiled_subgraphs": 1,
+      "eager_fallback_ops": 0,
+      "tenon_ms": 0.0566,
+      "eager_ms": 0.0956,
+      "inductor_ms": 0.0556,
+      "speedup_vs_eager": 1.689,
+      "speedup_vs_inductor": 0.9823,
+      "audit": {
+        "kernel_count": 1,
+        "mlir_bridge_all_active": true,
+        "honeycomb_all_ok": true,
+        "max_vgpr_count": 14,
+        "max_lds_bytes": 0,
+        "max_scratch_bytes": 0,
+        "kernels": [
+          {
+            "category": "fx_pointwise",
+            "kernel_name": "_fx_pw_3",
+            "backend_path": "hip_mlir_scalar",
+            "mlir_bridge_active": true,
+            "vgpr_count": 14,
+            "sgpr_count": 29,
+            "lds_bytes": 0,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "02_fx_unfused_rmsnorm_fp16",
+      "passed": true,
+      "max_abs_err": 0.007812,
+      "compiled_subgraphs": 1,
+      "eager_fallback_ops": 0,
+      "tenon_ms": 0.0301,
+      "eager_ms": 0.0986,
+      "inductor_ms": 0.0418,
+      "speedup_vs_eager": 3.2757,
+      "speedup_vs_inductor": 1.3887,
+      "audit": {
+        "kernel_count": 1,
+        "mlir_bridge_all_active": true,
+        "honeycomb_all_ok": true,
+        "max_vgpr_count": 13,
+        "max_lds_bytes": 16,
+        "max_scratch_bytes": 0,
+        "kernels": [
+          {
+            "category": "fx_rmsnorm",
+            "kernel_name": "_fx_rmsnorm_2",
+            "backend_path": "hip_welford_norm",
+            "mlir_bridge_active": true,
+            "vgpr_count": 13,
+            "sgpr_count": 26,
+            "lds_bytes": 16,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "03_fx_layernorm_softmax_fp32",
+      "passed": true,
+      "max_abs_err": 0.0,
+      "compiled_subgraphs": 2,
+      "eager_fallback_ops": 0,
+      "tenon_ms": 0.0539,
+      "eager_ms": 0.0484,
+      "inductor_ms": 0.0631,
+      "speedup_vs_eager": 0.898,
+      "speedup_vs_inductor": 1.1707,
+      "audit": {
+        "kernel_count": 2,
+        "mlir_bridge_all_active": true,
+        "honeycomb_all_ok": true,
+        "max_vgpr_count": 112,
+        "max_lds_bytes": 64,
+        "max_scratch_bytes": 0,
+        "kernels": [
+          {
+            "category": "fx_layer_norm",
+            "kernel_name": "_fx_layer_norm_3",
+            "backend_path": "hip_welford_norm",
+            "mlir_bridge_active": true,
+            "vgpr_count": 112,
+            "sgpr_count": 54,
+            "lds_bytes": 48,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          },
+          {
+            "category": "fx_softmax",
+            "kernel_name": "_fx_softmax_4",
+            "backend_path": "hip_online_softmax",
+            "mlir_bridge_active": true,
+            "vgpr_count": 94,
+            "sgpr_count": 50,
+            "lds_bytes": 64,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "04_fx_linear_bias_gelu_fp16",
+      "passed": true,
+      "max_abs_err": 0.001953,
+      "compiled_subgraphs": 1,
+      "eager_fallback_ops": 0,
+      "tenon_ms": 0.1776,
+      "eager_ms": 0.1557,
+      "inductor_ms": 0.1897,
+      "speedup_vs_eager": 0.8767,
+      "speedup_vs_inductor": 1.0681,
+      "audit": {
+        "kernel_count": 1,
+        "mlir_bridge_all_active": true,
+        "honeycomb_all_ok": true,
+        "max_vgpr_count": 204,
+        "max_lds_bytes": 32768,
+        "max_scratch_bytes": 0,
+        "kernels": [
+          {
+            "category": "fx_gemm_gelu",
+            "kernel_name": "_fx_gemm_3",
+            "backend_path": "hip_mfma_16x16x16_kp2_buf_xor8",
+            "mlir_bridge_active": true,
+            "vgpr_count": 204,
+            "sgpr_count": 71,
+            "lds_bytes": 32768,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "05_fx_conv2d_bias_relu_fp16",
+      "passed": true,
+      "max_abs_err": 0.007812,
+      "compiled_subgraphs": 1,
+      "eager_fallback_ops": 0,
+      "tenon_ms": 0.1061,
+      "eager_ms": 0.1013,
+      "inductor_ms": 0.1074,
+      "speedup_vs_eager": 0.9548,
+      "speedup_vs_inductor": 1.0123,
+      "audit": {
+        "kernel_count": 1,
+        "mlir_bridge_all_active": true,
+        "honeycomb_all_ok": true,
+        "max_vgpr_count": 248,
+        "max_lds_bytes": 32768,
+        "max_scratch_bytes": 0,
+        "kernels": [
+          {
+            "category": "fx_conv2d",
+            "kernel_name": "_fx_conv2d_3",
+            "backend_path": "hip_conv2d_hoisted_kp2_xor8_b128",
+            "mlir_bridge_active": true,
+            "vgpr_count": 248,
+            "sgpr_count": 48,
+            "lds_bytes": 32768,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "06_fx_e2e_transformer_swiglu_block",
+      "passed": true,
+      "max_abs_err": 0.0625,
+      "compiled_subgraphs": 6,
+      "eager_fallback_ops": 0,
+      "tenon_ms": 0.3013,
+      "eager_ms": 0.3413,
+      "inductor_ms": 0.2932,
+      "speedup_vs_eager": 1.1328,
+      "speedup_vs_inductor": 0.9731,
+      "audit": {
+        "kernel_count": 6,
+        "mlir_bridge_all_active": true,
+        "honeycomb_all_ok": true,
+        "max_vgpr_count": 204,
+        "max_lds_bytes": 32768,
+        "max_scratch_bytes": 0,
+        "kernels": [
+          {
+            "category": "fx_rmsnorm",
+            "kernel_name": "_fx_rmsnorm_5",
+            "backend_path": "hip_welford_norm",
+            "mlir_bridge_active": true,
+            "vgpr_count": 13,
+            "sgpr_count": 26,
+            "lds_bytes": 16,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          },
+          {
+            "category": "fx_gemm_silu",
+            "kernel_name": "_fx_gemm_13",
+            "backend_path": "hip_mfma_16x16x16_kp2_buf_xor8",
+            "mlir_bridge_active": true,
+            "vgpr_count": 204,
+            "sgpr_count": 59,
+            "lds_bytes": 32768,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          },
+          {
+            "category": "fx_gemm_none",
+            "kernel_name": "_fx_gemm_15",
+            "backend_path": "hip_mfma_16x16x16_kp2_cdna3_wide",
+            "mlir_bridge_active": true,
+            "vgpr_count": 188,
+            "sgpr_count": 56,
+            "lds_bytes": 32768,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          },
+          {
+            "category": "fx_pointwise",
+            "kernel_name": "_fx_pw_16",
+            "backend_path": "hip_mlir_scalar",
+            "mlir_bridge_active": true,
+            "vgpr_count": 8,
+            "sgpr_count": 30,
+            "lds_bytes": 0,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          },
+          {
+            "category": "fx_gemm_none",
+            "kernel_name": "_fx_gemm_17",
+            "backend_path": "hip_mfma_16x16x16_kp2_cdna3_wide",
+            "mlir_bridge_active": true,
+            "vgpr_count": 188,
+            "sgpr_count": 56,
+            "lds_bytes": 32768,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          },
+          {
+            "category": "fx_pointwise",
+            "kernel_name": "_fx_pw_18",
+            "backend_path": "hip_mlir_scalar",
+            "mlir_bridge_active": true,
+            "vgpr_count": 8,
+            "sgpr_count": 30,
+            "lds_bytes": 0,
+            "scratch_bytes": 0,
+            "honeycomb_ok": true
+          }
+        ]
+      }
+    }
+  ]
+}

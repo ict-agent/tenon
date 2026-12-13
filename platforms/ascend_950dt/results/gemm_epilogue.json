@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "target": "ascend_950dt",
+  "timestamp_utc": "2026-12-04T10:52:20Z",
+  "hardware": {
+    "device_name": "Ascend950DT_9582",
+    "cube_core_num": 32,
+    "vector_core_num": 64,
+    "l2_bytes": 134217728,
+    "total_memory_bytes": 98515812352,
+    "torch_version": "2.10.0+cpu",
+    "torch_npu_version": "2.10.0.post7"
+  },
+  "bf16_sol_tflops": 430.82,
+  "shape": [
+    4096,
+    4096,
+    4096
+  ],
+  "bias_gelu_ablation": [
+    {
+      "stage_id": "S0_base_128x256_simt_1l0c_1ub_l1x2_noswiz",
+      "description": "128x256x64, SimtVF(128t), 1xL0C, unit_flag=OFF, 1xUB, unhoisted bias, L1x2, no L2 swizzle",
+      "compiler_options": {
+        "disable_bm_promote": true,
+        "forced_l1_stages": 2,
+        "force_single_l0c": true,
+        "disable_unit_flag": true,
+        "force_single_ub": true,
+        "epilogue_simt": true,
+        "disable_bias_hoist": true,
+        "disable_l2_swizzle": true
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 114,
+        "has_simt_vf": true,
+        "has_simd_vf": false,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simt",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 98816
+      },
+      "warm_l2": {
+        "phylon_ms": 0.44259,
+        "phylon_tflops": 310.53,
+        "pct_sol": 72.08,
+        "aclnn_unfused_ms": 0.41546,
+        "aclnn_unfused_tflops": 330.81,
+        "speedup_vs_aclnn": 0.9387
+      },
+      "cold_l2": {
+        "phylon_ms": 0.50692,
+        "phylon_tflops": 271.13,
+        "pct_sol": 62.93,
+        "aclnn_unfused_ms": 0.4174,
+        "aclnn_unfused_tflops": 329.27,
+        "speedup_vs_aclnn": 0.8234
+      }
+    },
+    {
+      "stage_id": "S1_plus_l2_swizzle",
+      "description": "+ 2D M-group L2 cache swizzle (eliminates row-major L2 thrashing)",
+      "compiler_options": {
+        "disable_bm_promote": true,
+        "forced_l1_stages": 2,
+        "force_single_l0c": true,
+        "disable_unit_flag": true,
+        "force_single_ub": true,
+        "epilogue_simt": true,
+        "disable_bias_hoist": true,
+        "disable_l2_swizzle": false
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 114,
+        "has_simt_vf": true,
+        "has_simd_vf": false,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simt",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 98816
+      },
+      "warm_l2": {
+        "phylon_ms": 0.42318,
+        "phylon_tflops": 324.78,
+        "pct_sol": 75.39,
+        "aclnn_unfused_ms": 0.41647,
+        "aclnn_unfused_tflops": 330.01,
+        "speedup_vs_aclnn": 0.9841
+      },
+      "cold_l2": {
+        "phylon_ms": 0.47564,
+        "phylon_tflops": 288.96,
+        "pct_sol": 67.07,
+        "aclnn_unfused_ms": 0.41721,
+        "aclnn_unfused_tflops": 329.42,
+        "speedup_vs_aclnn": 0.8772
+      }
+    },
+    {
+      "stage_id": "S2_plus_l1x8_ring",
+      "description": "+ Deep 8-stage L1 prefetch ring (512 KiB SRAM, hides HBM/L2 latency)",
+      "compiler_options": {
+        "disable_bm_promote": true,
+        "forced_l1_stages": 0,
+        "force_single_l0c": true,
+        "disable_unit_flag": true,
+        "force_single_ub": true,
+        "epilogue_simt": true,
+        "disable_bias_hoist": true,
+        "disable_l2_swizzle": false
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 114,
+        "has_simt_vf": true,
+        "has_simd_vf": false,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simt",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 98816
+      },
+      "warm_l2": {
+        "phylon_ms": 0.37609,
+        "phylon_tflops": 365.44,
+        "pct_sol": 84.82,
+        "aclnn_unfused_ms": 0.41603,
+        "aclnn_unfused_tflops": 330.36,
+        "speedup_vs_aclnn": 1.1062
+      },
+      "cold_l2": {
+        "phylon_ms": 0.45103,
+        "phylon_tflops": 304.72,
+        "pct_sol": 70.73,
+        "aclnn_unfused_ms": 0.41708,
+        "aclnn_unfused_tflops": 329.53,
+        "speedup_vs_aclnn": 0.9247
+      }
+    },
+    {
+      "stage_id": "S3_plus_simdvf_bias_hoist",
+      "description": "+ 64-lane SimdVF (PK_B32) epilogue + UB bias hoisting (removes scalar SIMT & 16x bias reload)",
+      "compiler_options": {
+        "disable_bm_promote": true,
+        "forced_l1_stages": 0,
+        "force_single_l0c": true,
+        "disable_unit_flag": true,
+        "force_single_ub": true,
+        "epilogue_simt": false,
+        "disable_bias_hoist": false,
+        "disable_l2_swizzle": false
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 130,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.3647,
+        "phylon_tflops": 376.85,
+        "pct_sol": 87.47,
+        "aclnn_unfused_ms": 0.41617,
+        "aclnn_unfused_tflops": 330.25,
+        "speedup_vs_aclnn": 1.1411
+      },
+      "cold_l2": {
+        "phylon_ms": 0.4399,
+        "phylon_tflops": 312.43,
+        "pct_sol": 72.52,
+        "aclnn_unfused_ms": 0.41752,
+        "aclnn_unfused_tflops": 329.18,
+        "speedup_vs_aclnn": 0.9491
+      }
+    },
+    {
+      "stage_id": "S4_plus_l0c_db_unit_flag_ub_db",
+      "description": "+ Cross-tile 2xL0C + unit_flag(ENABLE_UPDATE) + 2xUB double-buffering (128x256 peak)",
+      "compiler_options": {
+        "disable_bm_promote": true,
+        "forced_l1_stages": 0,
+        "force_single_l0c": false,
+        "disable_unit_flag": false,
+        "force_single_ub": false,
+        "epilogue_simt": false,
+        "disable_bias_hoist": false,
+        "disable_l2_swizzle": false
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 131,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 2,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.3635,
+        "phylon_tflops": 378.1,
+        "pct_sol": 87.76,
+        "aclnn_unfused_ms": 0.41679,
+        "aclnn_unfused_tflops": 329.76,
+        "speedup_vs_aclnn": 1.1466
+      },
+      "cold_l2": {
+        "phylon_ms": 0.43999,
+        "phylon_tflops": 312.37,
+        "pct_sol": 72.51,
+        "aclnn_unfused_ms": 0.41733,
+        "aclnn_unfused_tflops": 329.33,
+        "speedup_vs_aclnn": 0.9485
+      }
+    },
+    {
+      "stage_id": "S5_full_phylon_auto_bm256",
+      "description": "+ Compiler auto BM=128->256 promotion & contiguous core chunking (Full Phylon default)",
+      "compiler_options": {},
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 132,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.32993,
+        "phylon_tflops": 416.57,
+        "pct_sol": 96.69,
+        "aclnn_unfused_ms": 0.41553,
+        "aclnn_unfused_tflops": 330.76,
+        "speedup_vs_aclnn": 1.2594
+      },
+      "cold_l2": {
+        "phylon_ms": 0.33004,
+        "phylon_tflops": 416.43,
+        "pct_sol": 96.66,
+        "aclnn_unfused_ms": 0.41716,
+        "aclnn_unfused_tflops": 329.46,
+        "speedup_vs_aclnn": 1.264
+      }
+    }
+  ],
+  "bias_gelu_leave_one_out": [
+    {
+      "stage_id": "LOO_no_l2_swizzle",
+      "description": "Full Phylon minus 2D L2 swizzle & contiguous core chunking",
+      "compiler_options": {
+        "disable_l2_swizzle": true
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 131,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.33063,
+        "phylon_tflops": 415.69,
+        "pct_sol": 96.49,
+        "aclnn_unfused_ms": 0.41617,
+        "aclnn_unfused_tflops": 330.25,
+        "speedup_vs_aclnn": 1.2587
+      },
+      "cold_l2": {
+        "phylon_ms": 0.3415,
+        "phylon_tflops": 402.46,
+        "pct_sol": 93.42,
+        "aclnn_unfused_ms": 0.417,
+        "aclnn_unfused_tflops": 329.59,
+        "speedup_vs_aclnn": 1.2211
+      }
+    },
+    {
+      "stage_id": "LOO_l1x2_only",
+      "description": "Full Phylon minus deep L1 ring (clamped to L1x2)",
+      "compiler_options": {
+        "forced_l1_stages": 2
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 132,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.32996,
+        "phylon_tflops": 416.53,
+        "pct_sol": 96.68,
+        "aclnn_unfused_ms": 0.41664,
+        "aclnn_unfused_tflops": 329.87,
+        "speedup_vs_aclnn": 1.2627
+      },
+      "cold_l2": {
+        "phylon_ms": 0.33035,
+        "phylon_tflops": 416.04,
+        "pct_sol": 96.57,
+        "aclnn_unfused_ms": 0.41761,
+        "aclnn_unfused_tflops": 329.11,
+        "speedup_vs_aclnn": 1.2641
+      }
+    },
+    {
+      "stage_id": "LOO_epilogue_simt",
+      "description": "Full Phylon minus 64-lane SimdVF (reverted to 128-thread SimtVF)",
+      "compiler_options": {
+        "epilogue_simt": true
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 121,
+        "has_simt_vf": true,
+        "has_simd_vf": false,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simt",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 221184
+      },
+      "warm_l2": {
+        "phylon_ms": 0.35318,
+        "phylon_tflops": 389.15,
+        "pct_sol": 90.33,
+        "aclnn_unfused_ms": 0.41547,
+        "aclnn_unfused_tflops": 330.8,
+        "speedup_vs_aclnn": 1.1764
+      },
+      "cold_l2": {
+        "phylon_ms": 0.35372,
+        "phylon_tflops": 388.55,
+        "pct_sol": 90.19,
+        "aclnn_unfused_ms": 0.41743,
+        "aclnn_unfused_tflops": 329.25,
+        "speedup_vs_aclnn": 1.1801
+      }
+    },
+    {
+      "stage_id": "LOO_no_unit_flag",
+      "description": "Full Phylon minus hardware unit_flag(ENABLE_UPDATE)",
+      "compiler_options": {
+        "disable_unit_flag": true
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 133,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.33037,
+        "phylon_tflops": 416.02,
+        "pct_sol": 96.56,
+        "aclnn_unfused_ms": 0.41636,
+        "aclnn_unfused_tflops": 330.1,
+        "speedup_vs_aclnn": 1.2603
+      },
+      "cold_l2": {
+        "phylon_ms": 0.33044,
+        "phylon_tflops": 415.93,
+        "pct_sol": 96.54,
+        "aclnn_unfused_ms": 0.41705,
+        "aclnn_unfused_tflops": 329.55,
+        "speedup_vs_aclnn": 1.2621
+      }
+    },
+    {
+      "stage_id": "LOO_no_bias_hoist",
+      "description": "Full Phylon minus UB bias hoisting (reload bias every tile)",
+      "compiler_options": {
+        "disable_bias_hoist": true
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 127,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.32984,
+        "phylon_tflops": 416.68,
+        "pct_sol": 96.72,
+        "aclnn_unfused_ms": 0.41669,
+        "aclnn_unfused_tflops": 329.84,
+        "speedup_vs_aclnn": 1.2633
+      },
+      "cold_l2": {
+        "phylon_ms": 0.32997,
+        "phylon_tflops": 416.52,
+        "pct_sol": 96.68,
+        "aclnn_unfused_ms": 0.41687,
+        "aclnn_unfused_tflops": 329.69,
+        "speedup_vs_aclnn": 1.2634
+      }
+    },
+    {
+      "stage_id": "LOO_no_bm256_promote",
+      "description": "Full Phylon minus automatic BM=128->256 promotion",
+      "compiler_options": {
+        "disable_bm_promote": true
+      },
+      "parity_3seed_max_abs_err": 0.003906,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 131,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 2,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.36226,
+        "phylon_tflops": 379.39,
+        "pct_sol": 88.06,
+        "aclnn_unfused_ms": 0.41546,
+        "aclnn_unfused_tflops": 330.81,
+        "speedup_vs_aclnn": 1.1469
+      },
+      "cold_l2": {
+        "phylon_ms": 0.43898,
+        "phylon_tflops": 313.09,
+        "pct_sol": 72.67,
+        "aclnn_unfused_ms": 0.41715,
+        "aclnn_unfused_tflops": 329.47,
+        "speedup_vs_aclnn": 0.9503
+      }
+    }
+  ],
+  "relu_fixpipe_ablation": [
+    {
+      "stage_id": "R0_mix_ub_simdvf_relu",
+      "description": "SinglePassMix (L0C -> UB -> 64-lane SimdVF ReLU -> GM, disable Fixpipe promotion)",
+      "compiler_options": {
+        "disable_fixpipe_relu": true
+      },
+      "parity_3seed_max_abs_err": 0.0,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 117,
+        "has_simt_vf": false,
+        "has_simd_vf": true,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": false,
+        "is_pure_cube": false
+      },
+      "metadata": {
+        "skeleton": "SinglePassMix",
+        "vector_mode": "simd",
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.32808,
+        "phylon_tflops": 418.92,
+        "pct_sol": 97.24,
+        "aclnn_unfused_ms": 0.34448,
+        "aclnn_unfused_tflops": 398.98,
+        "speedup_vs_aclnn": 1.05
+      },
+      "cold_l2": {
+        "phylon_ms": 0.3285,
+        "phylon_tflops": 418.38,
+        "pct_sol": 97.11,
+        "aclnn_unfused_ms": 0.34558,
+        "aclnn_unfused_tflops": 397.71,
+        "speedup_vs_aclnn": 1.052
+      }
+    },
+    {
+      "stage_id": "R1_fixpipe_relu_purecube",
+      "description": "Full Phylon automatic Fixpipe ReLU promotion (PureCube asc_relu_pre_mode::NORMAL, zero AIV)",
+      "compiler_options": {},
+      "parity_3seed_max_abs_err": 0.0,
+      "honeycomb_ok": true,
+      "asc_features": {
+        "asc_lines": 77,
+        "has_simt_vf": false,
+        "has_simd_vf": false,
+        "has_unit_flag_update": true,
+        "has_fixpipe_relu": true,
+        "is_pure_cube": true
+      },
+      "metadata": {
+        "skeleton": "PureCube",
+        "vector_mode": null,
+        "l1_stages": null,
+        "l0c_stages": 1,
+        "ub_bytes": null,
+        "dyn_ubuf_size": 0
+      },
+      "warm_l2": {
+        "phylon_ms": 0.32463,
+        "phylon_tflops": 423.37,
+        "pct_sol": 98.27,
+        "aclnn_unfused_ms": 0.34487,
+        "aclnn_unfused_tflops": 398.52,
+        "speedup_vs_aclnn": 1.0623
+      },
+      "cold_l2": {
+        "phylon_ms": 0.32476,
+        "phylon_tflops": 423.2,
+        "pct_sol": 98.23,
+        "aclnn_unfused_ms": 0.34568,
+        "aclnn_unfused_tflops": 397.59,
+        "speedup_vs_aclnn": 1.0644
+      }
+    }
+  ]
+}

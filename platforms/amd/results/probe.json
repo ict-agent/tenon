@@ -1,0 +1,194 @@
+{
+  "schema_version": "mi300x_mmabench_v1",
+  "target": "amd_mi300x",
+  "arch": "gfx942:sramecc+:xnack-",
+  "hardware_name": "AMD Instinct MI300X VF",
+  "compute_units": 304,
+  "xcd_count": 8,
+  "cus_per_xcd": 38,
+  "total_vram_gib": 191.69,
+  "torch_version": "2.11.0+rocm7.2",
+  "timestamp_utc": "2026-12-02T10:08:15Z",
+  "empirical_roofline": {
+    "fp16_mfma_peak_tflops": 1091.04,
+    "bf16_mfma_peak_tflops": 1131.68,
+    "fp8_mfma_peak_tflops": 2181.5,
+    "fp32_mfma_peak_tflops": 154.2,
+    "fp16_gemm_8192_tflops": 623.95,
+    "bf16_gemm_8192_tflops": 657.71,
+    "fp8_gemm_8192_tflops": 1174.33,
+    "hbm3_stream_gbs": 3680.42,
+    "mall_l2_gbs": 5238.64,
+    "xcd_l2_gbs": 19226.49,
+    "hard_lds_bytes": 65536,
+    "occupancy_cliff_bytes": 32768,
+    "oob_lds_hip_rc": 1
+  },
+  "mfma_peaks": {
+    "fp16_16x16x16": {
+      "median_ms": 0.5984,
+      "min_ms": 0.585,
+      "mean_ms": 0.6041,
+      "tflops": 1091.04
+    },
+    "bf16_16x16x16": {
+      "median_ms": 0.5769,
+      "min_ms": 0.5705,
+      "mean_ms": 0.5802,
+      "tflops": 1131.68
+    },
+    "fp8_16x16x32": {
+      "median_ms": 0.5985,
+      "min_ms": 0.585,
+      "mean_ms": 0.5987,
+      "tflops": 2181.5
+    },
+    "fp32_16x16x4": {
+      "median_ms": 1.0584,
+      "min_ms": 1.0484,
+      "mean_ms": 1.0599,
+      "tflops": 154.2
+    }
+  },
+  "gemm_rooflines": {
+    "fp16_8192": {
+      "median_ms": 1.7622,
+      "min_ms": 1.7175,
+      "tflops": 623.95
+    },
+    "bf16_8192": {
+      "median_ms": 1.6717,
+      "min_ms": 1.6258,
+      "tflops": 657.71
+    },
+    "fp8_8192": {
+      "dtype": "torch.float8_e4m3fnuz",
+      "median_ms": 0.9363,
+      "min_ms": 0.8925,
+      "tflops": 1174.33
+    }
+  },
+  "bandwidth_sweep": {
+    "hbm3_512m_pair": {
+      "bytes_per_buf": 536870912,
+      "passes": 1,
+      "median_ms": 0.2917,
+      "gb_s": 3680.42
+    },
+    "mall_l2_64m_pair": {
+      "bytes_per_buf": 67108864,
+      "passes": 32,
+      "median_ms": 0.8199,
+      "gb_s": 5238.64
+    },
+    "xcd_l2_8m_pair": {
+      "bytes_per_buf": 8388608,
+      "passes": 128,
+      "median_ms": 0.1117,
+      "gb_s": 19226.49
+    }
+  },
+  "lds_residency_sweep": [
+    {
+      "lds_bytes": 0,
+      "ok": true,
+      "median_ms": 0.0603,
+      "gb_s": 4448.94
+    },
+    {
+      "lds_bytes": 8192,
+      "ok": true,
+      "median_ms": 0.0616,
+      "gb_s": 4356.3
+    },
+    {
+      "lds_bytes": 16384,
+      "ok": true,
+      "median_ms": 0.0609,
+      "gb_s": 4407.95
+    },
+    {
+      "lds_bytes": 24576,
+      "ok": true,
+      "median_ms": 0.0705,
+      "gb_s": 3808.68
+    },
+    {
+      "lds_bytes": 32768,
+      "ok": true,
+      "median_ms": 0.0715,
+      "gb_s": 3753.19
+    },
+    {
+      "lds_bytes": 32896,
+      "ok": true,
+      "median_ms": 0.0632,
+      "gb_s": 4245.85
+    },
+    {
+      "lds_bytes": 40960,
+      "ok": true,
+      "median_ms": 0.0638,
+      "gb_s": 4205.8
+    },
+    {
+      "lds_bytes": 49152,
+      "ok": true,
+      "median_ms": 0.0626,
+      "gb_s": 4286.53
+    },
+    {
+      "lds_bytes": 65536,
+      "ok": true,
+      "median_ms": 0.0629,
+      "gb_s": 4270.17
+    }
+  ],
+  "xcd_dispatch_probe": {
+    "unique_xcds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "first_32_block_xcd": [
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "exact_pid_mod_8": false
+  }
+}
