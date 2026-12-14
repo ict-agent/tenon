@@ -1,9 +1,27 @@
-English | [中文](README.zh.md)
+# Building tenon-opt
 
-# Shared MLIR compiler
+[简体中文](README.zh.md)
 
-[TenonHL](include/tenon-mlir/Dialects/TenonHL/TenonHLDialect.td) represents tensor and memory operations, control-flow contracts and tile metadata. [KAlgebra](include/tenon-mlir/Dialects/KAlgebra/KAlgebraDialect.td) describes layout maps, swizzles, matrix atoms, copies, synchronization and reductions. [TargetSpec](include/tenon-mlir/Target/TargetSpec.h) supplies instruction and memory constraints. Some shared profiles describe additional targets. The device backends in this distribution are M1 Max, MI300X and 950DT.
+`tenon-opt` runs Tenon passes on MLIR files. It works without a GPU or NPU.
 
-The [optimizer](tools/tenon-opt.cpp) registers [seven passes](lib/Passes/RegisterPasses.cpp). In the [GEMM walkthrough](../../README.md), the first pass turns `tenon_hl.tile_matmul` into layout operations and a `kalgebra.mma_atom`. The second assigns stages and places `kalgebra.pipe_sync` around the atom. Try the same two options with target `amd` and `ascend_950dt` to inspect MFMA and Cube instruction selection.
+## Build
 
-The [checks](test/check.cmake) cover three positive examples, an invalid XOR layout and a mismatched synchronization kind. These checks apply to shared IR. To see a device kernel generated from Python, use the platform driver and inspect its dump. In particular, a `tenon_hl.dot` in a loop may be recognized and translated by a target pass directly.
+Use Python 3.10+, a C++20 compiler, CMake 3.24+ and matching LLVM and MLIR development packages with TableGen. Tenon targets LLVM 18.1.8. Set the two paths to the directories containing `LLVMConfig.cmake` and `MLIRConfig.cmake`. This example uses the Debian package layout. Run it from the repository root.
+
+```sh
+export LLVM_DIR=/usr/lib/llvm-18/lib/cmake/llvm
+export MLIR_DIR=/usr/lib/llvm-18/lib/cmake/mlir
+python3 tools/build.py core
+```
+
+## Lower a matrix multiply
+
+```sh
+build/tenon-opt template/compiler/test/gemm.mlir \
+  --tenon-lower-to-kalgebra=target=m1 \
+  '--tenon-kalgebra-pipeline=target=m1 stages=2'
+```
+
+The [first pass](lib/Passes/LowerToKAlgebraPass.cpp) lowers `tenon_hl.tile_matmul` to `kalgebra.mma_atom`. The [second](lib/Passes/KAlgebraPipelinePass.cpp) inserts `kalgebra.pipe_sync` around it. Change both occurrences of `m1` to `amd` or `ascend_950dt` and compare the `atom_id` and `sync_kind` attributes with [TargetSpec.h](include/tenon-mlir/Target/TargetSpec.h).
+
+Run `ctest --test-dir build --output-on-failure` for the [IR tests](test/check.cmake). Run `python3 -m pytest -q tests` for the Python suite.

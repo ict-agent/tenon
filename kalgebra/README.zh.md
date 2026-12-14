@@ -1,17 +1,19 @@
-[English](README.md) | 中文
+# KAlgebra 布局
 
-# KAlgebra
+[English](README.md)
 
-[Python 包](kalgebra/) 用 CPU 表达坐标、内存布局、复制计划和矩阵乘，只依赖 Python 标准库。在仓库根目录设置 `PYTHONPATH=kalgebra` 即可导入 `kalgebra`。
+布局把坐标映射到内存偏移量。将一个 8 × 8 的行主序矩阵分成 4 × 4 的块，可以用两种坐标找到同一个元素。
 
-将 8 × 8 的行主序矩阵划分成 4 × 4 的块后，同一元素的物理地址保持不变。第一个坐标选择块，第二个坐标选择块内位置。
-
-```python
+```sh
+PYTHONPATH=kalgebra python3 - <<'PY'
 from kalgebra import row_major, zipped_divide
 
 matrix = row_major((8, 8))
 tiles = zipped_divide(matrix, (4, 4))
 assert tiles((1, 0), (2, 3)) == matrix(6, 3) == 51
+PY
 ```
 
-[布局示例](../tests/test_kalgebra_core.py) 覆盖组合和完整性检查。编译器单独构建 [MLIR 方言](../template/compiler/include/tenon-mlir/Dialects/KAlgebra/)。CPU 计算的结果仅用于核对代数语义。
+块 `(1, 0)` 的起点是第 4 行、第 0 列，行列都从 0 开始计数。往下两行、往右三列，得到偏移量 `6 * 8 + 3`。
+
+Python 实现见 [layout.py](kalgebra/layout.py)，更多示例见[布局测试](../tests/test_kalgebra_core.py)。

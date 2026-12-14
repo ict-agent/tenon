@@ -1,9 +1,27 @@
-[English](README.md) | 中文
+# 构建 tenon-opt
 
-# 共享 MLIR 编译器
+[English](README.md)
 
-[TenonHL](include/tenon-mlir/Dialects/TenonHL/TenonHLDialect.td) 表达张量和访存操作、控制流约束及分块元数据。[KAlgebra](include/tenon-mlir/Dialects/KAlgebra/KAlgebraDialect.td) 表达布局映射、地址置换、矩阵指令、复制、同步与归约。[TargetSpec](include/tenon-mlir/Target/TargetSpec.h) 提供指令与存储约束。共享描述保留了部分其他硬件的信息，本版只包含 M1 Max、MI300X、950DT 三个设备后端。
+`tenon-opt` 可以直接对 MLIR 文件运行 Tenon 的编译器 pass，无需 GPU 或 NPU。
 
-[优化器](tools/tenon-opt.cpp) 注册了[七个通用 pass](lib/Passes/RegisterPasses.cpp)。在 [GEMM 示例](../../README.zh.md) 中，第一步把 `tenon_hl.tile_matmul` 转成布局操作和 `kalgebra.mma_atom`，第二步分配流水级并在矩阵指令前后插入 `kalgebra.pipe_sync`。将两处目标同时换为 `amd` 或 `ascend_950dt` 可以观察 MFMA 和 Cube 指令的选择。
+## 构建
 
-[共享 IR 检查](test/check.cmake) 包含三个正常算例，以及 XOR 布局和同步类型不匹配的反例。要查看从 Python 实际生成的设备内核，请使用各平台驱动导出编译产物。循环里的 `tenon_hl.dot` 可以由平台 pass 直接识别和翻译。
+需要 Python 3.10+、C++20 编译器、CMake 3.24+，以及版本匹配、包含 TableGen 的 LLVM 和 MLIR 开发包。参考版本是 LLVM 18.1.8。将下面两个变量分别指向 `LLVMConfig.cmake` 和 `MLIRConfig.cmake` 所在目录。以下命令以 Linux 为例，在仓库根目录执行。
+
+```sh
+export LLVM_DIR=/usr/lib/llvm-18/lib/cmake/llvm
+export MLIR_DIR=/usr/lib/llvm-18/lib/cmake/mlir
+python3 tools/build.py core
+```
+
+## 查看矩阵乘的降级过程
+
+```sh
+build/tenon-opt template/compiler/test/gemm.mlir \
+  --tenon-lower-to-kalgebra=target=m1 \
+  '--tenon-kalgebra-pipeline=target=m1 stages=2'
+```
+
+[第一个 pass](lib/Passes/LowerToKAlgebraPass.cpp) 将 `tenon_hl.tile_matmul` 降到 `kalgebra.mma_atom`。[第二个 pass](lib/Passes/KAlgebraPipelinePass.cpp) 在矩阵指令前后插入 `kalgebra.pipe_sync`。将命令中两处 `m1` 都换成 `amd` 或 `ascend_950dt`，再将输出中的 `atom_id` 和 `sync_kind` 与 [TargetSpec.h](include/tenon-mlir/Target/TargetSpec.h) 对照。
+
+用 `ctest --test-dir build --output-on-failure` 运行 [IR 测试](test/check.cmake)，用 `python3 -m pytest -q tests` 运行 Python 测试。

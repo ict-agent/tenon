@@ -1,9 +1,13 @@
-[English](README.md) | 中文
+# 设备后端
 
-# Tenon 设备后端
+[English](README.md)
 
-各目录的清单列出编译入口、检查器和历史日志，路径均相对仓库根目录。
+选择对应设备的指南，在仓库根目录执行命令。
 
-- [Apple M1 Max](m1/README.zh.md) · [platform_manifest.json](m1/platform_manifest.json) · [results/](m1/results/)
-- [AMD Instinct MI300X](amd/README.zh.md) · [platform_manifest.json](amd/platform_manifest.json) · [results/](amd/results/)
-- [Huawei Ascend 950DT](ascend_950dt/README.zh.md) · [platform_manifest.json](ascend_950dt/platform_manifest.json) · [results/](ascend_950dt/results/)
+| 设备 | 构建和运行 | Python 包 | 代码生成 |
+| --- | --- | --- | --- |
+| M1 Max | [macOS 和 Metal](m1/README.zh.md) | [m1triton](m1/dsl/m1triton/) | [Metal](m1/compiler/lib/Target/Metal/) |
+| MI300X | [Linux 和 ROCm](amd/README.zh.md) | [amd_triton](amd/dsl/amd_triton/) | [HIP](amd/compiler/lib/Target/HIP/) |
+| Ascend 950DT | [Linux 和 CANN](ascend_950dt/README.zh.md) | [ascend950triton](ascend_950dt/dsl/ascend950triton/) | [AscendC](ascend_950dt/compiler/lib/Target/Ascend950/) |
+
+三个后端都需要 CMake 3.24+、C++20 和包含 TableGen 的 LLVM/MLIR 开发包。自定义安装路径见 [LLVM 配置](../template/compiler/README.zh.md)。[构建脚本](../tools/build.py)使用当前调用它的 Python 解释器。

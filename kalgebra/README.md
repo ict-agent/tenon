@@ -1,17 +1,19 @@
-English | [中文](README.zh.md)
+# KAlgebra layouts
 
-# KAlgebra
+[简体中文](README.zh.md)
 
-The [Python package](kalgebra/) models coordinates, memory layouts, copy plans and matrix multiplication on a CPU. Its only runtime dependency is the Python standard library. From the repository root, set `PYTHONPATH=kalgebra` and import `kalgebra`.
+A layout maps a coordinate to its offset in memory. Split an 8 × 8 row-major matrix into 4 × 4 tiles and look up the same element two ways.
 
-An 8 × 8 row-major matrix split into 4 × 4 tiles keeps its physical addresses. The first index selects a tile and the second selects a position inside that tile.
-
-```python
+```sh
+PYTHONPATH=kalgebra python3 - <<'PY'
 from kalgebra import row_major, zipped_divide
 
 matrix = row_major((8, 8))
 tiles = zipped_divide(matrix, (4, 4))
 assert tiles((1, 0), (2, 3)) == matrix(6, 3) == 51
+PY
 ```
 
-See the [layout examples](../tests/test_kalgebra_core.py) for composition and coverage checks. The compiler builds the [MLIR dialect](../template/compiler/include/tenon-mlir/Dialects/KAlgebra/) separately. These CPU calculations make no device performance or certification claims.
+The tile at `(1, 0)` starts at row 4, column 0. Moving down two rows and right three columns gives offset `6 * 8 + 3`.
+
+See [layout.py](kalgebra/layout.py) for the Python implementation and [the layout tests](../tests/test_kalgebra_core.py) for more examples.
